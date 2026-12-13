@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How far should we rerank? · Jilan Xu</title>
+<meta name="description" content="On R-Oxford +1M, the high-recall prompt covered 98.52% of positives in the first 1,600 ranks. It used 73.35% fewer AMES pairs than reranking all 1,600 candidates.">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="mast wrap">
+<a href="../../index.html" class="brand"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#184fc1"/><path d="M7 23V13h4v10zm7 0V6h4v17zm7 0V10h4v13z" fill="#fff"/></svg>Jilan Xu</a>
+<span class="name">Research progress</span>
+<nav><a href="../../index.html#archive">Archive ↓</a></nav>
+</header>
+<main class="wrap">
+
+
+
+<header class="intro">
+<div class="meta"><time datetime="2026-12-17">17 Dec 2026</time> <span> / </span> Upcoming meeting</div>
+<h1>How far should we rerank?</h1><p class="lead">On R-Oxford +1M, the high-recall prompt covered 98.52% of positives in the first 1,600 ranks. It used 73.35% fewer AMES pairs than reranking all 1,600 candidates.</p>
+<div class="actions">
+
+<a class="button " href="present.html"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.8v10.4L12 7z" fill="currentColor"/></svg>Present</a>
+<a class="text" href="#contents">Contents ↓</a>
+</div>
+</header>
+<div class="layout">
+<aside id="contents"><div><b>Contents</b><a href="#where-the-original-prompt-stopped">Where the original prompt stopped</a><a href="#does-a-deeper-cutoff-always-help">Does a deeper cutoff always help?</a><a href="#testing-the-unchanged-prompt">Testing the unchanged prompt</a><a href="#all-70-queries">All 70 queries</a><a href="#inspect-the-12-current-examples">Inspect the 12 current examples</a><a href="#what-should-we-keep">What should we keep?</a></div></aside>
+<article class="prose"><h2 id="where-the-original-prompt-stopped">Where the original prompt stopped</h2>
+<p>On Q042, stopping at rank <strong>251</strong> missed <strong>16 of 99</strong> positives. High recall reached rank <strong>1,600</strong> and recovered all 16.</p>
+<iframe class="feature" src="assets/explorer.html" title="Interactive figure"></iframe>
+<p>Switch prompts and queries in the chart. The horizontal axis shows SuperGlobal rank. The vertical axis counts relevant images in each group of ten. Shading marks the prefix sent to AMES.</p>
+<p>This report starts with the original histograms from the Dec 17 meeting draft. The high-recall comparisons below come from the subsequent VideoRerank evaluation.</p>
+<h2 id="does-a-deeper-cutoff-always-help">Does a deeper cutoff always help?</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Query</th>
+<th style="text-align: right;">Original K</th>
+<th style="text-align: right;">New K</th>
+<th style="text-align: right;">Original misses</th>
+<th style="text-align: right;">New misses</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Q042</td>
+<td style="text-align: right;">251</td>
+<td style="text-align: right;">1,600</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Q001</td>
+<td style="text-align: right;">161</td>
+<td style="text-align: right;">501</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Q021</td>
+<td style="text-align: right;">421</td>
+<td style="text-align: right;">631</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table>
+<p>For Q021, the next positive was at rank 667. The extra 210 pairs recovered nothing. For Q001, six positives remained beyond rank 890.</p>
+<h2 id="testing-the-unchanged-prompt">Testing the unchanged prompt</h2>
+<p>We tried the prompt on 20 queries, then applied it unchanged to the remaining 50. On those 50 it recovered <strong>116 of 178</strong> missed positives and retained every previously covered match.</p>
+<p>At the same 19,750 AMES pairs, the new prompt covered <strong>51 more positives</strong> than uniform Top-395. Mean mAP rose from 85.97 to 86.27.</p>
+<p>GPT-6.2-Sol saw each query and 161 candidates in rank order, labeled 1, 11, …, 1,591, 1,600. It chose one of the displayed ranks. AMES reranked every candidate up to that rank. The scout saw neither similarity scores nor relevance labels.</p>
+<h2 id="all-70-queries">All 70 queries</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 15%">
+<col style="width: 23%">
+<col style="width: 15%">
+<col style="width: 11%">
+<col style="width: 11%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Selection</th>
+<th style="text-align: right;">Missed</th>
+<th style="text-align: right;">AMES pairs</th>
+<th style="text-align: right;">Medium</th>
+<th style="text-align: right;">Hard</th>
+<th style="text-align: right;">Mean</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Original</td>
+<td style="text-align: right;">227</td>
+<td style="text-align: right;">12,090</td>
+<td style="text-align: right;">87.55</td>
+<td style="text-align: right;">75.62</td>
+<td style="text-align: right;">81.58</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Uniform 426</td>
+<td style="text-align: right;">130</td>
+<td style="text-align: right;">29,820</td>
+<td style="text-align: right;">88.41</td>
+<td style="text-align: right;">77.39</td>
+<td style="text-align: right;">82.90</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>High recall</strong></td>
+<td style="text-align: right;"><strong>75</strong></td>
+<td style="text-align: right;"><strong>29,847</strong></td>
+<td style="text-align: right;"><strong>88.59</strong></td>
+<td style="text-align: right;"><strong>77.71</strong></td>
+<td style="text-align: right;"><strong>83.15</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fixed 1,600</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">112,000</td>
+<td style="text-align: right;">88.84</td>
+<td style="text-align: right;">78.16</td>
+<td style="text-align: right;">83.50</td>
+</tr>
+</tbody>
+</table>
+<p>High recall covered <strong>4,982 of 5,057</strong> positives. All 75 remaining misses were Hard positives.</p>
+<p>Coverage pools Easy and Hard positives in the first 1,600 ranks, including ranks the scout never saw. Mean mAP averages full-gallery Medium and Hard mAP equally. Medium includes both Easy and Hard matches.</p>
+<p>Pair counts exclude scouting. The 70 high-recall calls used 5,746,286 input tokens and 10,068 output tokens. The evaluation reused cached AMES scores. The pair savings measure reranking work alone.</p>
+<h2 id="inspect-the-12-current-examples">Inspect the 12 current examples</h2>
+<p>Six examples cover every positive through rank 1,600 and six leave at least one beyond the cutoff. These selected cases illustrate the behavior of the current prompt. The table above measures the full set.</p>
+<p><a href="assets/histograms.html">Open the full histogram view ↗</a></p>
+<iframe class="histograms" src="assets/histograms.html" title="Twelve query histograms"></iframe>
+<h2 id="what-should-we-keep">What should we keep?</h2>
+<p>Keep the high-recall prompt as the R-Oxford default. It recovered <strong>152</strong> additional positives across 70 queries and increased the AMES pair count by <strong>2.47×</strong> over the original prompt.</p>
+<p>On 27 queries, the additional 5,818 pairs recovered no positives. Can we avoid some of that work while retaining the matches gained on the other 43 queries?</p>
+<nav class="pagination"><a href="../../reports/2026-12-10/index.html">← 10 Dec 2026</a></nav>
+</article>
+</div>
+
+</main>
+<footer class="wrap"><span>Jilan Xu · Multimodal retrieval</span><a href="#">Back to top ↑</a></footer>
+</body></html>

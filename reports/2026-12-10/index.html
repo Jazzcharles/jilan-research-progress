@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An audio projector for WeMM and adaptive reranking · Jilan Xu</title>
+<meta name="description" content="Training only the audio projector brought the MMEBv3 average to about 58.1. In a separate experiment, a query-specific cutoff reduced reranking work on R-Oxford +1M.">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="mast wrap">
+<a href="../../index.html" class="brand"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#184fc1"/><path d="M7 23V13h4v10zm7 0V6h4v17zm7 0V10h4v13z" fill="#fff"/></svg>Jilan Xu</a>
+<span class="name">Research progress</span>
+<nav><a href="../../index.html#archive">Archive ↓</a></nav>
+</header>
+<main class="wrap">
+
+
+
+<header class="intro">
+<div class="meta"><time datetime="2026-12-10">10 Dec 2026</time> <span> / </span> Meeting notes</div>
+<h1>An audio projector for WeMM and adaptive reranking</h1><p class="lead">Training only the audio projector brought the MMEBv3 average to about 58.1. In a separate experiment, a query-specific cutoff reduced reranking work on R-Oxford +1M.</p>
+<div class="actions">
+
+<a class="button " href="present.html"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.8v10.4L12 7z" fill="currentColor"/></svg>Present</a>
+<a class="text" href="#contents">Contents ↓</a>
+</div>
+</header>
+<div class="layout">
+<aside id="contents"><div><b>Contents</b><a href="#adding-audio-to-wemm">Adding audio to WeMM</a><a href="#what-changes-with-wemm-embedding-omni">What changes with WeMM-Embedding-Omni?</a><a href="#predicting-a-cutoff-for-each-query">Predicting a cutoff for each query</a><a href="#r-oxford-1m-results">R-Oxford +1M results</a><a href="#next-experiments">Next experiments</a></div></aside>
+<article class="prose"><h2 id="adding-audio-to-wemm">Adding audio to WeMM</h2>
+<p>We connected the audio encoder from Qwen3-Omni-30B-A3B to WeMM-Embedding-2B. We kept both encoders and the language model frozen and trained only the MLP that projects audio features into the model.</p>
+<p>The AudioVerse run reached <strong>about 58.1</strong> on MMEBv3, up from <strong>48.2</strong> for our previous model. The meeting recorded <strong>47.3</strong> for AuroLA-Omni.</p>
+<h2 id="what-changes-with-wemm-embedding-omni">What changes with WeMM-Embedding-Omni?</h2>
+<p>The new model uses a window-level Q-Former and a linear layer for audio. It interleaves audio and video tokens for videos with sound and uses a separate sequence for audio alone.</p>
+<p>This gives us another starting point for reasoning and tool use. The combined AudioVerse and LAION-Audio-XL run was still in progress at the meeting.</p>
+<h2 id="predicting-a-cutoff-for-each-query">Predicting a cutoff for each query</h2>
+<p>Given a query image and an ordered sample of candidates, GPT-6.1-Sol chooses a rank K. We rerank candidates 1 through K and keep the remaining order fixed.</p>
+<p>The meeting illustration sampled ranks 1, 10, 20, …, 400. The R-Oxford +1M experiment used a maximum depth of 1,600.</p>
+<p>This applies <a href="https://arxiv.org/abs/2404.18185">ranked list truncation</a> to instance retrieval. An early cutoff can save many pair evaluations when the relevant images cluster near the top.</p>
+<h2 id="r-oxford-1m-results">R-Oxford +1M results</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Reranking policy</th>
+<th style="text-align: right;">Mean mAP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">No reranking</td>
+<td style="text-align: right;">78.40</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Adaptive cutoff</td>
+<td style="text-align: right;">81.58</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Fixed Top-1,600</td>
+<td style="text-align: right;">83.50</td>
+</tr>
+</tbody>
+</table>
+<p>The adaptive policy saved <strong>89.21%</strong> of AMES pairs relative to Top-1,600. A uniform cutoff still scored slightly higher at the same pair budget.</p>
+<p>The Dec 10 slides also reported this limitation across R-Paris +1M, GLDv2 private, SOP-1K and INSTRE. These are the results as presented at that meeting. The later high-recall evaluation uses a different scout protocol.</p>
+<h2 id="next-experiments">Next experiments</h2>
+<ul>
+<li>Test whether reasoning traces and tool calls improve retrieval on MMEBv3.</li>
+<li>Try a coarse-to-fine approach to choosing the cutoff.</li>
+<li>Check how much speech the audio training data contains and assess VALOR and FLARE for audiovisual retrieval.</li>
+</ul>
+<nav class="pagination"><a href="../../reports/2026-12-04/index.html">← 4 Dec 2026</a><a href="../../reports/2026-12-17/index.html">17 Dec 2026 →</a></nav>
+</article>
+</div>
+
+</main>
+<footer class="wrap"><span>Jilan Xu · Multimodal retrieval</span><a href="#">Back to top ↑</a></footer>
+</body></html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where do positives fall? · R-Oxford +1M</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:20px 22px 15px;color:#162a43;background:#fff;font:14px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,.row,.legend,footer,.tabs{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+strong{font-size:16px;letter-spacing:-.4px}select,button{font:inherit;color:inherit;cursor:pointer;background:white;border:1px solid #d5dfe6;border-radius:6px;font-size:13px;font-weight:550;padding:6px 9px}
+.tabs{gap:0;flex-wrap:nowrap}button{border-radius:0}button:first-child{border-radius:6px 0 0 6px}button:last-child{border-radius:0 6px 6px 0;margin-left:-1px}
+button[aria-pressed=true]{background:#163e83;border-color:#163e83;color:white}
+.row{margin-top:16px}#stop{color:#b8490b;font-weight:650;font-size:15px}.legend,footer{font-size:12px;color:#52637a}.legend{justify-content:flex-start;gap:14px;margin:12px 0 7px}
+i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:#15877e}span+span i{background:#4366cc}span:last-child i{background:#d85a17;width:2px}
+svg{display:block;width:100%;height:145px;overflow:visible}footer{padding-top:10px;border-top:1px solid #e3e7ed}footer b{font-size:15px;color:#193454}#tip{font-size:12px;color:#5a6c85;min-height:23px}
+@media(max-width:415px){body{padding:12px}strong{font-size:15px}select,button{font-size:12px;padding:5px 6px}.row{margin-top:10px}svg{height:128px}.legend{gap:8px}#tip{font-size:11px}}
+</style></head>
+<body>
+<header><strong>R-Oxford +1M</strong><select id="query" aria-label="Query"></select></header>
+<div class="row"><div class="tabs"><button data-mode="original" aria-pressed="true">Original</button><button data-mode="recall" aria-pressed="false">High recall</button></div><span id="stop"></span></div>
+<div class="legend"><span><i></i>Easy</span><span><i></i>Hard</span><span><i></i>Stop rank</span></div>
+<svg role="img"></svg>
+<div id="tip"></div><footer aria-live="polite"></footer>
+<script src="data.js"></script>
+<script>
+const $=s=>document.querySelector(s), chart=$('svg'), selector=$('#query'), info=$('#tip');
+queries.forEach((q,i)=>selector.add(new Option(q.id+' · '+q.name,i)));
+let mode='original';
+function draw(){
+ if(chart.clientWidth<50||chart.clientHeight<50)return;
+ const q=queries[selector.value], k=q[mode], all=q.easy.concat(q.hard), covered=all.filter(x=>x<=k).length;
+ const w=chart.clientWidth-37,h=chart.clientHeight-34,s=.43*w;
+ const x=r=>23+(r<=200?s*r/200:s+(w-s)*(r-200)/1400);
+ const y=n=>h+8-h*n/10;
+ let marks='<rect x="23" y="8" width="'+(x(k)-23)+'" height="'+h+'" fill="#fff5ed"/>';
+ const line=(a,b,c,d,stroke,t=1)=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+stroke+'" stroke-width="'+t+'"/>';
+ const label=(a,b,text)=>'<text x="'+a+'" y="'+b+'" fill="#596b7d" font-size="11" text-anchor="middle">'+text+'</text>';
+ for(const n of [0,5,10])marks+=line(23,y(n),x(1600),y(n),'#dbe3eb')+label(8,y(n)+4,n);
+ for(const r of (w>340?[1,50,100,150,200,600,1000,1600]:[1,100,200,800,1600]))marks+=label(x(r),y(0)+17,r);
+ marks+=line(x(200),8,x(200),y(0),'#afbccb');
+ const bins=[];
+ for(let a=0;a<1600;a+=10){
+  const count=group=>q[group].filter(v=>v>a&&v<=a+10).length;
+  const e=count('easy'),d=count('hard');
+  bins.push([e,d]);
+  const bar=(n,base,color)=>'<rect x="'+x(a)+'" width="'+Math.max(1.3,x(a+10)-x(a)-.8)+'" y="'+y(n+base)+'" height="'+n*h/10+'" fill="'+color+'"/>';
+  marks+=bar(e,0,'#15877e')+bar(d,e,'#4366cc');
+ }
+ const p=x(k);
+ chart.innerHTML=marks+line(p,6,p,y(0),'#d85a17',2.4)+'<path d="M'+(p-5)+' 2h10l-5 8z" fill="#d85a17"/>';
+ chart.setAttribute('aria-label',q.id+' histogram. '+covered+' of '+all.length+' positives through rank '+k+'.');
+ $('#stop').textContent='K = '+k.toLocaleString('en-US');
+ $('footer').innerHTML='<span><b>'+covered+' / '+all.length+'</b> covered</span><span><b>'+(all.length-covered)+'</b> missed</span>';
+ const reset=()=>info.textContent='10 ranks per bar · Ranks 1–200 expanded';
+ reset();
+ chart.onpointerleave=reset;
+ chart.onpointermove=event=>{
+  const u=event.clientX-chart.getBoundingClientRect().left-23;
+  if(u<0||u>=w)return reset();
+  const i=Math.floor((u<s?200*u/s:200+1400*(u-s)/(w-s))/10);
+  info.textContent='Ranks '+(10*i+1)+'–'+(10*i+10)+' · '+bins[i][0]+' easy · '+bins[i][1]+' hard';
+ };
+}
+selector.onchange=draw;
+document.querySelectorAll('button').forEach(button=>button.onclick=()=>{
+ mode=button.dataset.mode;
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ draw();
+});
+new ResizeObserver(draw).observe(chart);draw();
+</script></body></html>

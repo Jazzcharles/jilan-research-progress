@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When does retrieval need both sound and vision? · Jilan Xu</title>
+<meta name="description" content="A survey of audiovisual retrieval tasks suggests a test for new benchmarks. Can a model find the right target while ignoring one of the inputs?">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="mast wrap">
+<a href="../../index.html" class="brand"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#184fc1"/><path d="M7 23V13h4v10zm7 0V6h4v17zm7 0V10h4v13z" fill="#fff"/></svg>Jilan Xu</a>
+<span class="name">Research progress</span>
+<nav><a href="../../index.html#archive">Archive ↓</a></nav>
+</header>
+<main class="wrap">
+
+
+
+<header class="intro">
+<div class="meta"><time datetime="2026-12-04">4 Dec 2026</time> <span> / </span> Meeting notes</div>
+<h1>When does retrieval need both sound and vision?</h1><p class="lead">A survey of audiovisual retrieval tasks suggests a test for new benchmarks. Can a model find the right target while ignoring one of the inputs?</p>
+<div class="actions">
+
+<a class="button " href="present.html"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.8v10.4L12 7z" fill="currentColor"/></svg>Present</a>
+<a class="text" href="#contents">Contents ↓</a>
+</div>
+</header>
+<div class="layout">
+<aside id="contents"><div><b>Contents</b><a href="#start-with-the-direction-of-retrieval">Start with the direction of retrieval</a><a href="#which-input-carries-the-missing-clue">Which input carries the missing clue?</a><a href="#three-ways-to-form-an-embedding">Three ways to form an embedding</a><a href="#establish-a-baseline-first">Establish a baseline first</a></div></aside>
+<article class="prose"><h2 id="start-with-the-direction-of-retrieval">Start with the direction of retrieval</h2>
+<p>A text query asking for a street violinist and a passing ambulance siren needs a video where both events occur. The street scene alone cannot establish that the siren is audible.</p>
+<p>For a video paired with the instruction “Find tense orchestral music matching the scene,” the target is audio. The scene gives timing and context. The text specifies the mood.</p>
+<h2 id="which-input-carries-the-missing-clue">Which input carries the missing clue?</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 21%">
+<col style="width: 59%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Query</th>
+<th style="text-align: left;">Target</th>
+<th style="text-align: left;">What the model needs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Text</td>
+<td style="text-align: left;">Video with audio</td>
+<td style="text-align: left;">Match the visible event and its sound</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Text and audio</td>
+<td style="text-align: left;">Video</td>
+<td style="text-align: left;">Combine a scene description with the supplied track</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Text and video</td>
+<td style="text-align: left;">Audio</td>
+<td style="text-align: left;">Use the prompt to select a sound source in the scene</td>
+</tr>
+</tbody>
+</table>
+<p>A useful test for the last direction is “The sound made by the man in the red shirt.” The video locates the person and the text selects him. If every clip has only one audible source, the model may ignore the instruction.</p>
+<p>The survey covered MAEB, MMEB-V3, MSEB and MVEB, alongside candidate audiovisual datasets such as FLARE and VALOR-32K. The next step is to check which examples actually require complementary evidence.</p>
+<h2 id="three-ways-to-form-an-embedding">Three ways to form an embedding</h2>
+<ul>
+<li><strong>Direct embedding</strong> compresses the input in a single pass.</li>
+<li><strong>Reason then embed</strong> generates a reasoning trace before forming the vector.</li>
+<li><strong>Act then embed</strong> would let the model gather evidence with a tool before pooling. This is the research proposal.</li>
+</ul>
+<h2 id="establish-a-baseline-first">Establish a baseline first</h2>
+<p>The starting MMEBv3 average was <strong>48.2</strong>. The initial target was approximately <strong>60</strong>.</p>
+<p>Two options were on the table. We could reproduce AuroLA-Omni with more audio data, or add an audio encoder to an existing vision-language embedding model.</p>
+<p>A separate retrieval question also emerged at this meeting. Could a model inspect a sequence of ranked images and decide how deep to rerank each query?</p>
+<nav class="pagination"><a href="../../reports/2026-12-10/index.html">10 Dec 2026 →</a></nav>
+</article>
+</div>
+
+</main>
+<footer class="wrap"><span>Jilan Xu · Multimodal retrieval</span><a href="#">Back to top ↑</a></footer>
+</body></html>
