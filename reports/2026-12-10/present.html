@@ -21,7 +21,7 @@ button:disabled{opacity:.35;cursor:default}
 </style>
 </head>
 <body>
-<main><img alt="Multimodal Retrieval Meeting" src="assets/slides/01.png"></main>
+<main><img alt="Multimodal Retrieval Meeting" src="assets/slides-386d9296baea/01.png"></main>
 <nav aria-label="Presentation">
 <a href="index.html" id="back">← Slides</a>
 <div class="step">
@@ -38,7 +38,7 @@ let current=1, start;
 function go(n){
  current=Math.max(1,Math.min(total,n||1));
  const id='#slide-'+current;
- img.src='assets/slides/'+String(current).padStart(2,'0')+'.png';
+ img.src='assets/slides-386d9296baea/'+String(current).padStart(2,'0')+'.png';
  img.alt=menu.options[current-1].text;
  menu.value=current;
  $('#back').href='index.html'+id;
