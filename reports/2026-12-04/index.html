@@ -16,15 +16,171 @@
 
 
 
-<header class="intro">
-<div class="meta"><time datetime="2026-12-04">4 Dec 2026</time> <span> / </span> Meeting notes</div>
-<h1>When does retrieval need both sound and vision?</h1><p class="lead">A survey of audiovisual retrieval tasks suggests a test for new benchmarks. Can a model find the right target while ignoring one of the inputs?</p>
-<div class="actions">
 
-<a class="button " href="present.html"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.8v10.4L12 7z" fill="currentColor"/></svg>Present</a>
-<a class="text" href="#contents">Contents ↓</a>
-</div>
+<header class="deck-head">
+<div>
+<div class="meta"><time datetime="2026-12-04">4 Dec 2026</time> <span> / </span> Meeting notes</div>
+<h1>When does retrieval need both sound and vision?</h1></div>
+<div class="actions"><a class="text" href="#notes">Notes ↓</a>
+<a class="button" id="play" href="present.html">▶&nbsp; Present</a></div>
 </header>
+<div class="deck">
+<aside><nav aria-label="Slides">
+<b>12 slides</b>
+
+<a href="#slide-1"><span>01</span>Multimodal Retrieval Meeting</a>
+
+<a href="#slide-2"><span>02</span>Outline</a>
+
+<a href="#slide-3"><span>03</span>Benchmark matrix</a>
+
+<a href="#slide-4"><span>04</span>Pairwise retrieval</a>
+
+<a href="#slide-5"><span>05</span>Omni-embedding benchmarks</a>
+
+<a href="#slide-6"><span>06</span>Composed retrieval</a>
+
+<a href="#slide-7"><span>07</span>Text and video to audio</a>
+
+<a href="#slide-8"><span>08</span>Architecture evolution</a>
+
+<a href="#slide-9"><span>09</span>Direct embedding</a>
+
+<a href="#slide-10"><span>10</span>Reason then embed</a>
+
+<a href="#slide-11"><span>11</span>MMEBv3 target</a>
+
+<a href="#slide-12"><span>12</span>Next experiments</a>
+
+</nav></aside>
+<div>
+
+<figure id="slide-1">
+<a class="frame" href="present.html#slide-1" aria-label="Present slide 1 · Multimodal Retrieval Meeting">
+<img src="assets/slides/01.png" width="1600" height="900" alt="Multimodal Retrieval Meeting" loading="eager">
+</a>
+<figcaption><a href="#slide-1">1 / 12 &nbsp; Multimodal Retrieval Meeting</a>
+
+<a class="expand" href="assets/slides/01.png">Full size ↗</a></figcaption>
+</figure>
+
+<figure id="slide-2">
+<a class="frame" href="present.html#slide-2" aria-label="Present slide 2 · Outline">
+<img src="assets/slides/02.png" width="1600" height="900" alt="Outline" loading="lazy">
+</a>
+<figcaption><a href="#slide-2">2 / 12 &nbsp; Outline</a>
+<span>Private meeting logistics omitted.</span>
+<a class="expand" href="assets/slides/02.png">Full size ↗</a></figcaption>
+</figure>
+
+<figure id="slide-3">
+<a class="frame" href="present.html#slide-3" aria-label="Present slide 3 · Benchmark matrix">
+<img src="assets/slides/03.png" width="1600" height="900" alt="Benchmark matrix" loading="lazy">
+</a>
+<figcaption><a href="#slide-3">3 / 12 &nbsp; Benchmark matrix</a>
+
+<a class="expand" href="assets/slides/03.png">Full size ↗</a></figcaption>
+</figure>
+
+<figure id="slide-4">
+<a class="frame" href="present.html#slide-4" aria-label="Present slide 4 · Pairwise retrieval">
+<img src="assets/slides/04.png" width="1600" height="900" alt="Pairwise retrieval" loading="lazy">
+</a>
+<figcaption><a href="#slide-4">4 / 12 &nbsp; Pairwise retrieval</a>
+
+<a class="expand" href="assets/slides/04.png">Full size ↗</a></figcaption>
+</figure>
+
+<figure id="slide-5">
+<a class="frame" href="present.html#slide-5" aria-label="Present slide 5 · Omni-embedding benchmarks">
+<img src="assets/slides/05.png" width="1600" height="900" alt="Omni-embedding benchmarks" loading="lazy">
+</a>
+<figcaption><a href="#slide-5">5 / 12 &nbsp; Omni-embedding benchmarks</a>
+
+<a class="expand" href="assets/slides/05.png">Full size ↗</a></figcaption>
+</figure>
+
+<figure id="slide-6">
+<a class="frame" href="present.html#slide-6" aria-label="Present slide 6 · Composed retrieval">
+<img src="assets/slides/06.png" width="1600" height="900" alt="Composed retrieval" loading="lazy">
+</a>
+<figcaption><a href="#slide-6">6 / 12 &nbsp; Composed retrieval</a>
+
+<a class="expand" href="assets/slides/06.png">Full size ↗</a></figcaption>
+</figure>
+
+<figure id="slide-7">
+<a class="frame" href="present.html#slide-7" aria-label="Present slide 7 · Text and video to audio">
+<img src="assets/slides/07.png" width="1600" height="900" alt="Text and video to audio" loading="lazy">
+</a>
+<figcaption><a href="#slide-7">7 / 12 &nbsp; Text and video to audio</a>
+
+<a class="expand" href="assets/slides/07.png">Full size ↗</a></figcaption>
+</figure>
+
+<figure id="slide-8">
+<a class="frame" href="present.html#slide-8" aria-label="Present slide 8 · Architecture evolution">
+<img src="assets/slides/08.png" width="1600" height="900" alt="Architecture evolution" loading="lazy">
+</a>
+<figcaption><a href="#slide-8">8 / 12 &nbsp; Architecture evolution</a>
+
+<a class="expand" href="assets/slides/08.png">Full size ↗</a></figcaption>
+</figure>
+
+<figure id="slide-9">
+<a class="frame" href="present.html#slide-9" aria-label="Present slide 9 · Direct embedding">
+<img src="assets/slides/09.png" width="1600" height="900" alt="Direct embedding" loading="lazy">
+</a>
+<figcaption><a href="#slide-9">9 / 12 &nbsp; Direct embedding</a>
+
+<a class="expand" href="assets/slides/09.png">Full size ↗</a></figcaption>
+</figure>
+
+<figure id="slide-10">
+<a class="frame" href="present.html#slide-10" aria-label="Present slide 10 · Reason then embed">
+<img src="assets/slides/10.png" width="1600" height="900" alt="Reason then embed" loading="lazy">
+</a>
+<figcaption><a href="#slide-10">10 / 12 &nbsp; Reason then embed</a>
+
+<a class="expand" href="assets/slides/10.png">Full size ↗</a></figcaption>
+</figure>
+
+<figure id="slide-11">
+<a class="frame" href="present.html#slide-11" aria-label="Present slide 11 · MMEBv3 target">
+<img src="assets/slides/11.png" width="1600" height="900" alt="MMEBv3 target" loading="lazy">
+</a>
+<figcaption><a href="#slide-11">11 / 12 &nbsp; MMEBv3 target</a>
+
+<a class="expand" href="assets/slides/11.png">Full size ↗</a></figcaption>
+</figure>
+
+<figure id="slide-12">
+<a class="frame" href="present.html#slide-12" aria-label="Present slide 12 · Next experiments">
+<img src="assets/slides/12.png" width="1600" height="900" alt="Next experiments" loading="lazy">
+</a>
+<figcaption><a href="#slide-12">12 / 12 &nbsp; Next experiments</a>
+
+<a class="expand" href="assets/slides/12.png">Full size ↗</a></figcaption>
+</figure>
+
+</div></div>
+<script>
+const frames=[...document.querySelectorAll('.deck figure')], links=document.querySelectorAll('.deck nav a');
+let active=-1;
+function follow(){
+ const focus=innerHeight*.43;
+ let i=frames.findLastIndex(f=>f.getBoundingClientRect().top<=focus);
+ i=Math.max(i,0);
+ if(active===i)return;
+ if(active>=0)links[active].removeAttribute('aria-current');
+ links[i].setAttribute('aria-current','location');
+ document.getElementById('play').href='present.html#'+frames[i].id;
+ active=i;
+}
+window.addEventListener('scroll',follow,{passive:true});follow();
+</script>
+<header class="notes-head" id="notes"><h2>Meeting notes</h2><a href="#slide-1">Back to slides ↑</a></header>
+
 <div class="layout">
 <aside id="contents"><div><b>Contents</b><a href="#start-with-the-direction-of-retrieval">Start with the direction of retrieval</a><a href="#which-input-carries-the-missing-clue">Which input carries the missing clue?</a><a href="#three-ways-to-form-an-embedding">Three ways to form an embedding</a><a href="#establish-a-baseline-first">Establish a baseline first</a></div></aside>
 <article class="prose"><h2 id="start-with-the-direction-of-retrieval">Start with the direction of retrieval</h2>
