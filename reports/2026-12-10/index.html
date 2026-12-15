@@ -143,7 +143,10 @@
 <header class="mast wrap">
 <a href="../../index.html" class="brand"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#184fc1"/><path d="M7 23V13h4v10zm7 0V6h4v17zm7 0V10h4v13z" fill="#fff"/></svg>Jilan Xu</a>
 <span class="name">Research progress</span>
-<nav><a href="../../index.html#archive">Archive ↓</a></nav>
+<nav>
+<a class="all-slides" href="../../reports/slides.html"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4.5" y="3" width="14" height="11" rx="1.5"/><path d="M1.5 6v9.5a1.5 1.5 0 0 0 1.5 1.5h12"/></svg>All slides</a>
+<a href="../../index.html#archive">Archive ↓</a>
+</nav>
 </header>
 <main class="wrap">
 
@@ -157,6 +160,7 @@
 <div class="actions"><a class="text" href="#notes">Notes ↓</a>
 <a class="button" id="play" href="present.html">▶&nbsp; Present</a></div>
 </header>
+
 <div class="deck">
 <aside><nav aria-label="Slides">
 <b>12 slides</b>
@@ -190,11 +194,13 @@
 
 <figure id="slide-1">
 
+
 <div class="frame paper"><section class="level2 cover">
 <h2 class="cover">Multimodal Retrieval Meeting</h2>
 <p>Jilan Xu</p>
 <p>10/12/2026</p>
 </section></div>
+
 
 <figcaption><a href="#slide-1">1 / 12 &nbsp; Multimodal Retrieval Meeting</a>
 
@@ -202,6 +208,7 @@
 </figure>
 
 <figure id="slide-2">
+
 
 <div class="frame paper"><section class="level2 outline">
 <h2 class="outline">Outline</h2>
@@ -223,12 +230,14 @@
 </ul>
 </section></div>
 
+
 <figcaption><a href="#slide-2">2 / 12 &nbsp; Outline</a>
 <span>Private meeting logistics omitted.</span>
 <a class="expand" href="present.html#slide-2">Present ↗</a></figcaption>
 </figure>
 
 <figure id="slide-3">
+
 
 <div class="frame paper"><section class="level2 band architecture">
 <h2 class="band architecture">Architecture</h2>
@@ -243,12 +252,14 @@
 <p><img src="assets/figures/projector.png" alt="WeMM with a trainable audio projector and frozen vision, audio and language models" /></p>
 </section></div>
 
+
 <figcaption><a href="#slide-3">3 / 12 &nbsp; Architecture</a>
 
 <a class="expand" href="present.html#slide-3">Present ↗</a></figcaption>
 </figure>
 
 <figure id="slide-4">
+
 
 <div class="frame paper"><section class="level2 leader">
 <h2 class="leader">Current performance on MMEBv3</h2>
@@ -310,12 +321,14 @@
 </div>
 </section></div>
 
+
 <figcaption><a href="#slide-4">4 / 12 &nbsp; MMEBv3 leaderboard</a>
 
 <a class="expand" href="present.html#slide-4">Present ↗</a></figcaption>
 </figure>
 
 <figure id="slide-5">
+
 
 <div class="frame paper"><section class="level2 wemm">
 <h2 class="wemm">Well, things are different this morning…</h2>
@@ -342,12 +355,14 @@ Jinjing Huang, Chen Ling, Rihong Qiu, Feng Lin, Fengyun Rao‡, Jing LYU</p>
 </div>
 </section></div>
 
+
 <figcaption><a href="#slide-5">5 / 12 &nbsp; WeMM-Embedding-Omni</a>
 
 <a class="expand" href="present.html#slide-5">Present ↗</a></figcaption>
 </figure>
 
 <figure id="slide-6">
+
 
 <div class="frame paper"><section class="level2 untitled comparison">
 <h2 class="untitled comparison">Model comparison</h2>
@@ -466,12 +481,14 @@ Jinjing Huang, Chen Ling, Rihong Qiu, Feng Lin, Fengyun Rao‡, Jing LYU</p>
 <p>Even this 0.9B WeMM-Embedding-Omni model can beat AuroLA-Omni-7B</p>
 </section></div>
 
+
 <figcaption><a href="#slide-6">6 / 12 &nbsp; Model comparison</a>
 
 <a class="expand" href="present.html#slide-6">Present ↗</a></figcaption>
 </figure>
 
 <figure id="slide-7">
+
 
 <div class="frame paper"><section class="level2 band task">
 <h2 class="band task">Task: Ranked List Truncation (RLT) for Re-Ranking</h2>
@@ -487,12 +504,14 @@ Jinjing Huang, Chen Ling, Rihong Qiu, Feng Lin, Fengyun Rao‡, Jing LYU</p>
 </ul>
 </section></div>
 
+
 <figcaption><a href="#slide-7">7 / 12 &nbsp; Ranked list truncation</a>
 
 <a class="expand" href="present.html#slide-7">Present ↗</a></figcaption>
 </figure>
 
 <figure id="slide-8">
+
 
 <div class="frame paper"><section class="level2 band method">
 <h2 class="band method">Method: Adaptive Top-K via Ranked List Truncation (RLT)</h2>
@@ -532,12 +551,14 @@ Prompt: Given the query and ordered sampled candidates, output stop index k* bef
 </div>
 </section></div>
 
+
 <figcaption><a href="#slide-8">8 / 12 &nbsp; Adaptive Top-K method</a>
 
 <a class="expand" href="present.html#slide-8">Present ↗</a></figcaption>
 </figure>
 
 <figure id="slide-9">
+
 
 <div class="frame paper"><section class="level2 band oxford">
 <h2 class="band oxford">Adaptive Top-K Reranking: R-Oxford +1M (Mean)</h2>
@@ -766,12 +787,14 @@ Prompt: Given the query and ordered sampled candidates, output stop index k* bef
 </div>
 </section></div>
 
+
 <figcaption><a href="#slide-9">9 / 12 &nbsp; R-Oxford +1M</a>
 <span>Archive note: the slide names DINOv2. The plotted R-Oxford results use SuperGlobal → AMES.</span>
 <a class="expand" href="present.html#slide-9">Present ↗</a></figcaption>
 </figure>
 
 <figure id="slide-10">
+
 
 <div class="frame paper"><section class="level2 band additional">
 <h2 class="band additional">Adaptive Top-K Reranking Across Additional Benchmarks</h2>
@@ -1391,12 +1414,14 @@ Prompt: Given the query and ordered sampled candidates, output stop index k* bef
 </div>
 </section></div>
 
+
 <figcaption><a href="#slide-10">10 / 12 &nbsp; Additional benchmarks</a>
 <span>At matched depth, adaptive scored higher on R-Paris and INSTRE, lower on GLDv2 and SOP-1K.</span>
 <a class="expand" href="present.html#slide-10">Present ↗</a></figcaption>
 </figure>
 
 <figure id="slide-11">
+
 
 <div class="frame paper"><section class="level2 untitled flare">
 <h2 class="untitled flare">FLARE</h2>
@@ -1533,12 +1558,14 @@ Zhenhao Weng²       Wentao Zhang²˒⁴‡</p>
 </table>
 </section></div>
 
+
 <figcaption><a href="#slide-11">11 / 12 &nbsp; FLARE</a>
 
 <a class="expand" href="present.html#slide-11">Present ↗</a></figcaption>
 </figure>
 
 <figure id="slide-12">
+
 
 <div class="frame paper"><section class="level2 todo">
 <h2 class="todo">TODO</h2>
@@ -1548,6 +1575,7 @@ Zhenhao Weng²       Wentao Zhang²˒⁴‡</p>
 <li>More details on LAION-Audio-XL data, what about the speech data.</li>
 </ol>
 </section></div>
+
 
 <figcaption><a href="#slide-12">12 / 12 &nbsp; Next steps</a>
 

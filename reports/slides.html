@@ -1,0 +1,1984 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All slides · Jilan Xu</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+
+@scope (#week-2026-12-10) {
+.paper{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:white;min-width:0;min-height:0}
+.paper[hidden]{display:none}
+.paper>section{width:1600px;height:900px;position:absolute;top:0;left:0;transform-origin:top left;transform:scale(var(--zoom,1));background:white;color:#080808;font:32px/1.2 "Times New Roman",serif;text-align:left}
+.paper :is(p,ol,ul,li,h2,table,th,td){margin:0;padding:0;letter-spacing:normal;color:inherit;text-wrap:wrap}
+.paper h2{font:40px/1.15 "Times New Roman",serif;padding:15px 12px}
+.paper img{display:block;width:auto;height:auto}
+.paper a{color:#145ac5;text-decoration:underline}
+.paper table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+.paper td,.paper th{border:none;background:none;white-space:nowrap}
+.paper .curve{display:block;width:100%;height:auto}
+.paper .point .readout{display:none}
+.paper .point:hover .readout{display:block}
+.paper .point{cursor:crosshair}
+.paper .untitled>h2{display:none}
+.paper .band{background:#f8fafc}
+.paper .band>h2{font:bold 39px/1.2 Arial,sans-serif;letter-spacing:-.7px;color:white;background:#0f172a;padding:20px 20px 0 64px;height:76px}
+.paper .band>h2+p{height:60px;background:#0f172a;border-bottom:7px solid #2563eb;color:#cbd5e1;padding:5px 0 0 64px;font:23px/1.3 Arial,sans-serif}
+.paper>section.cover{background:#162349;color:white;text-align:center;padding-top:280px}
+.paper .cover h2{font-size:66px;margin-bottom:59px}
+.paper .cover p{font-size:50px;line-height:95px;margin-right:46px}
+.paper .outline>ul{margin:0 25px 0 42px;font-size:29px;line-height:45px}
+.paper .outline ul ul{font-size:24px;padding-left:61px;list-style:disc}
+.paper .outline>ul>li:nth-child(n+3){margin-top:45px}
+.paper .strategy{margin:13px 0 0 54px;font-size:31px;line-height:56px}
+.paper :is(.strategy,.todo) ol{padding-left:42px}
+.paper :is(.strategy,.todo) li{padding-left:39px}
+.paper .architecture img{position:absolute;top:323px;left:274px;width:961px}
+.paper .leader h2{padding-top:7px;height:78px}
+.paper .leaderboard{width:1354px;font:14px/1.3 monospace;text-align:left;color:#303338;table-layout:fixed}
+.paper .leaderboard th,.paper .leaderboard td{padding-left:5px;border-right:1px solid #e8e8ed}
+.paper .leaderboard th{height:54px;white-space:normal;overflow-wrap:anywhere;vertical-align:middle}
+.paper .leaderboard th:nth-child(1){width:66px}
+.paper .leaderboard th:nth-child(2){width:244px}
+.paper .leaderboard th:nth-child(3){width:94px}
+.paper .leaderboard th:nth-child(4){width:81px}
+.paper .leaderboard th:nth-child(5){width:86px}
+.paper .leaderboard th:nth-child(11){width:86px}
+.paper .leaderboard td{height:36.1px}
+.paper .leaderboard td:nth-child(2){color:#2362ef;text-decoration:underline}
+.paper .leaderboard tbody tr:nth-child(odd){background:#f8f8fa}
+.paper .leaderboard tbody tr:nth-child(8){border-top:5px solid red}
+.paper .leaderboard tbody tr:nth-child(19){outline:5px solid red;outline-offset:-1px}
+.paper .leader :is(.now,.before){position:absolute;right:0;width:260px;top:290px;font:26px/55px 'Times New Roman',serif}
+.paper .leader .before{top:785px}
+.paper .wemm h2{font-size:36px}
+.paper .wemm>ul{position:absolute;left:70px;top:108px;line-height:56px;font-size:31px}
+.paper .wemm li{padding-left:22px}
+.paper .wemm img{position:absolute;width:1128px;height:633px;top:267px;object-fit:contain}
+.paper .wemm .citation{position:absolute;right:19px;top:6px;width:571px;text-align:center;font:700 14px/1.42 Arial,sans-serif;border-top:1px solid #3e9987}
+.paper .wemm .citation p:first-child{font-size:20px;line-height:1.26;padding:13px 9px;border-bottom:1px solid #3e9987;margin-bottom:8px}
+.paper .highlights{position:absolute;left:1136px;top:316px;width:445px;font-size:24px;line-height:45px}
+.paper .highlights p{margin-bottom:17px}
+.paper .models{position:absolute;left:40px;top:16px;width:1220px;border-block:2.5px solid;font:24px/1.05 'Times New Roman',serif;text-align:center}
+.paper .models th{font:bold 23px/1 Arial,sans-serif;height:40px;border-bottom:1px solid}
+.paper .models td{height:29px}
+.paper .models td:first-child,.paper .models th[rowspan]:first-child{text-align:left;padding-left:15px;width:396px}
+.paper .models td span{color:#3494d9;text-decoration:underline}
+.paper .models tbody tr:first-child{height:41px;border-bottom:1px solid;font:20px monospace}
+.paper .models tr.ours{font:700 23px Arial,sans-serif;background:#f0f0f0}
+.paper .models tr:nth-child(6),.paper .models tr:nth-child(16){border-top:2px solid}
+.paper .models tr.box{outline:5px solid red;outline-offset:-1px}
+.paper .comparison>p{position:absolute;top:386px;left:1266px;width:330px;font-size:27px;line-height:60px}
+.paper .schematic{position:absolute;top:182px;left:62px;width:1476px;height:271px;border:2px solid #cbd6e5;background:white;text-align:center;font:20px Arial,sans-serif;color:#4e6182}
+.paper .schematic img{width:1420px;margin:34px auto 39px}
+.paper .task ul{position:absolute;top:490px;left:78px;width:1440px;font-size:32px;line-height:48px;color:#334461;list-style-position:inside}
+.paper .task li{margin-bottom:19px}
+.paper .task strong{color:#0e1933}
+.paper .red{font-weight:bold;color:#df0a32}
+.paper .blue{font-weight:bold;color:#1446fb}
+.paper .explanation{position:absolute;font-size:26px;line-height:1.23}
+.paper .explanation ol{list-style-position:inside}
+.paper .explanation li{margin-top:31px}
+.paper .oxford>.curve{position:absolute;top:167px;left:6px;width:1062px}
+.paper .oxford .explanation{left:1090px;top:187px;width:476px}
+.paper .additional .plots{display:grid;grid-template-columns:568px 568px;gap:15px 40px;margin-top:13px}
+.paper .additional .explanation{left:1206px;top:172px;width:375px}
+.paper .method .explanation{left:1168px;top:162px;width:413px}
+.paper .todo ol{font-size:32px;line-height:56px;margin-left:10px}
+.paper .process{position:absolute;top:169px;left:15px;width:1129px;height:698px;font:18px/1.26 Arial,sans-serif;color:#14233b}
+.paper .process>div{position:absolute;background:white;border:2px solid #c8d6ed}
+.paper .cut{inset:0 0 auto;height:213px;padding:24px 45px;font-size:20px}
+.paper .cut span{position:absolute;display:block;text-align:center}
+.paper .cut .positive{right:155px;top:26px;color:#00845e;font-size:17px}
+.paper .cut .negative{right:50px;top:26px;color:#8da0b7;font-size:17px}
+.paper .cut .cutoff{left:337px;top:49px;width:191px;height:36px;border-radius:6px;padding:7px;background:#e11b46;color:white;font-size:17px;font-weight:bold}
+.paper .cut .cutoff::after{content:'';position:absolute;top:32px;left:50%;width:0;height:91px;border-left:3px dashed #e11b46}
+.paper .cut :is(.keep,.skip){top:90px;padding:10px;height:76px;border:3px solid #0ba77b;color:#04785a;background:#edfcf4;border-radius:15px;font-size:18px}
+.paper .cut .keep{left:31px;width:393px}
+.paper .cut .skip{left:443px;width:646px;color:#64748b;border-color:#aab8ca;background:#f1f5f9}
+.paper .cut :is(.hits,.tail,.first,.last,.stop){top:174px;font-size:17px;font-weight:bold}
+.paper .first{left:48px}.paper .stop{left:425px;color:#e11b46}.paper .last{right:56px}
+.paper .cut .hits{left:127px;color:#009d72;word-spacing:16px;font-size:22px;top:171px}
+.paper .cut .tail{left:484px;color:#c5d3e2;word-spacing:24px;font-size:22px;top:171px}
+.paper .process .predict{top:271px;left:0;width:100%;height:116px;color:white;background:#0f172a;border:3px solid #285af7;border-radius:20px;padding:14px 22px 10px 328px;font-size:18px}
+.paper .predict strong{display:inline-block;font-size:19px;margin-bottom:4px}
+.paper .predict .model{position:absolute;top:20px;left:34px;background:#2563eb;border-radius:14px;font:bold 27px/70px Arial,sans-serif;text-align:center;width:253px}
+.paper .predict::before,.paper .predict::after{content:'';position:absolute;left:540px;top:-56px;width:32px;height:48px;background:#e02348;clip-path:polygon(50% 0,100% 36%,72% 36%,72% 100%,28% 100%,28% 36%,0 36%)}
+.paper .predict::after{top:115px;background:#2563eb}
+.paper .process :is(.query,.samples){top:440px;height:258px;text-align:center;padding:15px 20px;font-size:17px}
+.paper .process .query{width:249px;border:3px solid #2563eb;background:#eff6ff;color:#1851ed}
+.paper .process .samples{left:276px;width:853px}
+.paper .query:after{content:'+';position:absolute;right:-24px;top:99px;color:#637695;font:bold 32px Arial}
+.paper .query p:last-child{color:#51627a}
+.paper .samples p+p{display:flex;align-items:center;justify-content:space-between;font-weight:bold}
+.paper .process img{width:196px;height:147px;object-fit:cover;margin:12px auto}
+.paper .ellipsis{color:#536887;font-size:26px}
+.paper .flare .citation{position:absolute;width:570px;left:10px;top:22px;text-align:center;border-top:7px solid;font-size:15px}
+.paper .flare .citation p:first-child{padding:18px 4px 16px;font-size:24px;border-bottom:1px solid}
+.paper .flare .citation p:nth-child(2){font-weight:bold;padding:11px 0 6px;line-height:1.55}
+.paper .flare>p:first-of-type{position:absolute;left:635px;top:33px;font-size:26px}
+.paper .flare a{color:inherit;text-decoration:none}
+.paper .flare img{position:absolute;left:0;top:257px;width:812px;height:633px}
+.paper .flare table{position:absolute;text-align:center;border-block:2px solid}
+.paper .flare thead,.paper .flare tbody{border-bottom:1px solid}
+.paper .benchmarks{left:860px;top:87px;width:642px;height:320px;font-size:14.5px}
+.paper .benchmarks td:first-of-type{text-align:left}
+.paper .benchmarks td:last-child{color:#b11;font-weight:bold}
+.paper .benchmarks tr.own{font-weight:bold}.paper .benchmarks tr.own td:last-child{color:green}
+.paper .benchmarks tr.own:not(.own+.own){border-top:1px solid}
+.paper .retrieval{left:810px;top:447px;width:774px;height:440px;font-size:16.5px}
+.paper .retrieval :is(td,th){padding:0 2px}
+.paper .retrieval thead tr:first-child,.paper .retrieval thead tr:nth-child(2){border-bottom:1px solid}
+.paper .retrieval tbody td:first-child,.paper .retrieval tbody td:last-child{text-align:left}
+.paper .retrieval tbody td:nth-child(8){border-left:1px solid}
+.paper .retrieval tbody th{background:#e8effc}
+.paper .retrieval tbody:nth-of-type(2) th{background:#fff5e0}
+.paper .retrieval tbody:nth-of-type(3) th{background:#e8f4e9}
+.paper .retrieval tbody tr:last-child td:nth-child(n+2):nth-child(-n+7){font-weight:bold}
+.paper .cut .tail .late{display:inline;position:static;color:#009d72}
+.paper .models tbody tr:nth-child(13) td:nth-child(n+4):nth-child(-n+6),.paper .models tbody tr:nth-child(23) td:nth-child(6){font-family:Arial,sans-serif;font-weight:bold}
+.paper .models tr.ours:nth-last-child(-n+3) td:nth-child(n+3){font-weight:normal}
+.paper .models tr.ours:nth-last-child(2) td:is(:nth-child(4),:nth-child(7)),.paper .models tr.ours:last-child td:is(:nth-child(3),:nth-child(5),:nth-child(8),:nth-child(9)){font-weight:bold}
+
+}
+
+</style>
+</head>
+<body class="collection">
+<header class="toolbar">
+<nav class="wrap" aria-label="All slides">
+<a href="../index.html">← Home</a>
+<h1>All slides</h1>
+<select aria-label="Jump to meeting">
+<option value="2026-12-17" title="How far should we rerank?">17 Dec 2026</option><option value="2026-12-10" title="An audio projector for WeMM and adaptive reranking">10 Dec 2026</option><option value="2026-12-04" title="When does retrieval need both sound and vision?">4 Dec 2026</option>
+</select>
+<button id="prev" aria-label="Previous slide" title="Previous slide (←)">←</button>
+<output aria-label="Slide position">1 / 27</output>
+<button id="next" aria-label="Next slide" title="Next slide (→)">→</button>
+</nav>
+</header>
+<main class="wrap">
+
+<section id="week-2026-12-17">
+
+<header>
+<div class="meta"><time datetime="2026-12-17">17 Dec 2026</time> <span>/</span> 3 slides</div>
+<h2><a href="2026-12-17/index.html">How far should we rerank? ↗</a></h2>
+</header>
+
+
+
+<figure id="s-2026-12-17-1" data-date="2026-12-17">
+
+
+
+<a class="frame" href="2026-12-17/present.html#slide-1" aria-label="Present slide 1 · Multimodal Retrieval Meeting">
+<img src="2026-12-17/assets/slides-da1864893977/01.png" width="1600" height="900" alt="Multimodal Retrieval Meeting" loading="lazy">
+</a>
+
+
+
+<figcaption>
+<a href="#s-2026-12-17-1">1 / 3 &nbsp; Multimodal Retrieval Meeting</a>
+<a class="expand" href="2026-12-17/present.html#slide-1">Present ↗</a>
+
+</figcaption>
+</figure>
+
+
+
+<figure id="s-2026-12-17-2" data-date="2026-12-17">
+
+
+
+<a class="frame" href="2026-12-17/present.html#slide-2" aria-label="Present slide 2 · R-Oxford · early stops">
+<img src="2026-12-17/assets/slides-da1864893977/02.png" width="1600" height="900" alt="R-Oxford · early stops" loading="lazy">
+</a>
+
+
+
+<figcaption>
+<a href="#s-2026-12-17-2">2 / 3 &nbsp; R-Oxford · early stops</a>
+<a class="expand" href="2026-12-17/present.html#slide-2">Present ↗</a>
+
+</figcaption>
+</figure>
+
+
+
+<figure id="s-2026-12-17-3" data-date="2026-12-17">
+
+
+
+<a class="frame" href="2026-12-17/present.html#slide-3" aria-label="Present slide 3 · R-Oxford · longer rankings">
+<img src="2026-12-17/assets/slides-da1864893977/03.png" width="1600" height="900" alt="R-Oxford · longer rankings" loading="lazy">
+</a>
+
+
+
+<figcaption>
+<a href="#s-2026-12-17-3">3 / 3 &nbsp; R-Oxford · longer rankings</a>
+<a class="expand" href="2026-12-17/present.html#slide-3">Present ↗</a>
+
+</figcaption>
+</figure>
+
+</section>
+
+<section id="week-2026-12-10">
+
+<header>
+<div class="meta"><time datetime="2026-12-10">10 Dec 2026</time> <span>/</span> 12 slides</div>
+<h2><a href="2026-12-10/index.html">An audio projector for WeMM and adaptive reranking ↗</a></h2>
+</header>
+
+
+
+<figure id="s-2026-12-10-1" data-date="2026-12-10">
+
+
+
+<div class="frame paper"><section class="level2 cover">
+<h2 class="cover">Multimodal Retrieval Meeting</h2>
+<p>Jilan Xu</p>
+<p>10/12/2026</p>
+</section></div>
+
+
+
+<figcaption>
+<a href="#s-2026-12-10-1">1 / 12 &nbsp; Multimodal Retrieval Meeting</a>
+<a class="expand" href="2026-12-10/present.html#slide-1">Present ↗</a>
+
+</figcaption>
+</figure>
+
+
+
+<figure id="s-2026-12-10-2" data-date="2026-12-10">
+
+
+
+<div class="frame paper"><section class="level2 outline">
+<h2 class="outline">Outline</h2>
+<ul>
+<li><strong>Our idea:</strong> we can build an agentic MLLM embedding model for omni-modal retrieval (mostly video &amp; audio)</li>
+<li>For now, we can just call our act-then-embed model AgentEmbed-Omni:
+<ul>
+<li>We fix WeMM-Embedding-2B, attach a frozen audio encoder from Qwen3-Omni-30B-A3B and only train the MLP projector</li>
+<li>By training on the 1.4M AudioVerse dataset, this model achieves 58.1 on MMEBv3, outperforming AuroLA-Omni (47.3).</li>
+<li>Now we are training this model on 5M audio data by combining AudioVerse (1.4M) and LAION-Audio-XL (4M).</li>
+</ul></li>
+<li>Adaptive Top-K value for re-ranking
+<ul>
+<li>This is a special research topic called Ranked List Truncation (RLT) <a href="https://arxiv.org/abs/2404.18185">https://arxiv.org/abs/2404.18185</a></li>
+<li>We prompt GPT-6.1-Sol to estimate the stop index given uniformly sampled candidates: (query, cand1, cand10, cand20, …, cand400)</li>
+<li>We can achieve ~98% of the re-ranking performance while saving 72%–91% pairs</li>
+</ul></li>
+<li>Running evaluations on VALOR and FLARE, to see whether they are qualified as audiovisual benchmarks for WISE development.</li>
+</ul>
+</section></div>
+
+
+
+<figcaption>
+<a href="#s-2026-12-10-2">2 / 12 &nbsp; Outline</a>
+<a class="expand" href="2026-12-10/present.html#slide-2">Present ↗</a>
+<span>Private meeting logistics omitted.</span>
+</figcaption>
+</figure>
+
+
+
+<figure id="s-2026-12-10-3" data-date="2026-12-10">
+
+
+
+<div class="frame paper"><section class="level2 band architecture">
+<h2 class="band architecture">Architecture</h2>
+<p>We attach another audio encoder (Qwen3-Omni-30B-A3B) to WeMM-Embedding-2B model</p>
+<div class="strategy">
+<p><strong>Goal:</strong> we first train a powerful omni-embedding model (close to SoTA on MMEBv3), then add reasoning/tool call.</p>
+<ol type="1">
+<li>We keep vision encoder, audio encoder, LLM frozen and only train the audio-MLP</li>
+<li>We train this model on (i) 1M AudioVerse or (ii) 1M AudioVerse + 4M LAION-Audio-XL data</li>
+</ol>
+</div>
+<p><img src="2026-12-10/assets/figures/projector.png" alt="WeMM with a trainable audio projector and frozen vision, audio and language models" /></p>
+</section></div>
+
+
+
+<figcaption>
+<a href="#s-2026-12-10-3">3 / 12 &nbsp; Architecture</a>
+<a class="expand" href="2026-12-10/present.html#slide-3">Present ↗</a>
+
+</figcaption>
+</figure>
+
+
+
+<figure id="s-2026-12-10-4" data-date="2026-12-10">
+
+
+
+<div class="frame paper"><section class="level2 leader">
+<h2 class="leader">Current performance on MMEBv3</h2>
+<table class="leaderboard">
+
+<thead><tr><th>Rank</th><th>Models</th><th>Size(B)</th><th>Date</th><th>Overall</th><th>Overall-V3</th><th>Text-Overall</th><th>Audio-Overall</th><th>Agent-Overall</th><th>Image-Overall</th><th>Video-Overall</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Sentio</td><td>10.2</td><td>unknown</td><td>61.69</td><td>48.46</td><td>48.98</td><td>36.81</td><td>50.57</td><td>80.9</td><td>75.04</td></tr>
+
+<tr><td>2</td><td>OmniEVIE-4B (Full)</td><td>4.54</td><td>26-11-24</td><td>60.68</td><td>48.23</td><td>52.97</td><td>0</td><td>54.14</td><td>77.92</td><td>70.08</td></tr>
+
+<tr><td>3</td><td>Wianmu-5B-v0</td><td>5.25</td><td>26-10-16</td><td>60.45</td><td>47.5</td><td>48.13</td><td>42.93</td><td>48</td><td>79.73</td><td>71.56</td></tr>
+
+<tr><td>4</td><td>OmniEVIE-4B (Compressed)</td><td>4.54</td><td>26-11-24</td><td>60.06</td><td>47.59</td><td>51.77</td><td>0</td><td>54.03</td><td>77.26</td><td>69.62</td></tr>
+
+<tr><td>5</td><td>WeMM-Embedding-9B</td><td>9.41</td><td>26-08-24</td><td>59.33</td><td>44.54</td><td>48.76</td><td>0</td><td>50.1</td><td>80.99</td><td>74.31</td></tr>
+
+<tr><td>6</td><td>Ovis-Omni-Embedding-3B</td><td>3</td><td>26-09-03</td><td>58.46</td><td>46.53</td><td>47.15</td><td>50.08</td><td>45.52</td><td>77.55</td><td>64.99</td></tr>
+
+<tr><td>7</td><td>Wianmu-3B-v0</td><td>2.91</td><td>26-09-29</td><td>58.16</td><td>44.37</td><td>45.3</td><td>41.16</td><td>44.11</td><td>78.67</td><td>70.79</td></tr>
+
+<tr><td>8</td><td>WeMM-Embedding-4B</td><td>4.54</td><td>26-08-24</td><td>57.97</td><td>43.2</td><td>47.88</td><td>0</td><td>48.06</td><td>79.78</td><td>72.11</td></tr>
+
+<tr><td>9</td><td>Ovis-Omni-Embedding-v0.5-3B</td><td>3</td><td>26-08-20</td><td>57.42</td><td>45.19</td><td>46.51</td><td>48.59</td><td>43.85</td><td>76.56</td><td>63.97</td></tr>
+
+<tr><td>10</td><td>WeMM-Embedding-2B</td><td>2.21</td><td>26-08-24</td><td>55.77</td><td>40.32</td><td>45.34</td><td>0</td><td>44.05</td><td>78.63</td><td>70.82</td></tr>
+
+<tr><td>11</td><td>Tianmu-Emb-Uni</td><td>8</td><td>26-08-06</td><td>53.27</td><td>41.36</td><td>43.62</td><td>38.94</td><td>39.42</td><td>73.83</td><td>59.37</td></tr>
+
+<tr><td>12</td><td>Ovis-Omni-Embedding-v0.1-3B</td><td>3</td><td>26-08-03</td><td>53.09</td><td>40.94</td><td>44.75</td><td>47.82</td><td>35.9</td><td>74.35</td><td>61.8</td></tr>
+
+<tr><td>13</td><td>UEmbed-9B (hybrid)</td><td>9</td><td>26-08-13</td><td>52.26</td><td>38.63</td><td>46.64</td><td>0</td><td>39.46</td><td>71.28</td><td>59.07</td></tr>
+
+<tr><td>14</td><td>UEmbed-9B (dense)</td><td>9</td><td>26-08-12</td><td>52.22</td><td>38.6</td><td>46.64</td><td>0</td><td>39.39</td><td>71.22</td><td>59.02</td></tr>
+
+<tr><td>15</td><td>UEmbed-9B (sparse)</td><td>9</td><td>26-08-12</td><td>51.77</td><td>38.35</td><td>46.13</td><td>0</td><td>39.36</td><td>70.51</td><td>57.5</td></tr>
+
+<tr><td>16</td><td>UEmbed-4B (dense)</td><td>4</td><td>26-08-12</td><td>51.01</td><td>37.53</td><td>46.21</td><td>0</td><td>37.33</td><td>69.5</td><td>57.01</td></tr>
+
+<tr><td>17</td><td>UEmbed-4B (sparse)</td><td>4</td><td>26-08-12</td><td>50.85</td><td>37.74</td><td>46.01</td><td>0</td><td>38.04</td><td>68.67</td><td>56.01</td></tr>
+
+<tr><td>18</td><td>UEmbed-2B (dense)</td><td>2</td><td>26-08-12</td><td>48.61</td><td>36.16</td><td>44.19</td><td>0</td><td>36.34</td><td>65.92</td><td>49.96</td></tr>
+
+<tr><td>19</td><td>AuroLA-Omni-7B</td><td>7</td><td>unknown</td><td>48.19</td><td>36.78</td><td>36.54</td><td>50.49</td><td>34.06</td><td>66.32</td><td>52</td></tr>
+
+<tr><td>20</td><td>UEmbed-2B (sparse)</td><td>2</td><td>26-08-12</td><td>47.76</td><td>35.38</td><td>43.27</td><td>0</td><td>35.52</td><td>65.19</td><td>47.65</td></tr>
+
+<tr><td>21</td><td>AuroLA-Omni-3B</td><td>3</td><td>unknown</td><td>47.33</td><td>36.71</td><td>35.19</td><td>46.84</td><td>36.46</td><td>63.79</td><td>48.86</td></tr>
+</tbody>
+
+</table>
+<div class="now">
+<p>← we are here now</p>
+<p>(Avg: ~58.1)</p>
+</div>
+<div class="before">
+<p>← our previous model</p>
+<p>(Avg: 48.2)</p>
+</div>
+</section></div>
+
+
+
+<figcaption>
+<a href="#s-2026-12-10-4">4 / 12 &nbsp; MMEBv3 leaderboard</a>
+<a class="expand" href="2026-12-10/present.html#slide-4">Present ↗</a>
+
+</figcaption>
+</figure>
+
+
+
+<figure id="s-2026-12-10-5" data-date="2026-12-10">
+
+
+
+<div class="frame paper"><section class="level2 wemm">
+<h2 class="wemm">Well, things are different this morning…</h2>
+<div class="citation">
+<p><strong>WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales</strong></p>
+<p>Junjie Zhou*, Ke Mei*†, Lei Li*, Tianyi Wang*, Qijie Wei, Guanyou He,<br />
+Jinjing Huang, Chen Ling, Rihong Qiu, Feng Lin, Fengyun Rao‡, Jing LYU</p>
+<p>WeChat Vision, Tencent Inc.</p>
+</div>
+<ul>
+<li><strong>Bad news:</strong> we keep falling on the MMEBv3 leaderboard</li>
+<li><strong>Good news:</strong> we can simply take the WeMM-Embedding-Omni now, and proceed to adding reasoning &amp; tool calling.</li>
+<li>The architecture highlights are shown below. I haven’t gone through training &amp; data details.</li>
+</ul>
+<p><img src="2026-12-10/assets/figures/wemm.png" alt="WeMM-Video backbone and window-level Q-Former audio encoder" /></p>
+<div class="highlights">
+<p><strong>Highlights:</strong></p>
+<p><strong>1. Audio projector:</strong></p>
+<p>Window-level qformer + linear (ours: MLP)</p>
+<p><strong>2. Token sequence:</strong></p>
+<p><strong>(i)</strong> Interleaved video-audio token for video with audio, <strong>(ii)</strong> separate audio sequence for native audio input</p>
+<p><strong>3. Multi-embedding tokens:</strong></p>
+<p><strong>(i)</strong> image-only <strong>(ii)</strong> image+video <strong>(iii)</strong> image + video + native audio</p>
+</div>
+</section></div>
+
+
+
+<figcaption>
+<a href="#s-2026-12-10-5">5 / 12 &nbsp; WeMM-Embedding-Omni</a>
+<a class="expand" href="2026-12-10/present.html#slide-5">Present ↗</a>
+
+</figcaption>
+</figure>
+
+
+
+<figure id="s-2026-12-10-6" data-date="2026-12-10">
+
+
+
+<div class="frame paper"><section class="level2 untitled comparison">
+<h2 class="untitled comparison">Model comparison</h2>
+<table class="models">
+
+<thead><tr><th rowspan="2">Model</th><th rowspan="2">Size</th><th rowspan="2">AVG</th><th colspan="6">Per-Category Performance</th></tr>
+<tr><th>Image</th><th>Video</th><th>VisDoc</th><th>Audio</th><th>Text</th><th>Agent</th></tr></thead>
+<tbody>
+
+<tr class=" ">
+<td># tasks →</td><td></td><td>190</td><td>37</td><td>18</td><td>24</td><td>11</td><td>53</td><td>47</td>
+</tr>
+
+<tr class=" ">
+<td>InterestFM-UIR-CAFe <span>[57]†♢</span></td><td>0.9B</td><td>–</td><td>55.4</td><td>35.9</td><td>50.3</td><td>–</td><td>–</td><td>–</td>
+</tr>
+
+<tr class=" ">
+<td>jina-embeddings-v5-omni-nano <span>[18]‡</span></td><td>1.0B</td><td>38.9</td><td>30.0</td><td>28.1</td><td>67.5</td><td>28.7</td><td>38.9</td><td>38.1</td>
+</tr>
+
+<tr class=" ">
+<td>EmbeddingGemma 2 <span>[47]*</span></td><td>0.7B</td><td>43.1</td><td>56.4</td><td>50.7</td><td>67.8</td><td>22.9</td><td>35.1</td><td>30.7</td>
+</tr>
+
+<tr class="ours box">
+<td>WeMM-Embedding-Omni</td><td>0.9B</td><td>58.1</td><td>73.0</td><td>66.5</td><td>78.5</td><td>49.9</td><td>45.6</td><td>48.8</td>
+</tr>
+
+<tr class=" ">
+<td>VLM2Vec-V2 <span>[32]</span></td><td>2B</td><td>37.6</td><td>63.3</td><td>34.7</td><td>63.5</td><td>0.0</td><td>24.5</td><td>28.7</td>
+</tr>
+
+<tr class=" ">
+<td>jina-embeddings-v5-omni-small <span>[18]‡</span></td><td>1.6B</td><td>43.0</td><td>43.2</td><td>37.6</td><td>69.9</td><td>29.0</td><td>40.3</td><td>37.7</td>
+</tr>
+
+<tr class=" ">
+<td>Omni-Embed-Nemotron <span>[55]</span></td><td>3B</td><td>43.6</td><td>43.4</td><td>41.4</td><td>72.3</td><td>36.5</td><td>39.1</td><td>36.5</td>
+</tr>
+
+<tr class=" ">
+<td>E5-Omni <span>[8]</span></td><td>3B</td><td>44.8</td><td>63.5</td><td>48.9</td><td>73.5</td><td>30.8</td><td>27.2</td><td>36.9</td>
+</tr>
+
+<tr class=" ">
+<td>AuroLA-Omni <span>[53]</span></td><td>3B</td><td>47.3</td><td>63.8</td><td>48.9</td><td>69.2</td><td>46.8</td><td>35.2</td><td>36.5</td>
+</tr>
+
+<tr class=" ">
+<td>UEmbed <span>[41]</span></td><td>2B</td><td>48.6</td><td>65.9</td><td>50.0</td><td>77.0</td><td>0.0</td><td>44.2</td><td>36.3</td>
+</tr>
+
+<tr class=" ">
+<td>Qwen3-VL-Embedding <span>[27]</span></td><td>2B</td><td>51.0</td><td>74.1</td><td>61.9</td><td>79.2</td><td>0.0</td><td>39.1</td><td>39.3</td>
+</tr>
+
+<tr class=" ">
+<td>WeMM-Embedding <span>[65]</span></td><td>2B</td><td>55.8</td><td>78.6</td><td>70.8</td><td>80.8</td><td>0.0</td><td>45.3</td><td>44.0</td>
+</tr>
+
+<tr class=" ">
+<td>Ovis-Omni-Embedding <span>[35]</span></td><td>3B</td><td>58.5</td><td>77.5</td><td>65.0</td><td>78.3</td><td>50.1</td><td>47.1</td><td>45.5</td>
+</tr>
+
+<tr class="ours ">
+<td>WeMM-Embedding-Omni</td><td>3B</td><td>61.8</td><td>78.2</td><td>70.8</td><td>80.8</td><td>54.3</td><td>49.2</td><td>51.7</td>
+</tr>
+
+<tr class=" ">
+<td>WAVE <span>[43]</span></td><td>7B</td><td>26.0</td><td>41.5</td><td>43.1</td><td>42.8</td><td>31.9</td><td>13.7</td><td>11.3</td>
+</tr>
+
+<tr class=" ">
+<td>GME <span>[59]</span></td><td>7B</td><td>42.8</td><td>55.2</td><td>38.4</td><td>73.6</td><td>0.0</td><td>37.1</td><td>35.6</td>
+</tr>
+
+<tr class=" ">
+<td>LCO-Embedding-Omni <span>[51]</span></td><td>7B</td><td>43.3</td><td>56.3</td><td>53.0</td><td>69.2</td><td>43.2</td><td>33.0</td><td>27.8</td>
+</tr>
+
+<tr class=" ">
+<td>E5-Omni <span>[8]</span></td><td>7B</td><td>47.3</td><td>70.5</td><td>50.8</td><td>75.4</td><td>43.0</td><td>27.4</td><td>36.7</td>
+</tr>
+
+<tr class=" box">
+<td>AuroLA-Omni <span>[53]</span></td><td>7B</td><td>48.2</td><td>66.3</td><td>52.0</td><td>69.7</td><td>50.5</td><td>36.5</td><td>34.1</td>
+</tr>
+
+<tr class=" ">
+<td>UEmbed <span>[41]</span></td><td>9B</td><td>52.2</td><td>71.2</td><td>59.0</td><td>79.2</td><td>0.0</td><td>46.6</td><td>39.4</td>
+</tr>
+
+<tr class=" ">
+<td>Qwen3-VL-Embedding <span>[27]</span></td><td>8B</td><td>53.5</td><td>79.0</td><td>67.2</td><td>82.4</td><td>0.0</td><td>42.5</td><td>38.4</td>
+</tr>
+
+<tr class=" ">
+<td>WeMM-Embedding <span>[65]</span></td><td>9B</td><td>59.3</td><td>81.0</td><td>74.3</td><td>83.3</td><td>0.0</td><td>48.8</td><td>50.1</td>
+</tr>
+
+<tr class="ours ">
+<td>WeMM-Embedding-Omni</td><td>5B</td><td>63.8</td><td>79.4</td><td>72.8</td><td>82.2</td><td>56.6</td><td>52.5</td><td>52.9</td>
+</tr>
+
+<tr class="ours ">
+<td>WeMM-Embedding-Omni</td><td>9B</td><td>64.7</td><td>81.1</td><td>74.5</td><td>82.9</td><td>57.0</td><td>52.9</td><td>54.1</td>
+</tr>
+
+<tr class="ours ">
+<td>WeMM-Embedding-Omni</td><td>35B-A3B</td><td>65.4</td><td>80.8</td><td>75.1</td><td>82.7</td><td>54.1</td><td>54.8</td><td>55.2</td>
+</tr>
+</tbody>
+
+</table>
+<p>Even this 0.9B WeMM-Embedding-Omni model can beat AuroLA-Omni-7B</p>
+</section></div>
+
+
+
+<figcaption>
+<a href="#s-2026-12-10-6">6 / 12 &nbsp; Model comparison</a>
+<a class="expand" href="2026-12-10/present.html#slide-6">Present ↗</a>
+
+</figcaption>
+</figure>
+
+
+
+<figure id="s-2026-12-10-7" data-date="2026-12-10">
+
+
+
+<div class="frame paper"><section class="level2 band task">
+<h2 class="band task">Task: Ranked List Truncation (RLT) for Re-Ranking</h2>
+<p>Meng et al., "Ranked List Truncation for Large Language Model-based Re-Ranking", SIGIR ’24 (arXiv:2404.18185)</p>
+<div class="schematic">
+<p><img src="2026-12-10/assets/figures/truncation.png" alt="Ranked list truncation followed by re-ranking of the prefix" /></p>
+<p><strong>Figure 1:</strong> <em>Schematic diagram of Ranked List Truncation (RLT) in the "retrieve-then-re-rank" setup (Meng et al., SIGIR ’24).</em></p>
+</div>
+<ul>
+<li><strong>Task Definition:</strong> Given a retrieved list (a, b, c, d, e), RLT predicts a <span class="red">query-specific cut-off k*</span> (✂) so only the top-k* prefix (a, b, c) is sent to the re-ranker, while the untouched tail (d, e) is appended afterward.</li>
+<li><strong>Why Adaptive k*?</strong> Instead of using one fixed Top-K for all queries, per-query truncation saves heavy re-ranking cost on easy queries and avoids feeding noisy tail distractors into the re-ranker.</li>
+<li><span class="blue">What we did:</span> Bring RLT to instance-level retrieval by prompting <span class="blue">GPT</span> on sampled candidates to predict the stop index k* directly.</li>
+</ul>
+</section></div>
+
+
+
+<figcaption>
+<a href="#s-2026-12-10-7">7 / 12 &nbsp; Ranked list truncation</a>
+<a class="expand" href="2026-12-10/present.html#slide-7">Present ↗</a>
+
+</figcaption>
+</figure>
+
+
+
+<figure id="s-2026-12-10-8" data-date="2026-12-10">
+
+
+
+<div class="frame paper"><section class="level2 band method">
+<h2 class="band method">Method: Adaptive Top-K via Ranked List Truncation (RLT)</h2>
+<p>Prompting GPT-6.1-Sol on ordered uniformly sampled candidates (Top-1, Top-10, ..., Top-400) to predict a stop index k*</p>
+<div class="process">
+<div class="cut">
+<p><strong>3. Adaptive Truncation Output</strong> <span class="positive">● Positive</span> <span class="negative">● Negative</span></p>
+<p><span class="cutoff">Stop Index k*</span></p>
+<p><span class="keep"><strong>Keep &amp; Rerank (Top-1 … k*)</strong><br />
+High positive probability</span> <span class="skip"><strong>Truncate &amp; Skip (k*+1 … 400)</strong><br />
+Sparse / no positives · Saves 72%–91% pairs</span></p>
+<p><span class="first">Top-1</span> <span class="hits">● ● ● ● ● ● ● ●</span> <span class="stop">k*</span> <span class="tail">● ● <span class="late">●</span> ● ● ● ● ● ● ● ●</span> <span class="last">Top-400</span></p>
+</div>
+<div class="predict">
+<p><span class="model">GPT-6.1-Sol</span></p>
+<p><strong>2. MLLM Stop-Index Prediction</strong><br />
+Prompt: Given the query and ordered sampled candidates, output stop index k* before positives become sparse / absent. Output a single stop index from {1, 10, 20, …, 400}</p>
+</div>
+<div class="query">
+<p><strong>1. Query</strong></p>
+<p><img src="2026-12-10/assets/figures/query.jpg" alt="R-Oxford query" /></p>
+<p>R-Oxford</p>
+</div>
+<div class="samples">
+<p><strong>Uniformly Sampled Candidates in Rank Order (Top-1, Top-10, Top-20, ..., Top-400)</strong></p>
+<p><span class="candidate"><img src="2026-12-10/assets/figures/rank-1.jpg" alt="First candidate" />Top-1</span> <span class="candidate"><img src="2026-12-10/assets/figures/rank-10.jpg" alt="Tenth candidate" />Top-10</span> <span class="ellipsis">• • •</span> <span class="candidate"><img src="2026-12-10/assets/figures/rank-400.jpg" alt="Last candidate" />Top-400</span></p>
+</div>
+</div>
+<div class="explanation">
+<p><strong>Pipeline:</strong></p>
+<ol start="0" type="1">
+<li>First-stage retrieval (e.g. DINOv2)</li>
+<li>We feed both the query and uniformly sampled candidate images (in rank order) to GPT-6.1-Sol, and prompt it to output a stop index k.</li>
+<li>Then we only perform reranking from 1 to k, and leave the order from k+1 to N (total candidates) unchanged.</li>
+<li>In this way, we only re-rank k pairs rather than N. And this value k differs across queries.</li>
+</ol>
+</div>
+</section></div>
+
+
+
+<figcaption>
+<a href="#s-2026-12-10-8">8 / 12 &nbsp; Adaptive Top-K method</a>
+<a class="expand" href="2026-12-10/present.html#slide-8">Present ↗</a>
+
+</figcaption>
+</figure>
+
+
+
+<figure id="s-2026-12-10-9" data-date="2026-12-10">
+
+
+
+<div class="frame paper"><section class="level2 band oxford">
+<h2 class="band oxford">Adaptive Top-K Reranking: R-Oxford +1M (Mean)</h2>
+<p>Uniform Top-K curve (K = 0 → 1600) vs. Adaptive (mixed*) — achieves 81.58 with 89.21% pair savings vs. Top-1600</p>
+<svg class="curve" role="group" viewBox="0 0 980 622" aria-label="R-Oxford +1M (Mean) · Uniform and adaptive reranking">
+<defs><linearGradient id="d2026-12-10-wash-oxford" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#2563eb" stop-opacity=".11"/><stop offset="1" stop-color="#2563eb" stop-opacity="0"/></linearGradient></defs>
+<rect x="1" y="1" width="978" height="620" stroke="#dbe4ee" fill="white" rx="20"/>
+<g font-family="Arial,sans-serif" fill="#121a2c" font-size="18">
+<text x="38" y="64" font-size="28" font-weight="700">R-Oxford +1M (Mean)</text>
+<rect x="671" y="35" width="270" height="36" rx="18" stroke="#fecdd3" fill="#fff1f2"/>
+<text x="806" y="59" font-weight="bold" text-anchor="middle" fill="#de123d">−89.21% pairs vs. Top-1600</text>
+<path d="M38 98h31" stroke="#2563eb" stroke-width="4"/><circle cx="53" cy="98" r="4" fill="#2563eb"/>
+<text x="78" y="104" fill="#475569">Uniform Top-K</text>
+<path d="M237 90l8 8-8 8-8-8Z" fill="#2563eb"/>
+<text x="254" y="104" fill="#475569">Uniform (matched)</text>
+<path d="M418 98h28" stroke="#ee1746" stroke-dasharray="5 3" stroke-width="3"/>
+<text x="454" y="104" fill="#dc143c" font-weight="600">Adaptive (mixed*)</text>
+<g fill="#64748b" font-size="17"><text x="38" y="145">Score (%)</text>
+<path d="M112 519.0H926" stroke="#d7e1ed"/><text x="99" y="525.0" text-anchor="end">78</text><path d="M112 459.83H926" stroke="#d7e1ed"/><text x="99" y="465.83" text-anchor="end">79</text><path d="M112 400.67H926" stroke="#d7e1ed"/><text x="99" y="406.67" text-anchor="end">80</text><path d="M112 341.5H926" stroke="#d7e1ed"/><text x="99" y="347.5" text-anchor="end">81</text><path d="M112 282.33H926" stroke="#d7e1ed"/><text x="99" y="288.33" text-anchor="end">82</text><path d="M112 223.17H926" stroke="#d7e1ed"/><text x="99" y="229.17" text-anchor="end">83</text><path d="M112 164.0H926" stroke="#d7e1ed"/><text x="99" y="170.0" text-anchor="end">84</text>
+<path d="M136.0 519v6" stroke="#78879e"/><text x="136.0" y="548" text-anchor="middle">0</text><path d="M231.75 519v6" stroke="#78879e"/><text x="231.75" y="548" text-anchor="middle">200</text><path d="M327.5 519v6" stroke="#78879e"/><text x="327.5" y="548" text-anchor="middle">400</text><path d="M423.25 519v6" stroke="#78879e"/><text x="423.25" y="548" text-anchor="middle">600</text><path d="M519.0 519v6" stroke="#78879e"/><text x="519.0" y="548" text-anchor="middle">800</text><path d="M614.75 519v6" stroke="#78879e"/><text x="614.75" y="548" text-anchor="middle">1000</text><path d="M710.5 519v6" stroke="#78879e"/><text x="710.5" y="548" text-anchor="middle">1200</text><path d="M806.25 519v6" stroke="#78879e"/><text x="806.25" y="548" text-anchor="middle">1400</text><path d="M902.0 519v6" stroke="#78879e"/><text x="902.0" y="548" text-anchor="middle">1600</text>
+<path d="M112 164V519H926" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="518" y="579" text-anchor="middle" font-size="18" fill="#475569">Top-K Candidates (K = 0: w/o rerank)</text></g>
+
+<polygon points="136,519 136.0,495.98 159.94,369.44 183.88,318.4 207.81,286.93 231.75,263.32 255.69,261.83 279.62,256.73 303.56,243.06 327.5,230.25 351.44,224.63 375.38,220.63 399.31,217.76 423.25,215.92 447.19,215.5 471.12,214.83 495.06,216.25 519.0,212.57 542.94,209.5 566.88,207.5 590.81,206.08 614.75,202.44 638.69,201.18 662.62,199.98 686.56,198.91 710.5,197.57 734.44,194.22 758.38,194.16 782.31,193.47 806.25,193.49 830.19,193.51 854.12,193.54 878.06,193.57 902.0,193.59  902,519" fill="url(#d2026-12-10-wash-oxford)"/>
+<polyline points="136.0,495.98 159.94,369.44 183.88,318.4 207.81,286.93 231.75,263.32 255.69,261.83 279.62,256.73 303.56,243.06 327.5,230.25 351.44,224.63 375.38,220.63 399.31,217.76 423.25,215.92 447.19,215.5 471.12,214.83 495.06,216.25 519.0,212.57 542.94,209.5 566.88,207.5 590.81,206.08 614.75,202.44 638.69,201.18 662.62,199.98 686.56,198.91 710.5,197.57 734.44,194.22 758.38,194.16 782.31,193.47 806.25,193.49 830.19,193.51 854.12,193.54 878.06,193.57 902.0,193.59 " stroke="#2563eb" stroke-width="3.5" stroke-linejoin="round" fill="none"/>
+<circle cx="136.0" cy="495.98" r="5" fill="white" stroke="#2563eb" stroke-width="3"/><circle cx="159.94" cy="369.44" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="183.88" cy="318.4" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="207.81" cy="286.93" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="231.75" cy="263.32" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="255.69" cy="261.83" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="279.62" cy="256.73" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="303.56" cy="243.06" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="327.5" cy="230.25" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="351.44" cy="224.63" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="375.38" cy="220.63" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="399.31" cy="217.76" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="423.25" cy="215.92" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="447.19" cy="215.5" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="471.12" cy="214.83" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="495.06" cy="216.25" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="519.0" cy="212.57" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="542.94" cy="209.5" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="566.88" cy="207.5" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="590.81" cy="206.08" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="614.75" cy="202.44" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="638.69" cy="201.18" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="662.62" cy="199.98" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="686.56" cy="198.91" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="710.5" cy="197.57" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="734.44" cy="194.22" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="758.38" cy="194.16" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="782.31" cy="193.47" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="806.25" cy="193.49" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="830.19" cy="193.51" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="854.12" cy="193.54" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="878.06" cy="193.57" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="902.0" cy="193.59" r="5" fill="white" stroke="#2563eb" stroke-width="3"/>
+<text x="150" y="510.98" fill="#475569">78.39</text>
+<text x="909" y="178.59" text-anchor="end" fill="#2050db">83.50</text>
+
+<path d="M218.82 519V268.81" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 7"/>
+<path d="M112 307.18H926" stroke="#f31544" stroke-width="3" stroke-dasharray="10 6"/>
+<path d="M218.82 255.81l13 13-13 13-13-13Z" stroke="white" stroke-width="3" fill="#2563eb"/>
+<g font-weight="bold" font-size="16" text-anchor="middle">
+<g transform="translate(238.82,232.81)">
+<rect x="-72" y="-16" width="144" height="32" fill="#eff6ff" stroke="#93c5fd" rx="8"/><text y="6" fill="#1d4ed8">Top-173: 82.23</text></g>
+<g transform="translate(842,283.18)">
+<rect x="-72" y="-16" width="144" height="32" fill="#fff1f2" stroke="#fecdd3" rx="8"/><text y="6" fill="#dc143c">Adaptive: 81.58</text></g></g>
+<rect x="612" y="377" width="302" height="129" rx="11" fill="white" stroke="#d5dfeb"/>
+<path d="M628 442H898" stroke="#d5dfeb"/>
+
+<g font-size="16" fill="#64748b" transform="translate(628,405)"><text>w/o rerank</text><text x="268" text-anchor="end" font-weight="600">78.39</text></g>
+
+<g font-size="16" fill="#64748b" transform="translate(628,429)"><text>Full rerank (Top-1600)</text><text x="268" text-anchor="end" font-weight="600">83.50</text></g>
+
+<g font-size="16" fill="#e11d48" transform="translate(628,466)"><text>┄  Adaptive (mixed*)</text><text x="268" text-anchor="end" font-weight="600">81.58</text></g>
+
+<g font-size="16" fill="#2563eb" transform="translate(628,490)"><text>◆  Uniform (Top-173)</text><text x="268" text-anchor="end" font-weight="600">82.23</text></g>
+
+
+<g class="point" transform="translate(136.0 495.98)" aria-label="K 0, score 78.39">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 0 · 78.39</text></g>
+</g>
+
+<g class="point" transform="translate(159.94 369.44)" aria-label="K 50, score 80.53">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 50 · 80.53</text></g>
+</g>
+
+<g class="point" transform="translate(183.88 318.4)" aria-label="K 100, score 81.39">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 100 · 81.39</text></g>
+</g>
+
+<g class="point" transform="translate(207.81 286.93)" aria-label="K 150, score 81.92">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 150 · 81.92</text></g>
+</g>
+
+<g class="point" transform="translate(231.75 263.32)" aria-label="K 200, score 82.32">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 200 · 82.32</text></g>
+</g>
+
+<g class="point" transform="translate(255.69 261.83)" aria-label="K 250, score 82.35">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 250 · 82.35</text></g>
+</g>
+
+<g class="point" transform="translate(279.62 256.73)" aria-label="K 300, score 82.43">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 300 · 82.43</text></g>
+</g>
+
+<g class="point" transform="translate(303.56 243.06)" aria-label="K 350, score 82.66">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 350 · 82.66</text></g>
+</g>
+
+<g class="point" transform="translate(327.5 230.25)" aria-label="K 400, score 82.88">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 400 · 82.88</text></g>
+</g>
+
+<g class="point" transform="translate(351.44 224.63)" aria-label="K 450, score 82.98">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 450 · 82.98</text></g>
+</g>
+
+<g class="point" transform="translate(375.38 220.63)" aria-label="K 500, score 83.04">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 500 · 83.04</text></g>
+</g>
+
+<g class="point" transform="translate(399.31 217.76)" aria-label="K 550, score 83.09">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 550 · 83.09</text></g>
+</g>
+
+<g class="point" transform="translate(423.25 215.92)" aria-label="K 600, score 83.12">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 600 · 83.12</text></g>
+</g>
+
+<g class="point" transform="translate(447.19 215.5)" aria-label="K 650, score 83.13">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 650 · 83.13</text></g>
+</g>
+
+<g class="point" transform="translate(471.12 214.83)" aria-label="K 700, score 83.14">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 700 · 83.14</text></g>
+</g>
+
+<g class="point" transform="translate(495.06 216.25)" aria-label="K 750, score 83.12">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 750 · 83.12</text></g>
+</g>
+
+<g class="point" transform="translate(519.0 212.57)" aria-label="K 800, score 83.18">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 800 · 83.18</text></g>
+</g>
+
+<g class="point" transform="translate(542.94 209.5)" aria-label="K 850, score 83.23">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 850 · 83.23</text></g>
+</g>
+
+<g class="point" transform="translate(566.88 207.5)" aria-label="K 900, score 83.26">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 900 · 83.26</text></g>
+</g>
+
+<g class="point" transform="translate(590.81 206.08)" aria-label="K 950, score 83.29">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 950 · 83.29</text></g>
+</g>
+
+<g class="point" transform="translate(614.75 202.44)" aria-label="K 1000, score 83.35">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1000 · 83.35</text></g>
+</g>
+
+<g class="point" transform="translate(638.69 201.18)" aria-label="K 1050, score 83.37">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1050 · 83.37</text></g>
+</g>
+
+<g class="point" transform="translate(662.62 199.98)" aria-label="K 1100, score 83.39">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1100 · 83.39</text></g>
+</g>
+
+<g class="point" transform="translate(686.56 198.91)" aria-label="K 1150, score 83.41">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1150 · 83.41</text></g>
+</g>
+
+<g class="point" transform="translate(710.5 197.57)" aria-label="K 1200, score 83.43">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1200 · 83.43</text></g>
+</g>
+
+<g class="point" transform="translate(734.44 194.22)" aria-label="K 1250, score 83.49">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1250 · 83.49</text></g>
+</g>
+
+<g class="point" transform="translate(758.38 194.16)" aria-label="K 1300, score 83.49">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1300 · 83.49</text></g>
+</g>
+
+<g class="point" transform="translate(782.31 193.47)" aria-label="K 1350, score 83.50">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1350 · 83.50</text></g>
+</g>
+
+<g class="point" transform="translate(806.25 193.49)" aria-label="K 1400, score 83.50">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1400 · 83.50</text></g>
+</g>
+
+<g class="point" transform="translate(830.19 193.51)" aria-label="K 1450, score 83.50">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1450 · 83.50</text></g>
+</g>
+
+<g class="point" transform="translate(854.12 193.54)" aria-label="K 1500, score 83.50">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1500 · 83.50</text></g>
+</g>
+
+<g class="point" transform="translate(878.06 193.57)" aria-label="K 1550, score 83.50">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1550 · 83.50</text></g>
+</g>
+
+<g class="point" transform="translate(902.0 193.59)" aria-label="K 1600, score 83.50">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1600 · 83.50</text></g>
+</g>
+
+</g></svg>
+<div class="explanation">
+<p><strong>Retriever:</strong> DINOv2<br />
+<strong>Re-ranker:</strong> AMES</p>
+<ol type="1">
+<li>We plot the re-ranking mAP with fixed Top-{0, 50, 100, 150, …, 1600}</li>
+<li>Top-0 means w/o re-rank (mAP: 78.4)</li>
+<li>AMES reports Top-1600 re-rank (83.5)</li>
+<li>Our adaptive re-rank achieves 81.6, about 97.7% of Top-1600 re-rank, while using 89.2% fewer pairs.</li>
+<li>We also compare with a uniform Top-K baseline. If our adaptive-K consumes M pairs in total, we compare with a <strong>fixed Top-K= M/#queries</strong> for each query. This baseline is still a bit higher than our adaptive approach.</li>
+</ol>
+</div>
+</section></div>
+
+
+
+<figcaption>
+<a href="#s-2026-12-10-9">9 / 12 &nbsp; R-Oxford +1M</a>
+<a class="expand" href="2026-12-10/present.html#slide-9">Present ↗</a>
+<span>Archive note: the slide names DINOv2. The plotted R-Oxford results use SuperGlobal → AMES.</span>
+</figcaption>
+</figure>
+
+
+
+<figure id="s-2026-12-10-10" data-date="2026-12-10">
+
+
+
+<div class="frame paper"><section class="level2 band additional">
+<h2 class="band additional">Adaptive Top-K Reranking Across Additional Benchmarks</h2>
+<p>Top row: K = 0 → 1600 (R-Paris +1M, GLDv2 private) · Bottom row: K = 0 → 400 (SOP-1K, INSTRE)</p>
+<div class="plots">
+<svg class="curve" role="group" viewBox="0 0 980 622" aria-label="R-Paris +1M (Mean) · Uniform and adaptive reranking">
+<defs><linearGradient id="d2026-12-10-wash-paris" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#2563eb" stop-opacity=".11"/><stop offset="1" stop-color="#2563eb" stop-opacity="0"/></linearGradient></defs>
+<rect x="1" y="1" width="978" height="620" stroke="#dbe4ee" fill="white" rx="20"/>
+<g font-family="Arial,sans-serif" fill="#121a2c" font-size="18">
+<text x="38" y="64" font-size="28" font-weight="700">R-Paris +1M (Mean)</text>
+<rect x="671" y="35" width="270" height="36" rx="18" stroke="#fecdd3" fill="#fff1f2"/>
+<text x="806" y="59" font-weight="bold" text-anchor="middle" fill="#de123d">−71.94% pairs vs. Top-1600</text>
+<path d="M38 98h31" stroke="#2563eb" stroke-width="4"/><circle cx="53" cy="98" r="4" fill="#2563eb"/>
+<text x="78" y="104" fill="#475569">Uniform Top-K</text>
+<path d="M237 90l8 8-8 8-8-8Z" fill="#2563eb"/>
+<text x="254" y="104" fill="#475569">Uniform (matched)</text>
+<path d="M418 98h28" stroke="#ee1746" stroke-dasharray="5 3" stroke-width="3"/>
+<text x="454" y="104" fill="#dc143c" font-weight="600">Adaptive (mixed*)</text>
+<g fill="#64748b" font-size="17"><text x="38" y="145">Score (%)</text>
+<path d="M112 519.0H926" stroke="#d7e1ed"/><text x="99" y="525.0" text-anchor="end">82</text><path d="M112 448.0H926" stroke="#d7e1ed"/><text x="99" y="454.0" text-anchor="end">83</text><path d="M112 377.0H926" stroke="#d7e1ed"/><text x="99" y="383.0" text-anchor="end">84</text><path d="M112 306.0H926" stroke="#d7e1ed"/><text x="99" y="312.0" text-anchor="end">85</text><path d="M112 235.0H926" stroke="#d7e1ed"/><text x="99" y="241.0" text-anchor="end">86</text><path d="M112 164.0H926" stroke="#d7e1ed"/><text x="99" y="170.0" text-anchor="end">87</text>
+<path d="M136.0 519v6" stroke="#78879e"/><text x="136.0" y="548" text-anchor="middle">0</text><path d="M231.75 519v6" stroke="#78879e"/><text x="231.75" y="548" text-anchor="middle">200</text><path d="M327.5 519v6" stroke="#78879e"/><text x="327.5" y="548" text-anchor="middle">400</text><path d="M423.25 519v6" stroke="#78879e"/><text x="423.25" y="548" text-anchor="middle">600</text><path d="M519.0 519v6" stroke="#78879e"/><text x="519.0" y="548" text-anchor="middle">800</text><path d="M614.75 519v6" stroke="#78879e"/><text x="614.75" y="548" text-anchor="middle">1000</text><path d="M710.5 519v6" stroke="#78879e"/><text x="710.5" y="548" text-anchor="middle">1200</text><path d="M806.25 519v6" stroke="#78879e"/><text x="806.25" y="548" text-anchor="middle">1400</text><path d="M902.0 519v6" stroke="#78879e"/><text x="902.0" y="548" text-anchor="middle">1600</text>
+<path d="M112 164V519H926" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="518" y="579" text-anchor="middle" font-size="18" fill="#475569">Top-K Candidates (K = 0: w/o rerank)</text></g>
+
+<polygon points="136,519 136.0,497.79 159.94,480.89 183.88,428.43 207.81,410.17 231.75,378.39 255.69,337.24 279.62,306.32 303.56,285.3 327.5,269.65 351.44,261.57 375.38,250.92 399.31,244.59 423.25,240.57 447.19,234.24 471.12,227.87 495.06,221.36 519.0,217.58 542.94,212.51 566.88,209.71 590.81,207.18 614.75,204.03 638.69,199.97 662.62,197.61 686.56,195.53 710.5,193.69 734.44,192.6 758.38,191.92 782.31,191.67 806.25,191.21 830.19,190.75 854.12,190.8 878.06,190.62 902.0,190.25  902,519" fill="url(#d2026-12-10-wash-paris)"/>
+<polyline points="136.0,497.79 159.94,480.89 183.88,428.43 207.81,410.17 231.75,378.39 255.69,337.24 279.62,306.32 303.56,285.3 327.5,269.65 351.44,261.57 375.38,250.92 399.31,244.59 423.25,240.57 447.19,234.24 471.12,227.87 495.06,221.36 519.0,217.58 542.94,212.51 566.88,209.71 590.81,207.18 614.75,204.03 638.69,199.97 662.62,197.61 686.56,195.53 710.5,193.69 734.44,192.6 758.38,191.92 782.31,191.67 806.25,191.21 830.19,190.75 854.12,190.8 878.06,190.62 902.0,190.25 " stroke="#2563eb" stroke-width="3.5" stroke-linejoin="round" fill="none"/>
+<circle cx="136.0" cy="497.79" r="5" fill="white" stroke="#2563eb" stroke-width="3"/><circle cx="159.94" cy="480.89" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="183.88" cy="428.43" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="207.81" cy="410.17" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="231.75" cy="378.39" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="255.69" cy="337.24" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="279.62" cy="306.32" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="303.56" cy="285.3" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="327.5" cy="269.65" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="351.44" cy="261.57" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="375.38" cy="250.92" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="399.31" cy="244.59" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="423.25" cy="240.57" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="447.19" cy="234.24" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="471.12" cy="227.87" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="495.06" cy="221.36" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="519.0" cy="217.58" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="542.94" cy="212.51" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="566.88" cy="209.71" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="590.81" cy="207.18" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="614.75" cy="204.03" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="638.69" cy="199.97" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="662.62" cy="197.61" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="686.56" cy="195.53" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="710.5" cy="193.69" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="734.44" cy="192.6" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="758.38" cy="191.92" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="782.31" cy="191.67" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="806.25" cy="191.21" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="830.19" cy="190.75" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="854.12" cy="190.8" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="878.06" cy="190.62" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="902.0" cy="190.25" r="5" fill="white" stroke="#2563eb" stroke-width="3"/>
+<text x="150" y="512.79" fill="#475569">82.30</text>
+<text x="909" y="175.25" text-anchor="end" fill="#2050db">86.63</text>
+
+<path d="M350.96 519V261.27" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 7"/>
+<path d="M112 252.04H926" stroke="#f31544" stroke-width="3" stroke-dasharray="10 6"/>
+<path d="M350.96 248.26999999999998l13 13-13 13-13-13Z" stroke="white" stroke-width="3" fill="#2563eb"/>
+<g font-weight="bold" font-size="16" text-anchor="middle">
+<g transform="translate(440.96,293.27)">
+<rect x="-72" y="-16" width="144" height="32" fill="#eff6ff" stroke="#93c5fd" rx="8"/><text y="6" fill="#1d4ed8">Top-449: 85.63</text></g>
+<g transform="translate(842,276.03999999999996)">
+<rect x="-72" y="-16" width="144" height="32" fill="#fff1f2" stroke="#fecdd3" rx="8"/><text y="6" fill="#dc143c">Adaptive: 85.76</text></g></g>
+<rect x="612" y="377" width="302" height="129" rx="11" fill="white" stroke="#d5dfeb"/>
+<path d="M628 442H898" stroke="#d5dfeb"/>
+
+<g font-size="16" fill="#64748b" transform="translate(628,405)"><text>w/o rerank</text><text x="268" text-anchor="end" font-weight="600">82.30</text></g>
+
+<g font-size="16" fill="#64748b" transform="translate(628,429)"><text>Full rerank (Top-1600)</text><text x="268" text-anchor="end" font-weight="600">86.63</text></g>
+
+<g font-size="16" fill="#e11d48" transform="translate(628,466)"><text>┄  Adaptive (mixed*)</text><text x="268" text-anchor="end" font-weight="600">85.76</text></g>
+
+<g font-size="16" fill="#2563eb" transform="translate(628,490)"><text>◆  Uniform (Top-449)</text><text x="268" text-anchor="end" font-weight="600">85.63</text></g>
+
+
+<g class="point" transform="translate(136.0 497.79)" aria-label="K 0, score 82.30">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 0 · 82.30</text></g>
+</g>
+
+<g class="point" transform="translate(159.94 480.89)" aria-label="K 50, score 82.54">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 50 · 82.54</text></g>
+</g>
+
+<g class="point" transform="translate(183.88 428.43)" aria-label="K 100, score 83.28">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 100 · 83.28</text></g>
+</g>
+
+<g class="point" transform="translate(207.81 410.17)" aria-label="K 150, score 83.53">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 150 · 83.53</text></g>
+</g>
+
+<g class="point" transform="translate(231.75 378.39)" aria-label="K 200, score 83.98">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 200 · 83.98</text></g>
+</g>
+
+<g class="point" transform="translate(255.69 337.24)" aria-label="K 250, score 84.56">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 250 · 84.56</text></g>
+</g>
+
+<g class="point" transform="translate(279.62 306.32)" aria-label="K 300, score 85.00">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 300 · 85.00</text></g>
+</g>
+
+<g class="point" transform="translate(303.56 285.3)" aria-label="K 350, score 85.29">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 350 · 85.29</text></g>
+</g>
+
+<g class="point" transform="translate(327.5 269.65)" aria-label="K 400, score 85.51">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 400 · 85.51</text></g>
+</g>
+
+<g class="point" transform="translate(351.44 261.57)" aria-label="K 450, score 85.63">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 450 · 85.63</text></g>
+</g>
+
+<g class="point" transform="translate(375.38 250.92)" aria-label="K 500, score 85.78">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 500 · 85.78</text></g>
+</g>
+
+<g class="point" transform="translate(399.31 244.59)" aria-label="K 550, score 85.86">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 550 · 85.86</text></g>
+</g>
+
+<g class="point" transform="translate(423.25 240.57)" aria-label="K 600, score 85.92">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 600 · 85.92</text></g>
+</g>
+
+<g class="point" transform="translate(447.19 234.24)" aria-label="K 650, score 86.01">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 650 · 86.01</text></g>
+</g>
+
+<g class="point" transform="translate(471.12 227.87)" aria-label="K 700, score 86.10">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 700 · 86.10</text></g>
+</g>
+
+<g class="point" transform="translate(495.06 221.36)" aria-label="K 750, score 86.19">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 750 · 86.19</text></g>
+</g>
+
+<g class="point" transform="translate(519.0 217.58)" aria-label="K 800, score 86.25">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 800 · 86.25</text></g>
+</g>
+
+<g class="point" transform="translate(542.94 212.51)" aria-label="K 850, score 86.32">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 850 · 86.32</text></g>
+</g>
+
+<g class="point" transform="translate(566.88 209.71)" aria-label="K 900, score 86.36">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 900 · 86.36</text></g>
+</g>
+
+<g class="point" transform="translate(590.81 207.18)" aria-label="K 950, score 86.39">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 950 · 86.39</text></g>
+</g>
+
+<g class="point" transform="translate(614.75 204.03)" aria-label="K 1000, score 86.44">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1000 · 86.44</text></g>
+</g>
+
+<g class="point" transform="translate(638.69 199.97)" aria-label="K 1050, score 86.49">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1050 · 86.49</text></g>
+</g>
+
+<g class="point" transform="translate(662.62 197.61)" aria-label="K 1100, score 86.53">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1100 · 86.53</text></g>
+</g>
+
+<g class="point" transform="translate(686.56 195.53)" aria-label="K 1150, score 86.56">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1150 · 86.56</text></g>
+</g>
+
+<g class="point" transform="translate(710.5 193.69)" aria-label="K 1200, score 86.58">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1200 · 86.58</text></g>
+</g>
+
+<g class="point" transform="translate(734.44 192.6)" aria-label="K 1250, score 86.60">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1250 · 86.60</text></g>
+</g>
+
+<g class="point" transform="translate(758.38 191.92)" aria-label="K 1300, score 86.61">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1300 · 86.61</text></g>
+</g>
+
+<g class="point" transform="translate(782.31 191.67)" aria-label="K 1350, score 86.61">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1350 · 86.61</text></g>
+</g>
+
+<g class="point" transform="translate(806.25 191.21)" aria-label="K 1400, score 86.62">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1400 · 86.62</text></g>
+</g>
+
+<g class="point" transform="translate(830.19 190.75)" aria-label="K 1450, score 86.62">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1450 · 86.62</text></g>
+</g>
+
+<g class="point" transform="translate(854.12 190.8)" aria-label="K 1500, score 86.62">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1500 · 86.62</text></g>
+</g>
+
+<g class="point" transform="translate(878.06 190.62)" aria-label="K 1550, score 86.63">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1550 · 86.63</text></g>
+</g>
+
+<g class="point" transform="translate(902.0 190.25)" aria-label="K 1600, score 86.63">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1600 · 86.63</text></g>
+</g>
+
+</g></svg>
+<svg class="curve" role="group" viewBox="0 0 980 622" aria-label="GLDv2 private · Uniform and adaptive reranking">
+<defs><linearGradient id="d2026-12-10-wash-gldv2" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#2563eb" stop-opacity=".11"/><stop offset="1" stop-color="#2563eb" stop-opacity="0"/></linearGradient></defs>
+<rect x="1" y="1" width="978" height="620" stroke="#dbe4ee" fill="white" rx="20"/>
+<g font-family="Arial,sans-serif" fill="#121a2c" font-size="18">
+<text x="38" y="64" font-size="28" font-weight="700">GLDv2 private</text>
+<rect x="671" y="35" width="270" height="36" rx="18" stroke="#fecdd3" fill="#fff1f2"/>
+<text x="806" y="59" font-weight="bold" text-anchor="middle" fill="#de123d">−90.79% pairs vs. Top-1600</text>
+<path d="M38 98h31" stroke="#2563eb" stroke-width="4"/><circle cx="53" cy="98" r="4" fill="#2563eb"/>
+<text x="78" y="104" fill="#475569">Uniform Top-K</text>
+<path d="M237 90l8 8-8 8-8-8Z" fill="#2563eb"/>
+<text x="254" y="104" fill="#475569">Uniform (matched)</text>
+<path d="M418 98h28" stroke="#ee1746" stroke-dasharray="5 3" stroke-width="3"/>
+<text x="454" y="104" fill="#dc143c" font-weight="600">Adaptive (mixed*)</text>
+<g fill="#64748b" font-size="17"><text x="38" y="145">Score (%)</text>
+<path d="M112 519.0H926" stroke="#d7e1ed"/><text x="99" y="525.0" text-anchor="end">33</text><path d="M112 468.29H926" stroke="#d7e1ed"/><text x="99" y="474.29" text-anchor="end">34</text><path d="M112 417.57H926" stroke="#d7e1ed"/><text x="99" y="423.57" text-anchor="end">35</text><path d="M112 366.86H926" stroke="#d7e1ed"/><text x="99" y="372.86" text-anchor="end">36</text><path d="M112 316.14H926" stroke="#d7e1ed"/><text x="99" y="322.14" text-anchor="end">37</text><path d="M112 265.43H926" stroke="#d7e1ed"/><text x="99" y="271.43" text-anchor="end">38</text><path d="M112 214.71H926" stroke="#d7e1ed"/><text x="99" y="220.71" text-anchor="end">39</text><path d="M112 164.0H926" stroke="#d7e1ed"/><text x="99" y="170.0" text-anchor="end">40</text>
+<path d="M136.0 519v6" stroke="#78879e"/><text x="136.0" y="548" text-anchor="middle">0</text><path d="M231.75 519v6" stroke="#78879e"/><text x="231.75" y="548" text-anchor="middle">200</text><path d="M327.5 519v6" stroke="#78879e"/><text x="327.5" y="548" text-anchor="middle">400</text><path d="M423.25 519v6" stroke="#78879e"/><text x="423.25" y="548" text-anchor="middle">600</text><path d="M519.0 519v6" stroke="#78879e"/><text x="519.0" y="548" text-anchor="middle">800</text><path d="M614.75 519v6" stroke="#78879e"/><text x="614.75" y="548" text-anchor="middle">1000</text><path d="M710.5 519v6" stroke="#78879e"/><text x="710.5" y="548" text-anchor="middle">1200</text><path d="M806.25 519v6" stroke="#78879e"/><text x="806.25" y="548" text-anchor="middle">1400</text><path d="M902.0 519v6" stroke="#78879e"/><text x="902.0" y="548" text-anchor="middle">1600</text>
+<path d="M112 164V519H926" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="518" y="579" text-anchor="middle" font-size="18" fill="#475569">Top-K Candidates (K = 0: w/o rerank)</text></g>
+
+<polygon points="136,519 136.0,470.61 159.94,298.4 183.88,270.73 207.81,256.88 231.75,239.55 255.69,234.17 279.62,229.68 303.56,222.03 327.5,217.83 351.44,215.09 375.38,213.84 399.31,213.91 423.25,213.91 447.19,213.64 471.12,213.39 495.06,211.85 519.0,210.57 542.94,210.37 566.88,210.28 590.81,209.13 614.75,209.12 638.69,207.92 662.62,207.38 686.56,207.65 710.5,207.41 734.44,207.0 758.38,206.57 782.31,206.32 806.25,203.87 830.19,203.7 854.12,203.73 878.06,203.84 902.0,203.23  902,519" fill="url(#d2026-12-10-wash-gldv2)"/>
+<polyline points="136.0,470.61 159.94,298.4 183.88,270.73 207.81,256.88 231.75,239.55 255.69,234.17 279.62,229.68 303.56,222.03 327.5,217.83 351.44,215.09 375.38,213.84 399.31,213.91 423.25,213.91 447.19,213.64 471.12,213.39 495.06,211.85 519.0,210.57 542.94,210.37 566.88,210.28 590.81,209.13 614.75,209.12 638.69,207.92 662.62,207.38 686.56,207.65 710.5,207.41 734.44,207.0 758.38,206.57 782.31,206.32 806.25,203.87 830.19,203.7 854.12,203.73 878.06,203.84 902.0,203.23 " stroke="#2563eb" stroke-width="3.5" stroke-linejoin="round" fill="none"/>
+<circle cx="136.0" cy="470.61" r="5" fill="white" stroke="#2563eb" stroke-width="3"/><circle cx="159.94" cy="298.4" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="183.88" cy="270.73" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="207.81" cy="256.88" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="231.75" cy="239.55" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="255.69" cy="234.17" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="279.62" cy="229.68" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="303.56" cy="222.03" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="327.5" cy="217.83" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="351.44" cy="215.09" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="375.38" cy="213.84" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="399.31" cy="213.91" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="423.25" cy="213.91" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="447.19" cy="213.64" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="471.12" cy="213.39" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="495.06" cy="211.85" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="519.0" cy="210.57" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="542.94" cy="210.37" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="566.88" cy="210.28" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="590.81" cy="209.13" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="614.75" cy="209.12" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="638.69" cy="207.92" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="662.62" cy="207.38" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="686.56" cy="207.65" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="710.5" cy="207.41" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="734.44" cy="207.0" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="758.38" cy="206.57" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="782.31" cy="206.32" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="806.25" cy="203.87" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="830.19" cy="203.7" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="854.12" cy="203.73" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="878.06" cy="203.84" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="902.0" cy="203.23" r="5" fill="white" stroke="#2563eb" stroke-width="3"/>
+<text x="150" y="485.61" fill="#475569">33.95</text>
+<text x="909" y="188.23" text-anchor="end" fill="#2050db">39.23</text>
+
+<path d="M206.38 519V256.69" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 7"/>
+<path d="M112 286.73H926" stroke="#f31544" stroke-width="3" stroke-dasharray="10 6"/>
+<path d="M206.38 243.69l13 13-13 13-13-13Z" stroke="white" stroke-width="3" fill="#2563eb"/>
+<g font-weight="bold" font-size="16" text-anchor="middle">
+<g transform="translate(226.38,220.69)">
+<rect x="-72" y="-16" width="144" height="32" fill="#eff6ff" stroke="#93c5fd" rx="8"/><text y="6" fill="#1d4ed8">Top-147: 38.17</text></g>
+<g transform="translate(842,310.73)">
+<rect x="-72" y="-16" width="144" height="32" fill="#fff1f2" stroke="#fecdd3" rx="8"/><text y="6" fill="#dc143c">Adaptive: 37.58</text></g></g>
+<rect x="612" y="377" width="302" height="129" rx="11" fill="white" stroke="#d5dfeb"/>
+<path d="M628 442H898" stroke="#d5dfeb"/>
+
+<g font-size="16" fill="#64748b" transform="translate(628,405)"><text>w/o rerank</text><text x="268" text-anchor="end" font-weight="600">33.95</text></g>
+
+<g font-size="16" fill="#64748b" transform="translate(628,429)"><text>Full rerank (Top-1600)</text><text x="268" text-anchor="end" font-weight="600">39.23</text></g>
+
+<g font-size="16" fill="#e11d48" transform="translate(628,466)"><text>┄  Adaptive (mixed*)</text><text x="268" text-anchor="end" font-weight="600">37.58</text></g>
+
+<g font-size="16" fill="#2563eb" transform="translate(628,490)"><text>◆  Uniform (Top-147)</text><text x="268" text-anchor="end" font-weight="600">38.17</text></g>
+
+
+<g class="point" transform="translate(136.0 470.61)" aria-label="K 0, score 33.95">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 0 · 33.95</text></g>
+</g>
+
+<g class="point" transform="translate(159.94 298.4)" aria-label="K 50, score 37.35">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 50 · 37.35</text></g>
+</g>
+
+<g class="point" transform="translate(183.88 270.73)" aria-label="K 100, score 37.90">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 100 · 37.90</text></g>
+</g>
+
+<g class="point" transform="translate(207.81 256.88)" aria-label="K 150, score 38.17">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 150 · 38.17</text></g>
+</g>
+
+<g class="point" transform="translate(231.75 239.55)" aria-label="K 200, score 38.51">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 200 · 38.51</text></g>
+</g>
+
+<g class="point" transform="translate(255.69 234.17)" aria-label="K 250, score 38.62">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 250 · 38.62</text></g>
+</g>
+
+<g class="point" transform="translate(279.62 229.68)" aria-label="K 300, score 38.70">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 300 · 38.70</text></g>
+</g>
+
+<g class="point" transform="translate(303.56 222.03)" aria-label="K 350, score 38.86">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 350 · 38.86</text></g>
+</g>
+
+<g class="point" transform="translate(327.5 217.83)" aria-label="K 400, score 38.94">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 400 · 38.94</text></g>
+</g>
+
+<g class="point" transform="translate(351.44 215.09)" aria-label="K 450, score 38.99">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 450 · 38.99</text></g>
+</g>
+
+<g class="point" transform="translate(375.38 213.84)" aria-label="K 500, score 39.02">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 500 · 39.02</text></g>
+</g>
+
+<g class="point" transform="translate(399.31 213.91)" aria-label="K 550, score 39.02">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 550 · 39.02</text></g>
+</g>
+
+<g class="point" transform="translate(423.25 213.91)" aria-label="K 600, score 39.02">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 600 · 39.02</text></g>
+</g>
+
+<g class="point" transform="translate(447.19 213.64)" aria-label="K 650, score 39.02">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 650 · 39.02</text></g>
+</g>
+
+<g class="point" transform="translate(471.12 213.39)" aria-label="K 700, score 39.03">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 700 · 39.03</text></g>
+</g>
+
+<g class="point" transform="translate(495.06 211.85)" aria-label="K 750, score 39.06">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 750 · 39.06</text></g>
+</g>
+
+<g class="point" transform="translate(519.0 210.57)" aria-label="K 800, score 39.08">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 800 · 39.08</text></g>
+</g>
+
+<g class="point" transform="translate(542.94 210.37)" aria-label="K 850, score 39.09">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 850 · 39.09</text></g>
+</g>
+
+<g class="point" transform="translate(566.88 210.28)" aria-label="K 900, score 39.09">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 900 · 39.09</text></g>
+</g>
+
+<g class="point" transform="translate(590.81 209.13)" aria-label="K 950, score 39.11">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 950 · 39.11</text></g>
+</g>
+
+<g class="point" transform="translate(614.75 209.12)" aria-label="K 1000, score 39.11">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1000 · 39.11</text></g>
+</g>
+
+<g class="point" transform="translate(638.69 207.92)" aria-label="K 1050, score 39.13">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1050 · 39.13</text></g>
+</g>
+
+<g class="point" transform="translate(662.62 207.38)" aria-label="K 1100, score 39.14">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1100 · 39.14</text></g>
+</g>
+
+<g class="point" transform="translate(686.56 207.65)" aria-label="K 1150, score 39.14">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1150 · 39.14</text></g>
+</g>
+
+<g class="point" transform="translate(710.5 207.41)" aria-label="K 1200, score 39.14">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1200 · 39.14</text></g>
+</g>
+
+<g class="point" transform="translate(734.44 207.0)" aria-label="K 1250, score 39.15">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1250 · 39.15</text></g>
+</g>
+
+<g class="point" transform="translate(758.38 206.57)" aria-label="K 1300, score 39.16">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1300 · 39.16</text></g>
+</g>
+
+<g class="point" transform="translate(782.31 206.32)" aria-label="K 1350, score 39.17">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1350 · 39.17</text></g>
+</g>
+
+<g class="point" transform="translate(806.25 203.87)" aria-label="K 1400, score 39.21">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1400 · 39.21</text></g>
+</g>
+
+<g class="point" transform="translate(830.19 203.7)" aria-label="K 1450, score 39.22">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1450 · 39.22</text></g>
+</g>
+
+<g class="point" transform="translate(854.12 203.73)" aria-label="K 1500, score 39.22">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1500 · 39.22</text></g>
+</g>
+
+<g class="point" transform="translate(878.06 203.84)" aria-label="K 1550, score 39.21">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1550 · 39.21</text></g>
+</g>
+
+<g class="point" transform="translate(902.0 203.23)" aria-label="K 1600, score 39.23">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 1600 · 39.23</text></g>
+</g>
+
+</g></svg>
+<svg class="curve" role="group" viewBox="0 0 980 622" aria-label="SOP-1K · Uniform and adaptive reranking">
+<defs><linearGradient id="d2026-12-10-wash-sop" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#2563eb" stop-opacity=".11"/><stop offset="1" stop-color="#2563eb" stop-opacity="0"/></linearGradient></defs>
+<rect x="1" y="1" width="978" height="620" stroke="#dbe4ee" fill="white" rx="20"/>
+<g font-family="Arial,sans-serif" fill="#121a2c" font-size="18">
+<text x="38" y="64" font-size="28" font-weight="700">SOP-1K</text>
+<rect x="671" y="35" width="270" height="36" rx="18" stroke="#fecdd3" fill="#fff1f2"/>
+<text x="806" y="59" font-weight="bold" text-anchor="middle" fill="#de123d">−83.95% pairs vs. Top-400</text>
+<path d="M38 98h31" stroke="#2563eb" stroke-width="4"/><circle cx="53" cy="98" r="4" fill="#2563eb"/>
+<text x="78" y="104" fill="#475569">Uniform Top-K</text>
+<path d="M237 90l8 8-8 8-8-8Z" fill="#2563eb"/>
+<text x="254" y="104" fill="#475569">Uniform (matched)</text>
+<path d="M418 98h28" stroke="#ee1746" stroke-dasharray="5 3" stroke-width="3"/>
+<text x="454" y="104" fill="#dc143c" font-weight="600">Adaptive (mixed*)</text>
+<g fill="#64748b" font-size="17"><text x="38" y="145">Score (%)</text>
+<path d="M112 519.0H926" stroke="#d7e1ed"/><text x="99" y="525.0" text-anchor="end">30</text><path d="M112 448.0H926" stroke="#d7e1ed"/><text x="99" y="454.0" text-anchor="end">35</text><path d="M112 377.0H926" stroke="#d7e1ed"/><text x="99" y="383.0" text-anchor="end">40</text><path d="M112 306.0H926" stroke="#d7e1ed"/><text x="99" y="312.0" text-anchor="end">45</text><path d="M112 235.0H926" stroke="#d7e1ed"/><text x="99" y="241.0" text-anchor="end">50</text><path d="M112 164.0H926" stroke="#d7e1ed"/><text x="99" y="170.0" text-anchor="end">55</text>
+<path d="M136.0 519v6" stroke="#78879e"/><text x="136.0" y="548" text-anchor="middle">0</text><path d="M231.75 519v6" stroke="#78879e"/><text x="231.75" y="548" text-anchor="middle">50</text><path d="M327.5 519v6" stroke="#78879e"/><text x="327.5" y="548" text-anchor="middle">100</text><path d="M423.25 519v6" stroke="#78879e"/><text x="423.25" y="548" text-anchor="middle">150</text><path d="M519.0 519v6" stroke="#78879e"/><text x="519.0" y="548" text-anchor="middle">200</text><path d="M614.75 519v6" stroke="#78879e"/><text x="614.75" y="548" text-anchor="middle">250</text><path d="M710.5 519v6" stroke="#78879e"/><text x="710.5" y="548" text-anchor="middle">300</text><path d="M806.25 519v6" stroke="#78879e"/><text x="806.25" y="548" text-anchor="middle">350</text><path d="M902.0 519v6" stroke="#78879e"/><text x="902.0" y="548" text-anchor="middle">400</text>
+<path d="M112 164V519H926" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="518" y="579" text-anchor="middle" font-size="18" fill="#475569">Top-K Candidates (K = 0: w/o rerank)</text></g>
+
+<polygon points="136,519 136.0,464.95 231.75,337.1 327.5,299.1 423.25,273.47 519.0,256.06 614.75,241.51 710.5,230.82 806.25,222.25 902.0,213.81  902,519" fill="url(#d2026-12-10-wash-sop)"/>
+<polyline points="136.0,464.95 231.75,337.1 327.5,299.1 423.25,273.47 519.0,256.06 614.75,241.51 710.5,230.82 806.25,222.25 902.0,213.81 " stroke="#2563eb" stroke-width="3.5" stroke-linejoin="round" fill="none"/>
+<circle cx="136.0" cy="464.95" r="5" fill="white" stroke="#2563eb" stroke-width="3"/><circle cx="231.75" cy="337.1" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="327.5" cy="299.1" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="423.25" cy="273.47" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="519.0" cy="256.06" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="614.75" cy="241.51" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="710.5" cy="230.82" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="806.25" cy="222.25" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="902.0" cy="213.81" r="5" fill="white" stroke="#2563eb" stroke-width="3"/>
+<text x="150" y="479.95" fill="#475569">33.81</text>
+<text x="909" y="198.81" text-anchor="end" fill="#2050db">51.49</text>
+
+<path d="M258.56 519V319.94" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 7"/>
+<path d="M112 340.93H926" stroke="#f31544" stroke-width="3" stroke-dasharray="10 6"/>
+<path d="M258.56 306.94l13 13-13 13-13-13Z" stroke="white" stroke-width="3" fill="#2563eb"/>
+<g font-weight="bold" font-size="16" text-anchor="middle">
+<g transform="translate(278.56,283.94)">
+<rect x="-72" y="-16" width="144" height="32" fill="#eff6ff" stroke="#93c5fd" rx="8"/><text y="6" fill="#1d4ed8">Top-64: 44.02</text></g>
+<g transform="translate(842,316.93)">
+<rect x="-72" y="-16" width="144" height="32" fill="#fff1f2" stroke="#fecdd3" rx="8"/><text y="6" fill="#dc143c">Adaptive: 42.54</text></g></g>
+<rect x="612" y="377" width="302" height="129" rx="11" fill="white" stroke="#d5dfeb"/>
+<path d="M628 442H898" stroke="#d5dfeb"/>
+
+<g font-size="16" fill="#64748b" transform="translate(628,405)"><text>w/o rerank</text><text x="268" text-anchor="end" font-weight="600">33.81</text></g>
+
+<g font-size="16" fill="#64748b" transform="translate(628,429)"><text>Full rerank (Top-400)</text><text x="268" text-anchor="end" font-weight="600">51.49</text></g>
+
+<g font-size="16" fill="#e11d48" transform="translate(628,466)"><text>┄  Adaptive (mixed*)</text><text x="268" text-anchor="end" font-weight="600">42.54</text></g>
+
+<g font-size="16" fill="#2563eb" transform="translate(628,490)"><text>◆  Uniform (Top-64)</text><text x="268" text-anchor="end" font-weight="600">44.02</text></g>
+
+
+<g class="point" transform="translate(136.0 464.95)" aria-label="K 0, score 33.81">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 0 · 33.81</text></g>
+</g>
+
+<g class="point" transform="translate(231.75 337.1)" aria-label="K 50, score 42.81">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 50 · 42.81</text></g>
+</g>
+
+<g class="point" transform="translate(327.5 299.1)" aria-label="K 100, score 45.49">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 100 · 45.49</text></g>
+</g>
+
+<g class="point" transform="translate(423.25 273.47)" aria-label="K 150, score 47.29">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 150 · 47.29</text></g>
+</g>
+
+<g class="point" transform="translate(519.0 256.06)" aria-label="K 200, score 48.52">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 200 · 48.52</text></g>
+</g>
+
+<g class="point" transform="translate(614.75 241.51)" aria-label="K 250, score 49.54">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 250 · 49.54</text></g>
+</g>
+
+<g class="point" transform="translate(710.5 230.82)" aria-label="K 300, score 50.29">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 300 · 50.29</text></g>
+</g>
+
+<g class="point" transform="translate(806.25 222.25)" aria-label="K 350, score 50.90">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 350 · 50.90</text></g>
+</g>
+
+<g class="point" transform="translate(902.0 213.81)" aria-label="K 400, score 51.49">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 400 · 51.49</text></g>
+</g>
+
+</g></svg>
+<svg class="curve" role="group" viewBox="0 0 980 622" aria-label="INSTRE · Uniform and adaptive reranking">
+<defs><linearGradient id="d2026-12-10-wash-instre" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#2563eb" stop-opacity=".11"/><stop offset="1" stop-color="#2563eb" stop-opacity="0"/></linearGradient></defs>
+<rect x="1" y="1" width="978" height="620" stroke="#dbe4ee" fill="white" rx="20"/>
+<g font-family="Arial,sans-serif" fill="#121a2c" font-size="18">
+<text x="38" y="64" font-size="28" font-weight="700">INSTRE</text>
+<rect x="671" y="35" width="270" height="36" rx="18" stroke="#fecdd3" fill="#fff1f2"/>
+<text x="806" y="59" font-weight="bold" text-anchor="middle" fill="#de123d">−38.65% pairs vs. Top-400</text>
+<path d="M38 98h31" stroke="#2563eb" stroke-width="4"/><circle cx="53" cy="98" r="4" fill="#2563eb"/>
+<text x="78" y="104" fill="#475569">Uniform Top-K</text>
+<path d="M237 90l8 8-8 8-8-8Z" fill="#2563eb"/>
+<text x="254" y="104" fill="#475569">Uniform (matched)</text>
+<path d="M418 98h28" stroke="#ee1746" stroke-dasharray="5 3" stroke-width="3"/>
+<text x="454" y="104" fill="#dc143c" font-weight="600">Adaptive (mixed*)</text>
+<g fill="#64748b" font-size="17"><text x="38" y="145">Score (%)</text>
+<path d="M112 519.0H926" stroke="#d7e1ed"/><text x="99" y="525.0" text-anchor="end">62</text><path d="M112 448.0H926" stroke="#d7e1ed"/><text x="99" y="454.0" text-anchor="end">66</text><path d="M112 377.0H926" stroke="#d7e1ed"/><text x="99" y="383.0" text-anchor="end">70</text><path d="M112 306.0H926" stroke="#d7e1ed"/><text x="99" y="312.0" text-anchor="end">74</text><path d="M112 235.0H926" stroke="#d7e1ed"/><text x="99" y="241.0" text-anchor="end">78</text><path d="M112 164.0H926" stroke="#d7e1ed"/><text x="99" y="170.0" text-anchor="end">82</text>
+<path d="M136.0 519v6" stroke="#78879e"/><text x="136.0" y="548" text-anchor="middle">0</text><path d="M231.75 519v6" stroke="#78879e"/><text x="231.75" y="548" text-anchor="middle">50</text><path d="M327.5 519v6" stroke="#78879e"/><text x="327.5" y="548" text-anchor="middle">100</text><path d="M423.25 519v6" stroke="#78879e"/><text x="423.25" y="548" text-anchor="middle">150</text><path d="M519.0 519v6" stroke="#78879e"/><text x="519.0" y="548" text-anchor="middle">200</text><path d="M614.75 519v6" stroke="#78879e"/><text x="614.75" y="548" text-anchor="middle">250</text><path d="M710.5 519v6" stroke="#78879e"/><text x="710.5" y="548" text-anchor="middle">300</text><path d="M806.25 519v6" stroke="#78879e"/><text x="806.25" y="548" text-anchor="middle">350</text><path d="M902.0 519v6" stroke="#78879e"/><text x="902.0" y="548" text-anchor="middle">400</text>
+<path d="M112 164V519H926" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="518" y="579" text-anchor="middle" font-size="18" fill="#475569">Top-K Candidates (K = 0: w/o rerank)</text></g>
+
+<polygon points="136,519 136.0,460.74 231.75,432.22 327.5,392.05 423.25,304.57 519.0,263.78 614.75,236.28 710.5,216.65 806.25,201.66 902.0,190.12  902,519" fill="url(#d2026-12-10-wash-instre)"/>
+<polyline points="136.0,460.74 231.75,432.22 327.5,392.05 423.25,304.57 519.0,263.78 614.75,236.28 710.5,216.65 806.25,201.66 902.0,190.12 " stroke="#2563eb" stroke-width="3.5" stroke-linejoin="round" fill="none"/>
+<circle cx="136.0" cy="460.74" r="5" fill="white" stroke="#2563eb" stroke-width="3"/><circle cx="231.75" cy="432.22" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="327.5" cy="392.05" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="423.25" cy="304.57" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="519.0" cy="263.78" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="614.75" cy="236.28" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="710.5" cy="216.65" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="806.25" cy="201.66" r="2" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><circle cx="902.0" cy="190.12" r="5" fill="white" stroke="#2563eb" stroke-width="3"/>
+<text x="150" y="475.74" fill="#475569">65.28</text>
+<text x="909" y="175.12" text-anchor="end" fill="#2050db">80.53</text>
+
+<path d="M605.17 519V238.68" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 7"/>
+<path d="M112 224.35H926" stroke="#f31544" stroke-width="3" stroke-dasharray="10 6"/>
+<path d="M605.17 225.68l13 13-13 13-13-13Z" stroke="white" stroke-width="3" fill="#2563eb"/>
+<g font-weight="bold" font-size="16" text-anchor="middle">
+<g transform="translate(695.17,270.68)">
+<rect x="-72" y="-16" width="144" height="32" fill="#eff6ff" stroke="#93c5fd" rx="8"/><text y="6" fill="#1d4ed8">Top-245: 77.79</text></g>
+<g transform="translate(199,200.35)">
+<rect x="-72" y="-16" width="144" height="32" fill="#fff1f2" stroke="#fecdd3" rx="8"/><text y="6" fill="#dc143c">Adaptive: 78.60</text></g></g>
+<rect x="612" y="377" width="302" height="129" rx="11" fill="white" stroke="#d5dfeb"/>
+<path d="M628 442H898" stroke="#d5dfeb"/>
+
+<g font-size="16" fill="#64748b" transform="translate(628,405)"><text>w/o rerank</text><text x="268" text-anchor="end" font-weight="600">65.28</text></g>
+
+<g font-size="16" fill="#64748b" transform="translate(628,429)"><text>Full rerank (Top-400)</text><text x="268" text-anchor="end" font-weight="600">80.53</text></g>
+
+<g font-size="16" fill="#e11d48" transform="translate(628,466)"><text>┄  Adaptive (mixed*)</text><text x="268" text-anchor="end" font-weight="600">78.60</text></g>
+
+<g font-size="16" fill="#2563eb" transform="translate(628,490)"><text>◆  Uniform (Top-245)</text><text x="268" text-anchor="end" font-weight="600">77.79</text></g>
+
+
+<g class="point" transform="translate(136.0 460.74)" aria-label="K 0, score 65.28">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 0 · 65.28</text></g>
+</g>
+
+<g class="point" transform="translate(231.75 432.22)" aria-label="K 50, score 66.89">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 50 · 66.89</text></g>
+</g>
+
+<g class="point" transform="translate(327.5 392.05)" aria-label="K 100, score 69.15">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 100 · 69.15</text></g>
+</g>
+
+<g class="point" transform="translate(423.25 304.57)" aria-label="K 150, score 74.08">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 150 · 74.08</text></g>
+</g>
+
+<g class="point" transform="translate(519.0 263.78)" aria-label="K 200, score 76.38">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 200 · 76.38</text></g>
+</g>
+
+<g class="point" transform="translate(614.75 236.28)" aria-label="K 250, score 77.93">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 250 · 77.93</text></g>
+</g>
+
+<g class="point" transform="translate(710.5 216.65)" aria-label="K 300, score 79.03">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 300 · 79.03</text></g>
+</g>
+
+<g class="point" transform="translate(806.25 201.66)" aria-label="K 350, score 79.88">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 350 · 79.88</text></g>
+</g>
+
+<g class="point" transform="translate(902.0 190.12)" aria-label="K 400, score 80.53">
+<circle r="12" fill="transparent"/>
+<g class="readout" pointer-events="none"><circle r="6" fill="#174ebf" stroke="white" stroke-width="2"/><rect x="-64" y="-47" width="128" height="33" rx="6" fill="#122849"/><text text-anchor="middle" y="-25" fill="white" font-size="16">K 400 · 80.53</text></g>
+</g>
+
+</g></svg>
+</div>
+<div class="explanation">
+<p><strong>Conclusion:</strong></p>
+<ol type="1">
+<li>This adaptive-K re-ranking can achieve a relatively high performance while consuming significantly fewer pairs.</li>
+<li>However, this adaptive approach is still behind the uniform Top-K at the same re-ranking budget.</li>
+</ol>
+</div>
+</section></div>
+
+
+
+<figcaption>
+<a href="#s-2026-12-10-10">10 / 12 &nbsp; Additional benchmarks</a>
+<a class="expand" href="2026-12-10/present.html#slide-10">Present ↗</a>
+<span>At matched depth, adaptive scored higher on R-Paris and INSTRE, lower on GLDv2 and SOP-1K.</span>
+</figcaption>
+</figure>
+
+
+
+<figure id="s-2026-12-10-11" data-date="2026-12-10">
+
+
+
+<div class="frame paper"><section class="level2 untitled flare">
+<h2 class="untitled flare">FLARE</h2>
+<div class="citation">
+<p><strong>FLARE: Full-Modality Long-Video Audiovisual Retrieval Benchmark with User-Simulated Queries</strong></p>
+<p>Qijie You¹*   Hao Liang²˒⁴*†   Mingrui Chen³   Bohan Zeng²   Meiyi Qiang²<br />
+Zhenhao Weng²       Wentao Zhang²˒⁴‡</p>
+<p>¹University of Science and Technology Beijing<br />
+²Peking University<br />
+³Institute of Automation, Chinese Academy of Sciences<br />
+⁴Zhongguancun Academy</p>
+</div>
+<p>Accepted to NeurIPS 26 D&amp;B Track.   More visual cases: <a href="https://flarebench.github.io/">https://flarebench.github.io/</a></p>
+<p><img src="2026-12-10/assets/figures/flare.png" alt="FLARE example with vision captions, audio captions and unified queries for three video clips" /></p>
+<table class="benchmarks">
+
+<thead><tr><th>Category</th><th>Benchmark</th><th>Units</th><th>Duration</th><th>Construction</th><th>Format</th><th>Query</th></tr></thead>
+
+
+<tbody>
+<tr class="">
+<th rowspan="4">Vision</th>
+<td>MSR-VTT [34]</td><td>10K</td><td>∼15 s</td><td>H</td><td>Caption</td><td>✗</td></tr>
+
+<tr class="">
+
+<td>MSVD [5]</td><td>1,970</td><td>∼10 s</td><td>H</td><td>Caption</td><td>✗</td></tr>
+
+<tr class="">
+
+<td>VATEX [30]</td><td>41K</td><td>∼10 s</td><td>H</td><td>Caption</td><td>✗</td></tr>
+
+<tr class="">
+
+<td>LoVR [3]</td><td>40,804</td><td>∼18 s</td><td>H+A</td><td>Caption</td><td>✗</td></tr>
+</tbody>
+
+
+<tbody>
+<tr class="">
+<th rowspan="4">Audio</th>
+<td>AudioCaps [16]</td><td>51K</td><td>∼10 s</td><td>H</td><td>Caption</td><td>✗</td></tr>
+
+<tr class="">
+
+<td>Clotho [10]</td><td>6,974</td><td>15–30 s</td><td>H</td><td>Caption</td><td>✗</td></tr>
+
+<tr class="">
+
+<td>MusicCaps [2]</td><td>5,521</td><td>10 s</td><td>H</td><td>Caption</td><td>✗</td></tr>
+
+<tr class="">
+
+<td>WavCaps [20]</td><td>403K</td><td>∼67.6 s</td><td>A</td><td>Caption</td><td>✗</td></tr>
+</tbody>
+
+
+<tbody>
+<tr class="">
+<th rowspan="6">Vision+Audio</th>
+<td>VGGSound [6]</td><td>200K</td><td>10 s</td><td>A</td><td>Caption</td><td>✗</td></tr>
+
+<tr class="">
+
+<td>Video-MME [12]</td><td>900</td><td>11 s–1 h</td><td>H</td><td>QA</td><td>✗</td></tr>
+
+<tr class="">
+
+<td>OmniCVR [15]</td><td>160K</td><td>∼11.8 s</td><td>H+A</td><td>Caption</td><td>✗</td></tr>
+
+<tr class="">
+
+<td>JointAVBench [4]</td><td>1,046</td><td>∼97 s</td><td>H+A</td><td>QA</td><td>✗</td></tr>
+
+<tr class="own">
+
+<td>Ours (FLARE-Clip)</td><td>87,697 clips</td><td>∼9.2 s</td><td>H+A</td><td>Caption+Query</td><td>✓</td></tr>
+
+<tr class="own">
+
+<td>Ours (FLARE-Video)</td><td>399 videos</td><td>∼33.9 min</td><td>H+A</td><td>Caption</td><td>✓</td></tr>
+</tbody>
+
+
+</table>
+<table class="retrieval">
+
+<thead>
+<tr><th colspan="7">Query-based retrieval (Recall@ <i>K</i>, %)</th><th colspan="3">Baseline models</th></tr>
+<tr><th></th><td colspan="3">Text→Clip</td><td colspan="3">Clip→Text</td><td colspan="3"></td></tr>
+<tr><th>Model</th><th>R@1</th><th>R@5</th><th>R@10</th><th>R@1</th><th>R@5</th><th>R@10</th><th>Type</th><th>Scale</th><th>Release</th></tr>
+</thead>
+
+<tbody><tr><th colspan="10">Vision</th></tr>
+
+<tr><td>CLIP ViT-B/32</td><td>13.89</td><td>29.01</td><td>36.82</td><td>12.33</td><td>25.89</td><td>33.12</td><td>Contrastive</td><td>151M</td><td>ICML’21</td></tr>
+
+<tr><td>SigLIP2 Giant</td><td>33.98</td><td>56.92</td><td>65.17</td><td>22.90</td><td>43.59</td><td>52.75</td><td>Contrastive</td><td>1.1B</td><td>Google DeepMind’25.02</td></tr>
+
+<tr><td>MetaCLIP-2 Giant</td><td>33.09</td><td>57.18</td><td>66.20</td><td>21.46</td><td>41.51</td><td>51.06</td><td>Contrastive</td><td>2.5B</td><td>NeurIPS’25</td></tr>
+
+<tr><td>VideoCLIP-XL-v2†</td><td>29.57</td><td>53.77</td><td>63.60</td><td>31.53</td><td>55.47</td><td>65.21</td><td>Contrastive</td><td>1.4B</td><td>EMNLP’24</td></tr>
+
+<tr><td>Qwen3-VL-Emb-8B</td><td>60.82</td><td>84.80</td><td>90.41</td><td>56.80</td><td>81.17</td><td>88.07</td><td>LLM-based</td><td>8B</td><td>Tongyi Qwen’26.01</td></tr>
+</tbody>
+
+<tbody><tr><th colspan="10">Audio</th></tr>
+
+<tr><td>MS-CLAP (2022)</td><td>0.10</td><td>0.38</td><td>0.61</td><td>0.16</td><td>0.49</td><td>0.80</td><td>Contrastive</td><td>151M</td><td>ICASSP’23</td></tr>
+
+<tr><td>MS-CLAP (2023)†</td><td>0.30</td><td>0.92</td><td>1.45</td><td>0.31</td><td>1.03</td><td>1.57</td><td>Contrastive</td><td>151M</td><td>ICASSP’23</td></tr>
+
+<tr><td>LAION-CLAP</td><td>0.19</td><td>0.62</td><td>1.01</td><td>0.18</td><td>0.60</td><td>0.97</td><td>Contrastive</td><td>151M</td><td>ICASSP’23</td></tr>
+
+<tr><td>M2D-CLAP</td><td>0.44</td><td>1.37</td><td>2.10</td><td>0.55</td><td>1.71</td><td>2.62</td><td>Contrastive</td><td>300M</td><td>Interspeech’24</td></tr>
+
+<tr><td>GLAP</td><td>0.63</td><td>1.56</td><td>2.25</td><td>0.59</td><td>1.43</td><td>2.05</td><td>Contrastive</td><td>300M</td><td>ICASSP’26</td></tr>
+
+<tr><td>Aurola-7B</td><td>33.31</td><td>51.40</td><td>58.54</td><td>34.99</td><td>53.48</td><td>61.01</td><td>LLM-based</td><td>7B</td><td>Oxford VGG’26.02</td></tr>
+</tbody>
+
+<tbody><tr><th colspan="10">Vision+Audio</th></tr>
+
+<tr><td>ImageBind</td><td>6.35</td><td>16.59</td><td>23.09</td><td>7.07</td><td>18.79</td><td>26.28</td><td>Contrastive</td><td>1.2B</td><td>CVPR’23</td></tr>
+
+<tr><td>LanguageBind</td><td>3.32</td><td>8.98</td><td>12.72</td><td>3.29</td><td>9.39</td><td>13.95</td><td>Contrastive</td><td>1.4B</td><td>ICLR’24</td></tr>
+
+<tr><td>Perception AV Large</td><td>7.79</td><td>18.51</td><td>24.87</td><td>9.37</td><td>21.93</td><td>29.01</td><td>Contrastive</td><td>2.5B</td><td>Meta AI’25.12</td></tr>
+
+<tr><td>Wave-7B</td><td>42.63</td><td>67.63</td><td>76.26</td><td>47.69</td><td>71.66</td><td>79.78</td><td>LLM-based</td><td>7B</td><td>ICLR’26</td></tr>
+</tbody>
+
+
+</table>
+</section></div>
+
+
+
+<figcaption>
+<a href="#s-2026-12-10-11">11 / 12 &nbsp; FLARE</a>
+<a class="expand" href="2026-12-10/present.html#slide-11">Present ↗</a>
+
+</figcaption>
+</figure>
+
+
+
+<figure id="s-2026-12-10-12" data-date="2026-12-10">
+
+
+
+<div class="frame paper"><section class="level2 todo">
+<h2 class="todo">TODO</h2>
+<ol type="1">
+<li>Try Gemma4 to generate reasoning chain / tool use calls on MMEBv3</li>
+<li>Coarse-to-fine RLT</li>
+<li>More details on LAION-Audio-XL data, what about the speech data.</li>
+</ol>
+</section></div>
+
+
+
+<figcaption>
+<a href="#s-2026-12-10-12">12 / 12 &nbsp; Next steps</a>
+<a class="expand" href="2026-12-10/present.html#slide-12">Present ↗</a>
+
+</figcaption>
+</figure>
+
+</section>
+
+<section id="week-2026-12-04">
+
+<header>
+<div class="meta"><time datetime="2026-12-04">4 Dec 2026</time> <span>/</span> 12 slides</div>
+<h2><a href="2026-12-04/index.html">When does retrieval need both sound and vision? ↗</a></h2>
+</header>
+
+
+
+<figure id="s-2026-12-04-1" data-date="2026-12-04">
+
+
+
+<a class="frame" href="2026-12-04/present.html#slide-1" aria-label="Present slide 1 · Multimodal Retrieval Meeting">
+<img src="2026-12-04/assets/slides-9b4143f33d51/01.png" width="1600" height="900" alt="Multimodal Retrieval Meeting" loading="lazy">
+</a>
+
+
+
+<figcaption>
+<a href="#s-2026-12-04-1">1 / 12 &nbsp; Multimodal Retrieval Meeting</a>
+<a class="expand" href="2026-12-04/present.html#slide-1">Present ↗</a>
+
+</figcaption>
+</figure>
+
+
+
+<figure id="s-2026-12-04-2" data-date="2026-12-04">
+
+
+
+<a class="frame" href="2026-12-04/present.html#slide-2" aria-label="Present slide 2 · Outline">
+<img src="2026-12-04/assets/slides-9b4143f33d51/02.png" width="1600" height="900" alt="Outline" loading="lazy">
+</a>
+
+
+
+<figcaption>
+<a href="#s-2026-12-04-2">2 / 12 &nbsp; Outline</a>
+<a class="expand" href="2026-12-04/present.html#slide-2">Present ↗</a>
+<span>Private meeting logistics omitted.</span>
+</figcaption>
+</figure>
+
+
+
+<figure id="s-2026-12-04-3" data-date="2026-12-04">
+
+
+
+<a class="frame" href="2026-12-04/present.html#slide-3" aria-label="Present slide 3 · Benchmark matrix">
+<img src="2026-12-04/assets/slides-9b4143f33d51/03.png" width="1600" height="900" alt="Benchmark matrix" loading="lazy">
+</a>
+
+
+
+<figcaption>
+<a href="#s-2026-12-04-3">3 / 12 &nbsp; Benchmark matrix</a>
+<a class="expand" href="2026-12-04/present.html#slide-3">Present ↗</a>
+
+</figcaption>
+</figure>
+
+
+
+<figure id="s-2026-12-04-4" data-date="2026-12-04">
+
+
+
+<a class="frame" href="2026-12-04/present.html#slide-4" aria-label="Present slide 4 · Pairwise retrieval">
+<img src="2026-12-04/assets/slides-9b4143f33d51/04.png" width="1600" height="900" alt="Pairwise retrieval" loading="lazy">
+</a>
+
+
+
+<figcaption>
+<a href="#s-2026-12-04-4">4 / 12 &nbsp; Pairwise retrieval</a>
+<a class="expand" href="2026-12-04/present.html#slide-4">Present ↗</a>
+
+</figcaption>
+</figure>
+
+
+
+<figure id="s-2026-12-04-5" data-date="2026-12-04">
+
+
+
+<a class="frame" href="2026-12-04/present.html#slide-5" aria-label="Present slide 5 · Omni-embedding benchmarks">
+<img src="2026-12-04/assets/slides-9b4143f33d51/05.png" width="1600" height="900" alt="Omni-embedding benchmarks" loading="lazy">
+</a>
+
+
+
+<figcaption>
+<a href="#s-2026-12-04-5">5 / 12 &nbsp; Omni-embedding benchmarks</a>
+<a class="expand" href="2026-12-04/present.html#slide-5">Present ↗</a>
+
+</figcaption>
+</figure>
+
+
+
+<figure id="s-2026-12-04-6" data-date="2026-12-04">
+
+
+
+<a class="frame" href="2026-12-04/present.html#slide-6" aria-label="Present slide 6 · Composed retrieval">
+<img src="2026-12-04/assets/slides-9b4143f33d51/06.png" width="1600" height="900" alt="Composed retrieval" loading="lazy">
+</a>
+
+
+
+<figcaption>
+<a href="#s-2026-12-04-6">6 / 12 &nbsp; Composed retrieval</a>
+<a class="expand" href="2026-12-04/present.html#slide-6">Present ↗</a>
+
+</figcaption>
+</figure>
+
+
+
+<figure id="s-2026-12-04-7" data-date="2026-12-04">
+
+
+
+<a class="frame" href="2026-12-04/present.html#slide-7" aria-label="Present slide 7 · Text and video to audio">
+<img src="2026-12-04/assets/slides-9b4143f33d51/07.png" width="1600" height="900" alt="Text and video to audio" loading="lazy">
+</a>
+
+
+
+<figcaption>
+<a href="#s-2026-12-04-7">7 / 12 &nbsp; Text and video to audio</a>
+<a class="expand" href="2026-12-04/present.html#slide-7">Present ↗</a>
+
+</figcaption>
+</figure>
+
+
+
+<figure id="s-2026-12-04-8" data-date="2026-12-04">
+
+
+
+<a class="frame" href="2026-12-04/present.html#slide-8" aria-label="Present slide 8 · Architecture evolution">
+<img src="2026-12-04/assets/slides-9b4143f33d51/08.png" width="1600" height="900" alt="Architecture evolution" loading="lazy">
+</a>
+
+
+
+<figcaption>
+<a href="#s-2026-12-04-8">8 / 12 &nbsp; Architecture evolution</a>
+<a class="expand" href="2026-12-04/present.html#slide-8">Present ↗</a>
+
+</figcaption>
+</figure>
+
+
+
+<figure id="s-2026-12-04-9" data-date="2026-12-04">
+
+
+
+<a class="frame" href="2026-12-04/present.html#slide-9" aria-label="Present slide 9 · Direct embedding">
+<img src="2026-12-04/assets/slides-9b4143f33d51/09.png" width="1600" height="900" alt="Direct embedding" loading="lazy">
+</a>
+
+
+
+<figcaption>
+<a href="#s-2026-12-04-9">9 / 12 &nbsp; Direct embedding</a>
+<a class="expand" href="2026-12-04/present.html#slide-9">Present ↗</a>
+
+</figcaption>
+</figure>
+
+
+
+<figure id="s-2026-12-04-10" data-date="2026-12-04">
+
+
+
+<a class="frame" href="2026-12-04/present.html#slide-10" aria-label="Present slide 10 · Reason then embed">
+<img src="2026-12-04/assets/slides-9b4143f33d51/10.png" width="1600" height="900" alt="Reason then embed" loading="lazy">
+</a>
+
+
+
+<figcaption>
+<a href="#s-2026-12-04-10">10 / 12 &nbsp; Reason then embed</a>
+<a class="expand" href="2026-12-04/present.html#slide-10">Present ↗</a>
+
+</figcaption>
+</figure>
+
+
+
+<figure id="s-2026-12-04-11" data-date="2026-12-04">
+
+
+
+<a class="frame" href="2026-12-04/present.html#slide-11" aria-label="Present slide 11 · MMEBv3 target">
+<img src="2026-12-04/assets/slides-9b4143f33d51/11.png" width="1600" height="900" alt="MMEBv3 target" loading="lazy">
+</a>
+
+
+
+<figcaption>
+<a href="#s-2026-12-04-11">11 / 12 &nbsp; MMEBv3 target</a>
+<a class="expand" href="2026-12-04/present.html#slide-11">Present ↗</a>
+
+</figcaption>
+</figure>
+
+
+
+<figure id="s-2026-12-04-12" data-date="2026-12-04">
+
+
+
+<a class="frame" href="2026-12-04/present.html#slide-12" aria-label="Present slide 12 · Next experiments">
+<img src="2026-12-04/assets/slides-9b4143f33d51/12.png" width="1600" height="900" alt="Next experiments" loading="lazy">
+</a>
+
+
+
+<figcaption>
+<a href="#s-2026-12-04-12">12 / 12 &nbsp; Next experiments</a>
+<a class="expand" href="2026-12-04/present.html#slide-12">Present ↗</a>
+
+</figcaption>
+</figure>
+
+</section>
+
+</main>
+<footer class="wrap"><a href="../index.html#archive">← Meeting archive</a><a href="#">Back to top ↑</a></footer>
+<script>
+const fitSlides=new ResizeObserver(entries=>{
+ for(const entry of entries){
+  if(entry.contentRect.width>0)entry.target.style.setProperty('--zoom',entry.contentRect.width/1600);
+ }
+});
+document.querySelectorAll('.paper').forEach(el=>fitSlides.observe(el));
+const slides=[...document.querySelectorAll('figure[data-date]')];
+const meeting=document.querySelector('select'), position=document.querySelector('output');
+const prev=document.querySelector('#prev'), next=document.querySelector('#next');
+let current=-1;
+function follow(){
+ const focus=document.querySelector('.toolbar').offsetHeight+180;
+ const index=Math.max(0,slides.findLastIndex(s=>s.getBoundingClientRect().top<=focus));
+ if(current===index)return;
+ current=index;
+ meeting.value=slides[index].dataset.date;
+ position.textContent=(index+1)+' / '+slides.length;
+ prev.disabled=index===0;
+ next.disabled=index===slides.length-1;
+}
+function step(delta){
+ const slide=slides[current+delta];
+ if(!slide)return;
+ slide.scrollIntoView();
+ follow();
+}
+meeting.onchange=()=>{
+ document.getElementById('week-'+meeting.value).scrollIntoView();
+ meeting.blur();
+ follow();
+};
+prev.onclick=()=>step(-1);
+next.onclick=()=>step(1);
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target===meeting)return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+  e.preventDefault();
+  step(e.key==='ArrowRight'?1:-1);
+ }
+});
+window.addEventListener('scroll',follow,{passive:true});
+window.addEventListener('resize',follow);
+follow();
+</script>
+</body></html>
