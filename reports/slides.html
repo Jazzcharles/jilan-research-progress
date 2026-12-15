@@ -7,6 +7,60 @@
 <link rel="stylesheet" href="../style.css">
 <style>
 
+@scope (#week-2026-12-17) {
+.paper{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:white;min-width:0;min-height:0}
+.paper[hidden]{display:none}
+.paper>section{width:1600px;height:900px;position:absolute;top:0;left:0;transform-origin:top left;transform:scale(var(--zoom,1));background:white;color:#080808;font:32px/1.2 "Times New Roman",serif;text-align:left}
+.paper :is(p,ol,ul,li,h2,table,th,td){margin:0;padding:0;letter-spacing:normal;color:inherit;text-wrap:wrap}
+.paper h2{font:40px/1.15 "Times New Roman",serif;padding:15px 12px}
+.paper img{display:block;width:auto;height:auto}
+.paper a{color:#145ac5;text-decoration:underline}
+.paper table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+.paper td,.paper th{border:none;background:none;white-space:nowrap}
+.paper .curve{display:block;width:100%;height:auto}
+.paper .point .readout{display:none}
+.paper .point:hover .readout{display:block}
+.paper .point{cursor:crosshair}
+.paper .untitled>h2{display:none}
+.paper .band{background:#f8fafc}
+.paper .band>h2{font:bold 39px/1.2 Arial,sans-serif;letter-spacing:-.7px;color:white;background:#0f172a;padding:20px 20px 0 64px;height:76px}
+.paper .band>h2+p{height:60px;background:#0f172a;border-bottom:7px solid #2563eb;color:#cbd5e1;padding:5px 0 0 64px;font:23px/1.3 Arial,sans-serif}
+.paper>section.cover{background:#162349;color:white;text-align:center;padding-top:280px}
+.paper .cover h2{font-size:66px;margin-bottom:59px}
+.paper .cover p{font-size:50px;line-height:95px;margin-right:46px}
+.paper>section.roxford {
+  padding: 38px 68px 28px;
+  color: #172941;
+  font: 30px/1.3 Arial, sans-serif;
+}
+.paper .roxford h2 {
+  font: 700 48px/1.12 Arial, sans-serif;
+  letter-spacing: -1.3px;
+  padding: 0 0 18px;
+}
+.paper .roxford p+p {margin-top: 9px}
+.paper .roxford strong {color: #154fae}
+.paper .roxford .easy {color: #007958; font-weight: bold}
+.paper .roxford .hard {color: #455fca; font-weight: bold}
+.paper .roxford iframe {
+  display: block;
+  width: 100%;
+  height: 630px;
+  margin: 20px auto 0;
+  border: none;
+  border-radius: 0;
+}
+.paper .depth iframe {height: 610px; margin-top: 36px}
+.paper .roxford .scope {font-size: 22px; color: #46596f; text-align: center}
+.paper .oracle iframe {height: 582px}
+.paper>section.prompt {font-size: 33px; line-height: 1.32}
+.paper .prompt h2 {padding-bottom: 30px}
+.paper .prompt p+p {margin-top: 24px}
+.paper .prompt strong {color: #c42130}
+.paper .prompt p:last-child {text-wrap: pretty; max-width: 1330px}
+
+}
+
 @scope (#week-2026-12-10) {
 .paper{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:white;min-width:0;min-height:0}
 .paper[hidden]{display:none}
@@ -151,10 +205,10 @@
 <a href="../index.html">← Home</a>
 <h1>All slides</h1>
 <select aria-label="Jump to meeting">
-<option value="2026-12-17" title="How far should we rerank?">17 Dec 2026</option><option value="2026-12-10" title="An audio projector for WeMM and adaptive reranking">10 Dec 2026</option><option value="2026-12-04" title="When does retrieval need both sound and vision?">4 Dec 2026</option>
+<option value="2026-12-17" title="How far should we rerank on R-Oxford +1M?">17 Dec 2026</option><option value="2026-12-10" title="An audio projector for WeMM and adaptive reranking">10 Dec 2026</option><option value="2026-12-04" title="When does retrieval need both sound and vision?">4 Dec 2026</option>
 </select>
 <button id="prev" aria-label="Previous slide" title="Previous slide (←)">←</button>
-<output aria-label="Slide position">1 / 27</output>
+<output aria-label="Slide position">1 / 28</output>
 <button id="next" aria-label="Next slide" title="Next slide (→)">→</button>
 </nav>
 </header>
@@ -163,8 +217,8 @@
 <section id="week-2026-12-17">
 
 <header>
-<div class="meta"><time datetime="2026-12-17">17 Dec 2026</time> <span>/</span> 3 slides</div>
-<h2><a href="2026-12-17/index.html">How far should we rerank? ↗</a></h2>
+<div class="meta"><time datetime="2026-12-17">17 Dec 2026</time> <span>/</span> 4 slides</div>
+<h2><a href="2026-12-17/index.html">How far should we rerank on R-Oxford +1M? ↗</a></h2>
 </header>
 
 
@@ -173,14 +227,18 @@
 
 
 
-<a class="frame" href="2026-12-17/present.html#slide-1" aria-label="Present slide 1 · Multimodal Retrieval Meeting">
-<img src="2026-12-17/assets/slides-da1864893977/01.png" width="1600" height="900" alt="Multimodal Retrieval Meeting" loading="lazy">
-</a>
+<div class="frame paper"><section class="level2 roxford prompt">
+<h2 class="roxford prompt">How do we ask GPT-6.2-Sol to choose K?</h2>
+<p>The first image is the cropped R-Oxford query landmark. A first-stage retriever ranked all candidates for this query, with rank 1 being its highest-ranked result. <strong>You are shown only the candidates at first-stage ranks 1, 11, 21, ..., 1591, 1600, in that order.</strong> Each image is labeled with its first-stage rank. Candidates at other ranks are not shown.</p>
+<p><strong>Choose the reranking depth K.</strong> The second-stage reranker will reorder all candidates at ranks 1 through K in the full list, including candidates not shown here. Candidates after K keep their original positions.</p>
+<p>A match shows the same specific landmark or distinctive part shown in the query crop. A wider photo can match if it shows that instance. A similar detail on a different building does not match. Allow for changes in viewpoint, scale, lighting, and partial occlusion. Choose a cutoff rank that is likely to include nearly all relevant images. Missing relevant images is considerably more costly than including additional irrelevant images. <strong>When uncertain, prefer a deeper cutoff.</strong></p>
+<p><strong>Return exactly one integer. It must be one of the first-stage ranks shown above, including 1 and 1600.</strong></p>
+</section></div>
 
 
 
 <figcaption>
-<a href="#s-2026-12-17-1">1 / 3 &nbsp; Multimodal Retrieval Meeting</a>
+<a href="#s-2026-12-17-1">1 / 4 &nbsp; High-recall prompt</a>
 <a class="expand" href="2026-12-17/present.html#slide-1">Present ↗</a>
 
 </figcaption>
@@ -192,14 +250,20 @@
 
 
 
-<a class="frame" href="2026-12-17/present.html#slide-2" aria-label="Present slide 2 · R-Oxford · early stops">
-<img src="2026-12-17/assets/slides-da1864893977/02.png" width="1600" height="900" alt="R-Oxford · early stops" loading="lazy">
-</a>
+<div class="frame paper"><section class="level2 roxford depth">
+<h2 class="roxford depth">How far should we rerank on R-Oxford +1M?</h2>
+<p>With a predicted stop index <strong>K*</strong> for each query, we reach <strong>83.15 mAP</strong> using just <strong>26.65% of the AMES pairs</strong>. Reranking all 1,600 candidates per query reaches 83.50 mAP.</p>
+<iframe src="2026-12-17/assets/roxford_map_topk.html" title="Full-gallery mAP at each fixed depth and at the predicted stop indices">
+</iframe>
+<div class="scope">
+<p>70 queries · SuperGlobal → AMES · Mean of Medium and Hard mAP · Pair counts exclude scouting</p>
+</div>
+</section></div>
 
 
 
 <figcaption>
-<a href="#s-2026-12-17-2">2 / 3 &nbsp; R-Oxford · early stops</a>
+<a href="#s-2026-12-17-2">2 / 4 &nbsp; Reranking depth and mAP</a>
 <a class="expand" href="2026-12-17/present.html#slide-2">Present ↗</a>
 
 </figcaption>
@@ -211,15 +275,42 @@
 
 
 
-<a class="frame" href="2026-12-17/present.html#slide-3" aria-label="Present slide 3 · R-Oxford · longer rankings">
-<img src="2026-12-17/assets/slides-da1864893977/03.png" width="1600" height="900" alt="R-Oxford · longer rankings" loading="lazy">
-</a>
+<div class="frame paper"><section class="level2 roxford recall">
+<h2 class="roxford recall">Which positives fall beyond the predicted stop?</h2>
+<p>The histograms group ranks 1–1,600 into bins of 10. Each bar counts <span class="easy">Easy positives in green</span> and <span class="hard">Hard positives in blue</span>.</p>
+<p>The first four cutoffs cover every positive. In the last two rows, <strong>Q063 misses 5</strong> and <strong>Q000 misses 7</strong>.</p>
+<iframe src="2026-12-17/assets/roxford_recall_6.html" title="Positive ranks and predicted stop indices for six R-Oxford queries">
+</iframe>
+</section></div>
 
 
 
 <figcaption>
-<a href="#s-2026-12-17-3">3 / 3 &nbsp; R-Oxford · longer rankings</a>
+<a href="#s-2026-12-17-3">3 / 4 &nbsp; Which positives did we miss?</a>
 <a class="expand" href="2026-12-17/present.html#slide-3">Present ↗</a>
+
+</figcaption>
+</figure>
+
+
+
+<figure id="s-2026-12-17-4" data-date="2026-12-17">
+
+
+
+<div class="frame paper"><section class="level2 roxford oracle">
+<h2 class="roxford oracle">Did we stop early because the sample skipped the positives?</h2>
+<p>We replaced nearby negatives with the missed positives at their true ranks, keeping the other candidates unchanged. Each sample still contained 161 images.</p>
+<p>GPT-6.2-Sol’s oracle <strong>K*</strong> covered <strong>all 75 misses across 25 queries</strong> (six shown). This suggests that sparse sampling limited recall. The model could use distant matches once it saw them.</p>
+<iframe src="2026-12-17/assets/roxford_oracle_6.html" title="Original and oracle cutoffs for six queries with 30 missed positives">
+</iframe>
+</section></div>
+
+
+
+<figcaption>
+<a href="#s-2026-12-17-4">4 / 4 &nbsp; Oracle sampling</a>
+<a class="expand" href="2026-12-17/present.html#slide-4">Present ↗</a>
 
 </figcaption>
 </figure>

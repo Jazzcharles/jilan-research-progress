@@ -1,0 +1,85 @@
+:root {
+  --ink: #19293d;
+  --edge: #d7e0ec;
+  --panel: white;
+  --green: #008b69;
+  --blue: #455fca;
+  --red: #c42a3c;
+  --track: #eef2f8;
+  --prefix: #95b4ea;
+  --extra: #d5e2fa;
+}
+* {box-sizing: border-box}
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 20px/1.2 Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+main {max-width: 1464px; margin: auto}
+.controls, .flex, .key, .miss, .label {display: flex; align-items: center; gap: 10px}
+.flex {gap: 32px}
+.controls {justify-content: space-between; min-height: 48px; margin-bottom: 6px}
+.key i {width: 16px; height: 16px; border-radius: 2px; background: var(--green)}
+.key i.hard {background: var(--blue)}
+.key i.cut, .key i.first {width: 3px; height: 22px; background: var(--red)}
+select, button {
+  font: inherit;
+  color: inherit;
+  background: white;
+  border: 1px solid #becbde;
+  border-radius: 6px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+svg {display: block; width: 100%; touch-action: pan-y; overflow: visible}
+svg text {fill: currentColor; font: 17px Arial, sans-serif}
+.axis {fill: #475b74; color: #475b74}
+.row {
+  display: grid;
+  grid-template-columns: 252px minmax(0,1fr);
+  align-items: center;
+  gap: 16px;
+  border-top: 1px solid var(--edge);
+}
+.meta {font-size: 19px; line-height: 1.4}
+.meta b {font-size: 22px}
+.meta strong {color: var(--red); font-size: 20px}
+.label {justify-content: space-between}
+#tip {
+  position: fixed;
+  pointer-events: none;
+  padding: 10px 14px;
+  border: 1px solid var(--edge);
+  background: var(--panel);
+  border-radius: 8px;
+  box-shadow: 0 4px 14px #0002;
+  font-size: 18px;
+  line-height: 1.4;
+  max-width: 95vw;
+}
+.map .key i {height: 0; width: 38px; border-top: 4px solid var(--blue); background: none}
+.map .key i.adaptive {border-top: 3px dashed var(--red)}
+.map svg {height: 536px}
+.map svg text {font-size: 21px}
+.recall svg {height: 80px}
+.miss {padding: 1px 0 6px; font-size: 18px; flex-wrap: wrap}
+.miss button {border: none; background: #fdf0f2; color: var(--red); font-weight: bold; padding: 2px 8px}
+.miss button:hover, .miss button:focus {background: #fbd7dc}
+.oracle {--blue: #164fce}
+.oracle .key i.first, .oracle .key i.more {background: var(--blue)}
+.oracle .key i.more {background: var(--extra); height: 14px; width: 27px}
+.oracle .key i.dot {border-radius: 50%}
+.oracle .row {grid-template-columns: 190px minmax(0,1fr); padding: 5px 0}
+.oracle .meta strong {display: block; color: inherit}
+.start {color: var(--blue)}
+.end {color: var(--red)}
+.oracle svg {height: 74px}
+.pt {fill: var(--green); stroke: var(--panel); stroke-width: 1.3}
+@media (max-width: 900px) {
+  .controls, .flex {flex-wrap: wrap; gap: 10px 16px; font-size: 16px}
+  .row, .oracle .row {grid-template-columns: 1fr; gap: 0}
+  .meta {display: flex; gap: 16px; flex-wrap: wrap}
+  .meta, .meta b, .meta strong, .miss {font-size: 16px}
+  svg text, .map svg text {font-size: 13px}
+}

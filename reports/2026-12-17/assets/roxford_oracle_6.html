@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R-Oxford +1M · Oracle sampling</title>
+<link rel="stylesheet" href="figures.css">
+</head>
+<body class="oracle">
+<main>
+
+<div class="controls"><div class="flex"><span class="key"><i class="first"></i>Predicted stop index</span><span class="key"><i class="more"></i>Added depth</span><span class="key"><i class="dot"></i>Recovered positive</span><span class="key"><i class="cut"></i>Oracle stop index</span></div></div>
+<div id="rows"></div>
+
+</main>
+<div id="tip" hidden></div>
+<script>
+const $=id=>document.getElementById(id), tip=$('tip'),fmt=n=>n.toLocaleString('en-US');
+const line=(x,y,x2,y2,attrs='')=>`<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="currentColor" ${attrs}/>`;
+const text=(x,y,t,a='middle',attrs='')=>`<text x="${x}" y="${y}" text-anchor="${a}" ${attrs}>${t}</text>`;
+const cut=(x,y,b,color='red')=>`<path d="M${x} ${y}V${b}" stroke="var(--${color})" stroke-width="3"/><path d="M${x} ${y+4}l-5 -8h10z" fill="var(--${color})"/>`;
+function show(e,html){
+ tip.innerHTML=html;tip.hidden=false;
+ tip.style.left=Math.max(3,Math.min(innerWidth-tip.offsetWidth-5,e.clientX+13))+'px';
+ tip.style.top=Math.max(3,e.clientY>tip.offsetHeight+12?e.clientY-tip.offsetHeight-9:Math.min(innerHeight-tip.offsetHeight-4,e.clientY+12))+'px';
+}
+function hide(){tip.hidden=true}
+window.addEventListener('scroll',hide,{passive:true});
+const records=[{"id": "Q063", "k": "181", "name": "oxford_002364", "oracle": "471", "ranks": "182 239 283 383 416"}, {"id": "Q000", "k": "231", "name": "all_souls_000013", "oracle": "1600", "ranks": "337 537 938 1112 1185 1223 1370"}, {"id": "Q041", "k": "401", "name": "oxford_003335", "oracle": "1301", "ranks": "438 444 550 619 824 1007 1196"}, {"id": "Q001", "k": "501", "name": "all_souls_000026", "oracle": "1600", "ranks": "892 1050 1199 1242 1275 1350"}, {"id": "Q021", "k": "631", "name": "oxford_002734", "oracle": "1411", "ranks": "667 727 765 825"}, {"id": "Q050", "k": "701", "name": "radcliffe_camera_000519", "oracle": "1001", "ranks": "792"}];
+
+const data=records.map(r=>({...r,k:+r.k,oracle:+r.oracle,ranks:r.ranks.split(' ').map(Number)}));
+for(const r of data){
+ const row=document.createElement('section');row.className='row';
+ row.innerHTML=`<div class="meta"><b>${r.id}</b><strong><span class="start">${fmt(r.k)}</span> → <span class="end">${fmt(r.oracle)}</span></strong></div><svg role="img" aria-label="${r.id} · Stop index ${r.k}. Oracle stop index ${r.oracle}. Recovered ranks ${r.ranks.join(', ')}"></svg>`;
+ $('rows').append(row);r.svg=row.querySelector('svg');
+ r.svg.onpointermove=e=>show(e,`<b>${r.id} · ${r.name}</b><br>Stop index &nbsp; ${fmt(r.k)}<br>Oracle stop index &nbsp; ${fmt(r.oracle)}<br>Recovered ranks &nbsp; ${r.ranks.join(', ')}`);
+ r.svg.onpointerleave=hide;
+}
+function draw(){
+ for(const r of data){
+  const w=r.svg.getBoundingClientRect().width-65,x=n=>32+w*n/1600;
+  let html='';
+  const ticks=w>390?[0,200,400,600,800,1000,1200,1400,1600]:[0,400,800,1200,1600];
+  for(const t of ticks)html+=line(x(t),10,x(t),51,'opacity=".12"')+text(x(t),69,fmt(t||1),'middle','class="axis"');
+  const bar=(a,b,c)=>`<rect x="${x(a)}" y="15" width="${x(b)-x(a)}" height="31" fill="var(--${c})"/>`;
+  html+=bar(0,1600,'track')+bar(0,r.k,'prefix')+bar(r.k,r.oracle,'extra')+cut(x(r.k),7,52,'blue')+cut(x(r.oracle),7,52,'red');
+  const pts=r.ranks.map(x);
+  for(let i=0;i<pts.length;){
+   let end=i+1;
+   while(end<pts.length && pts[end]-pts[end-1]<12)end++;
+   for(let j=i;j<end;j++){
+    const y=end-i===1?30.5:(j-i)%2?37:24;
+    html+=`<circle class="pt" cx="${pts[j]}" cy="${y}" r="6"/>`;
+   }
+   i=end;
+  }
+  r.svg.innerHTML=html;
+ }
+}
+
+// A presentation frame has no layout until its slide becomes visible.
+new ResizeObserver(([entry])=>{
+  if (entry.contentRect.width > 0) draw();
+}).observe(document.querySelector('main'));
+</script>
+</body>
+</html>
