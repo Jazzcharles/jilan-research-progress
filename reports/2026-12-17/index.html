@@ -151,7 +151,7 @@
 
 <div class="frame paper"><section class="level2 roxford oracle">
 <h2 class="roxford oracle">Did we stop early because the sample skipped the positives?</h2>
-<p>We replaced nearby negatives with the missed positives at their true ranks, keeping the other candidates unchanged. Each sample still contained 161 images.</p>
+<p>As an oracle evaluation, we added the positives into the sampled candidate list.</p>
 <p>GPT-6.2-Sol’s oracle <strong>K*</strong> covered <strong>all 75 misses across 25 queries</strong> (six shown). This suggests that sparse sampling limited recall. The model could use distant matches once it saw them.</p>
 <iframe src="assets/roxford_oracle_6.html" title="Original and oracle cutoffs for six queries with 30 missed positives">
 </iframe>
