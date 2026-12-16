@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UME-R1 vs Embed-RL training data</title>
+<link rel="stylesheet" href="query-examples.css">
+</head>
+<body>
+<main>
+  <nav aria-label="Training examples">
+    <select aria-label="Choose a dataset">
+      
+      <option>CIRR</option>
+      
+      <option>MS COCO</option>
+      
+      <option>Visual7W</option>
+      
+      <option>ChartQA</option>
+      
+      <option>A-OKVQA</option>
+      
+      <option>OK-VQA</option>
+      
+      <option>SUN397</option>
+      
+      <option>VOC2007</option>
+      
+      <option>MS COCO captions</option>
+      
+      <option>LLaVA-Hound retrieval</option>
+      
+    </select>
+    <div class="steps">
+      <button id="prev" aria-label="Previous example">←</button>
+      <output aria-live="polite">1 / 10</output>
+      <button id="next" aria-label="Next example">→</button>
+    </div>
+  </nav>
+  
+  
+  <section aria-label="CIRR">
+    <div class="pair">
+      <h2>Image + edit → Image</h2>
+      <h3>Query</h3>
+      <div class="media paired">
+        
+        <img src="examples/cirr.webp" alt="Puppy sitting with a brown toy">
+        
+      </div>
+      
+      <h3>Positive target</h3>
+      
+      <img class="target" src="examples/cirr-target.webp" alt="Puppy lying down with a red ball">
+      
+      
+    </div>
+    <article class="embed">
+      <h2>Embed-RL</h2>
+      <p class="prompt">Identify an everyday image akin to &lt;|image_1|&gt; that reflects the outlined changes: Shows a puppy lying down with a red ball.</p>
+      <div>
+        <h3>Thinking</h3>
+        <p>The provided image shows a sitting puppy wearing a yellow bandana, not lying down, and holding a brown football-shaped toy, not a red ball. Therefore, no object in the image matches the description of a puppy lying down with a red ball.</p>
+        <p class="cue">Box [120, 100, 580, 650]</p>
+        <h3>Rethink</h3>
+        <p>The puppy is sitting, not lying down, and the toy is a brown football, not a red ball. No visual element in the image matches the specified criteria.</p>
+      </div>
+    </article>
+    <article class="ume">
+      <h2>UME-R1-SFT</h2>
+      <p class="prompt">Given an image, find a similar everyday image with the described changes: Shows a puppy lying down with a red ball.</p>
+      <div>
+        <h3>Thinking</h3>
+        <p>So, let&#39;s analyze the input query. The user wants a similar image: &#34;Shows a puppy lying down with a red ball.&#34; First, identify key elements: main topic is a puppy, action is lying down, object is a red ball. Important entities are puppy, red ball, and the action of lying down. Context is an everyday image. So, the essence is a puppy lying down with a red ball. Need to synthesize into a concise sentence for retrieval.</p>
+      </div>
+    </article>
+    
+  </section>
+  
+  
+  <section aria-label="MS COCO" hidden>
+    <div class="pair">
+      <h2>Image + label → Object crop</h2>
+      <h3>Query</h3>
+      <div class="media paired">
+        
+        <img src="examples/mscoco.webp" alt="Cat under a vehicle">
+        
+      </div>
+      
+      <h3>Positive target</h3>
+      
+      <img class="target" src="examples/mscoco-target.webp" alt="Close-up of the cat">
+      
+      
+    </div>
+    <article class="embed">
+      <h2>Embed-RL</h2>
+      <p class="prompt">Locate the portion of &lt;|image_1|&gt; that isolates the object labeled as &#34;cat&#34;</p>
+      <div>
+        <h3>Thinking</h3>
+        <p>The image shows a black cat resting on asphalt under a vehicle. The cat is curled up and appears to be sleeping, with its head and ears clearly visible. The bounding box for the cat is [300, 300, 780, 650].</p>
+        <p class="cue">Box [300, 300, 780, 650]</p>
+        <h3>Rethink</h3>
+        <p>The bounding box [300, 300, 780, 650] accurately isolates the cat, which is the only object labeled as &#34;cat&#34; in the image.</p>
+      </div>
+    </article>
+    <article class="ume">
+      <h2>UME-R1-SFT</h2>
+      <p class="prompt">Select the portion of the image that isolates the object labeled as &#34;cat&#34;</p>
+      <div>
+        <h3>Thinking</h3>
+        <p>So, let&#39;s analyze the input. The user&#39;s query is to select the portion of the image that isolates the object labeled &#34;cat&#34;. Looking at the image, there&#39;s a black cat with a white paw under a vehicle. The key elements here are the cat, which is the main object. The task is to identify the part of the image with the cat. So, the essence is selecting the cat in the image.</p>
+      </div>
+    </article>
+    
+  </section>
+  
+  
+  <section aria-label="Visual7W" hidden>
+    <div class="pair">
+      <h2>Image + question → Answer</h2>
+      <h3>Query</h3>
+      <div class="media">
+        
+        <img src="examples/visual7w.webp" alt="Elephants standing together">
+        
+      </div>
+      
+      <h3>Positive target</h3>
+      
+      <p class="target">Three.</p>
+      
+      
+    </div>
+    <article class="embed">
+      <h2>Embed-RL</h2>
+      <p class="prompt">&lt;|image_1|&gt; can be expressed through the provided question: How many elephants?</p>
+      <div>
+        <h3>Thinking</h3>
+        <p>The image shows three elephants: a large adult elephant on the left with tusks, a smaller juvenile elephant in the center, and another large adult elephant on the right. Each is clearly distinguishable.</p>
+        <p class="cue">Boxes [40, 70, 560, 820]
+[280, 320, 520, 820]
+[540, 70, 920, 820]</p>
+        <h3>Rethink</h3>
+        <p>The three elephants are visually distinct and fully visible in the image, confirming a count of three.</p>
+      </div>
+    </article>
+    <article class="ume">
+      <h2>UME-R1-SFT</h2>
+      <p class="prompt">Represent the given image with the following question: How many elephants?</p>
+      <div>
+        <h3>Thinking</h3>
+        <p>So, let&#39;s analyze the input. The question is &#34;How many elephants?&#34; and the image shows a group of elephants. Let&#39;s count them. There are three elephants: two adults and one baby. So the key element is counting the elephants in the image. The main topic is identifying the number of elephants.Now, the task is to synthesize into a single word or concise sentence for retrieval. Since the image has three elephants, the summary could be &#34;Three elephants&#34;.</p>
+      </div>
+    </article>
+    
+  </section>
+  
+  
+  <section aria-label="ChartQA" hidden>
+    <div class="pair">
+      <h2>Chart + question → Answer</h2>
+      <h3>Query</h3>
+      <div class="media">
+        
+        <img src="examples/chartqa.webp" alt="Line chart with a green series and an orange series">
+        
+      </div>
+      
+      <h3>Positive target</h3>
+      
+      <p class="target">44</p>
+      
+      
+    </div>
+    <article class="embed">
+      <h2>Embed-RL</h2>
+      <p class="prompt">&lt;|image_1|&gt; can be expressed through the provided question: What&#39;s the leftmost value of green graph?</p>
+      <div>
+        <h3>Thinking</h3>
+        <p>The image displays a line graph with two lines: one green (labeled &#34;China&#34;) and one orange (labeled &#34;U.S.&#34;). The x-axis represents years from 2008 to 2015. The leftmost data point on the green line corresponds to the year 2008, and its value is labeled as 44. The coordinates for this point are [100, 200, 180, 280].</p>
+        <p class="cue">Box [100, 200, 180, 280]</p>
+        <h3>Rethink</h3>
+        <p>The green line&#39;s leftmost point is clearly marked with the value &#34;44&#34; in 2008, matching the task&#39;s requirement.</p>
+      </div>
+    </article>
+    <article class="ume">
+      <h2>UME-R1-SFT</h2>
+      <p class="prompt">Represent the given image with the following question: What&#39;s the leftmost value of green graph?</p>
+      <div>
+        <h3>Thinking</h3>
+        <p>So, let&#39;s analyze the input. The question is asking for the leftmost value of the green graph (which represents U.S. according to the legend). First, identify the green graph-line labeled &#34;U.S.&#34;. The leftmost point is in 2008, and the value there is 44. Let&#39;s confirm: the green line starts at 2008 with 44, then changes. So the key elements are the green graph (U.S.), leftmost (first) data point, its value.</p>
+      </div>
+    </article>
+    
+  </section>
+  
+  
+  <section aria-label="A-OKVQA" hidden>
+    <div class="pair">
+      <h2>Image + question → Answer</h2>
+      <h3>Query</h3>
+      <div class="media">
+        
+        <img src="examples/a-okvqa.webp" alt="Crowd and parked motorcycles">
+        
+      </div>
+      
+      <h3>Positive target</h3>
+      
+      <p class="target">bikers</p>
+      
+      
+    </div>
+    <article class="embed">
+      <h2>Embed-RL</h2>
+      <p class="prompt">Use the assigned question to express &lt;|image_1|&gt;: What type of enthusiasts are gathering here?</p>
+      <div>
+        <h3>Thinking</h3>
+        <p>The image shows a large gathering of people and numerous motorcycles parked in an open area, indicating a motorcycle rally or event. The presence of many bikes and riders strongly suggests the enthusiasts are motorcycle riders.</p>
+        <p class="cue">Box [0, 450, 998, 680]</p>
+        <h3>Rethink</h3>
+        <p>The visual evidence of numerous motorcycles and riders confirms the gathering is centered around motorcycle enthusiasts.</p>
+      </div>
+    </article>
+    <article class="ume">
+      <h2>UME-R1-SFT</h2>
+      <p class="prompt">Represent the given image with the following question: What type of enthusiasts are gathering here?</p>
+      <div>
+        <h3>Thinking</h3>
+        <p>So, let&#39;s analyze the image. The image shows a large number of motorcycles parked together, and there are people around them. The question is asking about the type of enthusiasts gathering here. So the key elements are motorcycles, a group of people with bikes, which suggests motorcycle enthusiasts. So the synthesis would be the type of enthusiast, which is motorcycle enthusiasts.</p>
+      </div>
+    </article>
+    
+  </section>
+  
+  
+  <section aria-label="OK-VQA" hidden>
+    <div class="pair">
+      <h2>Image + question → Answer</h2>
+      <h3>Query</h3>
+      <div class="media">
+        
+        <img src="examples/ok-vqa.webp" alt="Athlete holding a tennis racket">
+        
+      </div>
+      
+      <h3>Positive target</h3>
+      
+      <p class="target">court</p>
+      
+      
+    </div>
+    <article class="embed">
+      <h2>Embed-RL</h2>
+      <p class="prompt">Align the question with &lt;|image_1|&gt; for representation: What is the name of the area in which the athlete is standing?</p>
+      <div>
+        <h3>Thinking</h3>
+        <p>The athlete is standing on a green surface with white boundary lines, characteristic of a tennis court. A tennis net and fence are visible in the background, confirming the setting. The area is clearly identifiable as a tennis court.</p>
+        <p class="cue">Box [0, 488, 998, 998]</p>
+        <h3>Rethink</h3>
+        <p>The visual evidence of the green surface, white lines, tennis net, and the athlete’s action of hitting a tennis ball confirms the location is a tennis court.</p>
+      </div>
+    </article>
+    <article class="ume">
+      <h2>UME-R1-SFT</h2>
+      <p class="prompt">Represent the given image with the following question: What is the name of the area in which the athlete is standing?</p>
+      <div>
+        <h3>Thinking</h3>
+        <p>So, let&#39;s analyze the input. The question is asking for the name of the area where the athlete is standing. Looking at the image, the athlete is on a tennis court. So the key element is the tennis court area. The input mentions the athlete (tennis player) standing in the tennis court. So the area is a tennis court.</p>
+      </div>
+    </article>
+    
+  </section>
+  
+  
+  <section aria-label="SUN397" hidden>
+    <div class="pair">
+      <h2>Image → Scene</h2>
+      <h3>Query</h3>
+      <div class="media">
+        
+        <img src="examples/sun397.webp" alt="Clothes hanging beneath shelves of shoes">
+        
+      </div>
+      
+      <h3>Positive target</h3>
+      
+      <p class="target">closet</p>
+      
+      
+    </div>
+    <article class="embed">
+      <h2>Embed-RL</h2>
+      <p class="prompt">Determine what scene is depicted in &lt;|image_1|&gt;.</p>
+      <div>
+        <h3>Thinking</h3>
+        <p>The image displays a storage area with shelves holding boots, shoes, and hats, and a rod with hanging shirts and jackets. This arrangement is characteristic of a closet. The bounding box for the entire scene is [0, 0, 999, 999].</p>
+        <p class="cue">Box [0, 0, 999, 999]</p>
+        <h3>Rethink</h3>
+        <p>The visual elements—shelves with footwear and headwear, and a hanging rod with clothing—are definitive indicators of a closet scene.</p>
+      </div>
+    </article>
+    <article class="ume">
+      <h2>UME-R1-SFT</h2>
+      <p class="prompt">Identify the scene shown in the image</p>
+      <div>
+        <h3>Thinking</h3>
+        <p>So, let&#39;s analyze the image. The scene shows a closet or wardrobe area with various clothing and footwear. There are multiple shelves: top shelf has boots and hats, middle shelf has shoes, bottom has hanging clothes with hangers. The key elements are closet organization with clothes, shoes, and boots. So the scene is a closet with organized clothing and footwear storage.</p>
+      </div>
+    </article>
+    
+  </section>
+  
+  
+  <section aria-label="VOC2007" hidden>
+    <div class="pair">
+      <h2>Image → Object</h2>
+      <h3>Query</h3>
+      <div class="media">
+        
+        <img src="examples/voc2007.webp" alt="White swan with its head tucked under a wing">
+        
+      </div>
+      
+      <h3>Positive target</h3>
+      
+      <p class="target">bird</p>
+      
+      
+    </div>
+    <article class="embed">
+      <h2>Embed-RL</h2>
+      <p class="prompt">In &lt;|image_1|&gt;, determine the object shown.</p>
+      <div>
+        <h3>Thinking</h3>
+        <p>The image displays a large white bird with a long neck, curved beak, and webbed feet, standing on a dark, textured ground. These features are characteristic of a swan. The bounding box coordinates for the bird are [0, 0, 997, 997].</p>
+        <p class="cue">Box [0, 0, 997, 997]</p>
+        <h3>Rethink</h3>
+        <p>The visual evidence confirms the object is a bird, specifically a swan, based on its distinct physical traits and posture.</p>
+      </div>
+    </article>
+    <article class="ume">
+      <h2>UME-R1-SFT</h2>
+      <p class="prompt">Identify the object shown in the image</p>
+      <div>
+        <h3>Thinking</h3>
+        <p>So, let&#39;s analyze the image. The main subject is a swan, specifically a white swan. The swan appears to be preening or resting, with its head tucked under its wing. Key elements: the swan&#39;s white plumage, body position (one leg standing, head neck tucked), the environment looks like a muddy or ground surface. So the object is a swan.</p>
+      </div>
+    </article>
+    
+  </section>
+  
+  
+  <section aria-label="MS COCO captions" hidden>
+    <div class="pair">
+      <h2>Image → Caption</h2>
+      <h3>Query</h3>
+      <div class="media">
+        
+        <img src="examples/mscoco-i2t.webp" alt="Roadside stop sign by an industrial facility">
+        
+      </div>
+      
+      <h3>Positive target</h3>
+      
+      <p class="target">A red stop sign sitting on the side of a road.</p>
+      
+      
+    </div>
+    <article class="embed">
+      <h2>Embed-RL</h2>
+      <p class="prompt">Search for an image caption that fits the everyday image &lt;|image_1|&gt;.</p>
+      <div>
+        <h3>Thinking</h3>
+        <p>The image shows a red octagonal stop sign with &#34;STOP&#34; and &#34;ALL WAY&#34; text, positioned in a roadside area with a puddle and industrial buildings in the background. The key visual elements are the stop sign and the surrounding environment.</p>
+        <p class="cue">Box [520, 36, 880, 997]</p>
+        <h3>Rethink</h3>
+        <p>The stop sign is the central object, and its context (industrial area, puddle, parked cars) suggests a typical roadside scene. A fitting caption should reflect this everyday setting.</p>
+      </div>
+    </article>
+    <article class="ume">
+      <h2>UME-R1-SFT</h2>
+      <p class="prompt">Find an image caption describing the given everyday image.</p>
+      <div>
+        <h3>Thinking</h3>
+        <p>So, let&#39;s analyze the image. The key elements are a stop sign with &#34;ALL WAY&#34;, an industrial area with silos, a conveyor belt structure, parked cars (red sedan, dark SUV, light car), a puddle, and a street. The scene is an intersection near an industrial facility. So the caption should capture the main components: stop sign, industrial setting, vehicles, and environment.</p>
+      </div>
+    </article>
+    
+  </section>
+  
+  
+  <section aria-label="LLaVA-Hound retrieval" class="video" hidden>
+    <div class="pair">
+      <h2>Video → Caption</h2>
+      <h3>Query</h3>
+      <div class="media frames">
+        
+        <img src="examples/llavahound-caption-retrieval-1.webp" alt="Brown dog at a metal gate, frame 1">
+        
+        <img src="examples/llavahound-caption-retrieval-2.webp" alt="Brown dog at a metal gate, frame 2">
+        
+        <img src="examples/llavahound-caption-retrieval-3.webp" alt="Brown dog at a metal gate, frame 3">
+        
+        <img src="examples/llavahound-caption-retrieval-4.webp" alt="Brown dog at a metal gate, frame 4">
+        
+        <img src="examples/llavahound-caption-retrieval-5.webp" alt="Brown dog at a metal gate, frame 5">
+        
+        <img src="examples/llavahound-caption-retrieval-6.webp" alt="Brown dog at a metal gate, frame 6">
+        
+        <img src="examples/llavahound-caption-retrieval-7.webp" alt="Brown dog at a metal gate, frame 7">
+        
+        <img src="examples/llavahound-caption-retrieval-8.webp" alt="Brown dog at a metal gate, frame 8">
+        
+      </div>
+      
+    </div>
+    <article class="embed">
+      <h2>Embed-RL</h2>
+      <p class="prompt">&lt;video&gt;
+Characterize each scene of the video using a detailed description.</p>
+      <div>
+        <h3>Thinking</h3>
+        <p>The video shows a brown dog energetically trying to get over a black metal fence. Frame 3 captures the dog mid-air as it leaps over the fence. Frame 6 shows the dog successfully clearing the fence. Frame 7 shows the dog on the other side, continuing to run. These frames depict the dog&#39;s persistent and playful behavior.</p>
+        <p class="cue">Key frames 3, 6, 7</p>
+        <h3>Rethink</h3>
+        <p>The key frames (3, 6, 7) capture the dog&#39;s dynamic action: leaping over the fence, landing on the other side, and continuing to run, highlighting its playful and determined nature.</p>
+      </div>
+    </article>
+    <article class="ume">
+      <h2>UME-R1-SFT</h2>
+      <p class="prompt">Characterize each scene of the video using a detailed description.</p>
+      <div>
+        <h3>Thinking</h3>
+        <p>Got it, let&#39;s analyze the input. The user wants to characterize each scene of a video, but the input here shows multiple images (scenes) of a dog with text &#34;I need this dog&#34; and laughing emojis. So first, identify key elements: the main topic is a dog&#39;s actions in different scenes (scenes are outdoor, sunny areas, fences, chasing or moving around), important entities are a brown dog, fences, residential areas (yards, houses), and the recurring text &#34;I need this dog&#34; with two laughing emojis. Relationships: the dog interacts with fences, moving through areas, probably playful behavior. Context: outdoor, sunny, residential setting. Now, summarize the essence for retrieval. The main thing is the dog&#39;s antics, the repeated text, and the scenes&#39; setting. So the concise summary would capture the dog, scenes, and the playful/avid desire for the dog.</p>
+      </div>
+    </article>
+    
+    <div class="caption">
+      <h3>Positive target</h3>
+      <p>In the video, the dog is seen outside in a residential area, with details like houses, a street, vehicles, and trees visible in the background. The dog has a short brown coat and is alone, focused on the gate. The gate is black and metal, with vertical bars providing enough space that the dog can partially pass through. The dog&#39;s playful actions and facial expressions contribute to the liveliness of the scene.  The video does not contain any visible titles, subtitles, or informative text outside of the caption overlays.</p>
+    </div>
+    
+  </section>
+  
+</main>
+<script>
+const picker = document.querySelector('select');
+const samples = document.querySelectorAll('section');
+const counter = document.querySelector('output');
+function show(index) {
+  const active = (index + samples.length) % samples.length;
+  picker.selectedIndex = active;
+  samples.forEach((sample, i) => { sample.hidden = i !== active; });
+  counter.textContent = (active + 1) + ' / ' + samples.length;
+}
+function choose(index) {
+  show(index);
+  // Return slide shortcuts to the deck after using the embedded controls.
+  if (window.parent !== window) window.parent.focus();
+}
+picker.onchange = () => choose(picker.selectedIndex);
+document.getElementById('prev').onclick = () => choose(picker.selectedIndex - 1);
+document.getElementById('next').onclick = () => choose(picker.selectedIndex + 1);
+show(0);
+</script>
+</body>
+</html>

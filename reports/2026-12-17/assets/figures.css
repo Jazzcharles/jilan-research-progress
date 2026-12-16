@@ -83,3 +83,16 @@ svg text {fill: currentColor; font: 17px Arial, sans-serif}
   .meta, .meta b, .meta strong, .miss {font-size: 16px}
   svg text, .map svg text {font-size: 13px}
 }
+
+.sampling {--label: 230px; font-size: 25px; padding: 3px 4px 0 0}
+.strip {display: grid; grid-template-columns: var(--label) 1fr; align-items: center}
+.strip svg {height: 40px; background: var(--track)}
+.uniform {color: #55687d}
+.dense_to_sparse {color: #154fae; font-weight: bold; margin-top: 15px}
+.ranks {display: flex; justify-content: space-between; margin: 10px 0 0 var(--label); font-size: 22px; color: #475b74}
+@media (max-width: 800px) {
+  .sampling {--label: 0px; font-size: 16px}
+  .strip {display: block}
+  .ranks {font-size: 14px}
+}
+.map .key i.both {border-top: 3px dashed var(--green)}

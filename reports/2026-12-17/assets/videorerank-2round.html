@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-round VideoRerank · Q000 · R-Oxford +1M</title>
+<link rel="stylesheet" href="videorerank-2round.css">
+</head>
+<body>
+<main>
+<header><h1>Two-round VideoRerank</h1><span>R‑Oxford +1M &nbsp;·&nbsp; Q000 &nbsp;·&nbsp; All Souls College</span></header>
+<div class="tools">
+  <div class="legend">
+    <span><i></i>Easy</span><span><i class="hard"></i>Hard</span>
+    <span><i class="cut"></i>Stop index</span><span><i class="trace"></i>Tracked positive</span>
+  </div>
+  <select id="scale" aria-label="Histogram rank scale"><option value="zoom">Expand ranks 1–200</option><option value="linear">Linear ranks</option></select>
+</div>
+<section>
+  <div class="heading"><h2>Round 1 · Original ranking</h2><div class="summary"><b>85 / 93 covered</b><span>8 missed</span></div></div>
+  <svg id="before" class="hist" role="img" aria-label="Original SuperGlobal ranking. Stop at 196 of 1,600. Eight Hard positives remain beyond the stop."></svg>
+</section>
+<section>
+  <div class="heading"><h2>Positive-guided tail reranking</h2><span class="note">1,404 candidates × 87 predicted positives</span></div>
+  <p class="note">Sort the tail by maximum cosine similarity. The matrix shows the 8 missed positives and their 6 closest matches.</p>
+  <svg id="bridge" role="group" aria-label="Select a row to trace a candidate through maximum similarity scoring and sorting."></svg>
+  <div id="readout" aria-live="polite"></div>
+</section>
+<section>
+  <div class="heading"><h2>Round 2 · Reordered tail</h2><div class="legend">
+    <span><i class="hard"></i>3 sampled</span><span><i class="unsampled"></i>5 unsampled</span><b>8 / 8 recovered</b>
+  </div></div>
+  <svg id="after" class="hist" role="img" aria-label="Round 2 samples 161 candidates only from the reordered tail, ranks 197–1,600. Three of the eight positives were sampled. All eight fall within the stop index of 846."></svg>
+</section>
+</main>
+<div id="tip" hidden></div>
+<script>
+const records=[{"difficulty": "easy", "original": "1", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "2", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "3", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "4", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "5", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "6", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "7", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "8", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "9", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "10", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "11", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "12", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "13", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "14", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "15", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "16", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "17", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "hard", "original": "18", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "19", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "20", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "hard", "original": "21", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "22", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "hard", "original": "23", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "24", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "25", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "hard", "original": "26", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "hard", "original": "27", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "hard", "original": "30", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "31", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "33", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "hard", "original": "34", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "hard", "original": "35", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "hard", "original": "36", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "hard", "original": "37", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "38", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "hard", "original": "39", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "40", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "41", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "hard", "original": "42", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "43", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "44", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "45", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "46", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "47", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "hard", "original": "49", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "hard", "original": "50", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "52", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "53", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "54", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "55", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "56", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "57", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "58", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "59", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "61", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "64", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "65", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "66", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "hard", "original": "67", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "68", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "69", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "hard", "original": "70", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "71", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "72", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "73", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "hard", "original": "74", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "75", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "76", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "77", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "78", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "79", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "80", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "82", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "83", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "hard", "original": "84", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "85", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "87", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "88", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "89", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "90", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "91", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "92", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "easy", "original": "93", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "hard", "original": "97", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "hard", "original": "109", "ref_34": "", "ref_39": "", "ref_42": "", "ref_55": "", "ref_85": "", "ref_93": "", "sampled": "", "tail": ""}, {"difficulty": "hard", "original": "215", "ref_34": "0.725926", "ref_39": "0.379471", "ref_42": "0.648309", "ref_55": "0.501271", "ref_85": "0.480793", "ref_93": "0.449027", "sampled": "1", "tail": "1"}, {"difficulty": "hard", "original": "337", "ref_34": "0.51135", "ref_39": "0.158056", "ref_42": "0.549822", "ref_55": "0.612952", "ref_85": "0.645156", "ref_93": "0.613352", "sampled": "1", "tail": "16"}, {"difficulty": "hard", "original": "537", "ref_34": "0.293146", "ref_39": "0.518091", "ref_42": "0.176947", "ref_55": "0.195003", "ref_85": "0.226945", "ref_93": "0.23023", "sampled": "0", "tail": "273"}, {"difficulty": "hard", "original": "938", "ref_34": "0.462023", "ref_39": "0.218671", "ref_42": "0.503139", "ref_55": "0.406092", "ref_85": "0.443844", "ref_93": "0.411539", "sampled": "0", "tail": "345"}, {"difficulty": "hard", "original": "1112", "ref_34": "0.499029", "ref_39": "0.219625", "ref_42": "0.487583", "ref_55": "0.548949", "ref_85": "0.559587", "ref_93": "0.532416", "sampled": "1", "tail": "130"}, {"difficulty": "hard", "original": "1185", "ref_34": "0.480933", "ref_39": "0.237337", "ref_42": "0.423326", "ref_55": "0.517798", "ref_85": "0.481203", "ref_93": "0.436116", "sampled": "0", "tail": "275"}, {"difficulty": "hard", "original": "1223", "ref_34": "0.453209", "ref_39": "0.222397", "ref_42": "0.45296", "ref_55": "0.456746", "ref_85": "0.478351", "ref_93": "0.447396", "sampled": "0", "tail": "466"}, {"difficulty": "hard", "original": "1370", "ref_34": "0.445997", "ref_39": "0.224263", "ref_42": "0.473061", "ref_55": "0.514036", "ref_85": "0.507919", "ref_93": "0.515647", "sampled": "0", "tail": "288"}];
+const cols=Object.keys(records[0]).filter(key=>key.startsWith('ref_')).map(key=>Number(key.slice(4))).sort((a,b)=>a-b);
+const ranks=kind=>records.filter(r=>r.difficulty===kind).map(r=>+r.original);
+const data={
+  k1:196, k2:650, easy:ranks('easy'), hard:ranks('hard'), cols,
+  rows:records.filter(r=>r.tail).map(r=>({
+    orig:+r.original, rank:+r.tail, shown:r.sampled==='1', scores:cols.map(c=>+r['ref_'+c])
+  }))
+};
+const $=id=>document.getElementById(id);
+const fmt=x=>x.toLocaleString('en-US');
+const cosine=score=>score.toFixed(2);
+// The saved rank is relative to the tail. Display the full-list rank throughout.
+const round2Rank=r=>data.k1+r.rank;
+const sorted=data.rows.slice().sort((a,b)=>a.rank-b.rank);
+const sampled=new Set(sorted.filter(r=>r.shown).map(round2Rank));
+const txt=(x,y,s,cls='',anchor='middle',attrs='')=>
+  '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" class="'+cls+'" '+attrs+'>'+s+'</text>';
+const rect=(x,y,w,h,fill,attrs='')=>
+  '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'" '+attrs+'/>';
+const path=(d,c,attrs='')=>'<path d="'+d+'" stroke="'+c+'" fill="none" '+attrs+'/>';
+const circle=(x,y,r,c,attrs='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" '+attrs+'/>';
+let active=4;
+const histograms=[];
+function drawHistogram(id) {
+  const top=id==='before', n=1600;
+  const offset=top?0:data.k1, k=top?data.k1:offset+data.k2;
+  const easy=top?data.easy:[], hard=top?data.hard:sorted.map(round2Rank);
+  const svg=$(id), width=svg.getBoundingClientRect().width, h=svg.getBoundingClientRect().height;
+  const left=23, right=width-19, span=right-left, bottom=h-21, height=bottom-28;
+  const zoom=$('scale').value==='zoom', split=zoom ? .33 : 200/n;
+  const x=r=>left+span*(r<=200?split*r/200:split+(1-split)*(r-200)/(n-200));
+  const y=c=>bottom-height*c/(top?10:3);
+  const edge=i=>offset+i*10;
+  const bins=Array.from({length:Math.ceil((n-offset)/10)},(_,i)=>[easy,hard].map(list=>list.filter(r=>r>edge(i)&&r<=edge(i+1))));
+  const ticks=zoom ? (span>540?[0,50,100,150,200,400,600,800,1000,1200,1400,n]:[0,100,200,600,1000,n])
+                   : (span>450?[0,200,400,600,800,1000,1200,1400,n]:[0,400,800,1200,n]);
+  let s=rect(x(offset),26,x(k)-x(offset),bottom-26,'var(--hard)','opacity=".055"');
+  if(!top){
+    s+=path('M'+x(offset)+' 22V'+bottom,'var(--muted-ink)','stroke-dasharray="3 3"');
+    s+=txt(x(offset),13,'Start '+(offset+1),'axis bold');
+  }
+  for(const v of (top?[0,5,10]:[0,1,2,3])){
+    s+=path('M'+left+' '+y(v)+'H'+right,'currentColor','opacity="'+(v ? .14 : .45)+'"')+txt(left-6,y(v)+4,v,'axis','end');
+  }
+  for(const t of ticks)s+=txt(x(t),bottom+16,fmt(t),'axis');
+  bins.forEach(([a,b],i)=>{
+    const l=x(edge(i)),w=x(Math.min(n,edge(i+1)))-l,gap=w>5?1:0;
+    if(top){
+      for(const [count,base,color] of [[a.length,0,'easy'],[b.length,a.length,'hard']]){
+        if(count)s+=rect(l+gap/2,y(count+base),w-gap,y(base)-y(count+base),'var(--'+color+')');
+      }
+    }else{
+      b.forEach((rank,j)=>{
+        const color=sampled.has(rank)?'var(--hard)':'var(--unsampled)';
+        s+=rect(l+gap/2,y(b.length-j),w-gap,y(0)-y(1),color);
+      });
+    }
+  });
+  const stop=x(k);
+  s+=path('M'+stop+' 22V'+(bottom+1),'var(--cut)','stroke-width="2.2"');
+  s+='<path d="M'+stop+' 26l-4 -7h8z" fill="var(--cut)"/>';
+  const alignLeft=top&&(!zoom||span<450);
+  s+=txt(alignLeft?Math.max(stop,86):stop,13,'Stop index '+k,'bold',alignLeft?'start':'middle','style="fill:var(--cut);font-size:12px"');
+  if(span>=365)s+=txt(right,13,top?'Original rank':'Round 2 rank','axis','end');
+  s+='<g class="locator" pointer-events="none"></g>';
+  svg.innerHTML=s;
+  const pos=r=>{
+    const i=Math.floor((r-offset-1)/10);
+    const count=bins[i][0].length+bins[i][1].length;
+    return [(x(edge(i))+x(Math.min(n,edge(i+1))))/2,y(count),y(count-bins[i][1].indexOf(r))];
+  };
+  histograms.push(i=>{
+    const rank=top?data.rows[i].orig:round2Rank(data.rows[i]);
+    const [xx,yy,pointY]=pos(rank);
+    const raw=fmt(rank), labelX=Math.min(right-13, Math.max(left+4,xx));
+    const labelY=Math.max(yy-13,31);
+    const rightOfStop=xx>stop;
+    const labelAnchor=Math.abs(labelX-stop)<24?(rightOfStop?'start':'end'):'middle';
+    let guide='';
+    if(top) {
+      const row=data.rows[i],ref=data.cols[row.scores.indexOf(Math.max(...row.scores))];
+      const rx=x(ref-.5);
+      guide=txt(Math.max(24,rx),13,'Match #'+ref,'bold','middle','style="fill:var(--trace)"')+
+        path('M'+rx+' 17V'+(bottom+1),'var(--trace)','stroke-width="1.6" stroke-dasharray="3 2"')+
+        '<path fill="var(--trace)" d="M'+rx+' 25l-4 -6h8z"/>';
+    }
+    svg.querySelector('.locator').innerHTML=guide+path('M'+xx+' '+(pointY-2)+'V'+(labelY+3),'var(--trace)','stroke-width="1.5"')+
+      circle(xx,pointY,4.4,'var(--panel)','stroke="var(--trace)" stroke-width="2"')+
+      txt(labelX+(labelAnchor==='start'?4:labelAnchor==='end'?-4:0),labelY-1,raw,'bold',labelAnchor,'style="fill:var(--trace);font-size:12px"');
+  });
+  svg.onpointermove=e=>{
+    const frac=(e.clientX-svg.getBoundingClientRect().left-left)/span;
+    if(frac<0||frac>1)return hide();
+    const r=frac<=split?frac/split*200:200+(frac-split)*(n-200)/(1-split);
+    if(r<offset)return show(e,'Ranks 1–'+offset+' · Round 1 only');
+    const index=Math.min(bins.length-1,Math.floor((r-offset)/10)), [a,b]=bins[index];
+    const label=(top?'Original ranks ':'Round 2 ranks ')+fmt(edge(index)+1)+'–'+fmt(Math.min(n,edge(index+1)));
+    const moves=top?[]:sorted.filter(t=>b.includes(round2Rank(t)));
+    const details=moves.length
+      ? moves.map(t=>fmt(t.orig)+' → '+fmt(round2Rank(t))+(t.shown?' · Sampled':' · Unsampled')).join('\n')
+      : a.length||b.length?'Easy  '+(a.join(', ')||'—')+'\nHard  '+(b.join(', ')||'—'):'No positives';
+    show(e,label+'\n'+details);
+  };
+  svg.onpointerleave=hide;
+}
+function show(e,value){
+  const tip=$('tip');tip.textContent=value;tip.hidden=false;
+  tip.style.left=Math.max(3,Math.min(innerWidth-tip.offsetWidth-5,e.clientX+12))+'px';
+  tip.style.top=Math.max(3,e.clientY>tip.offsetHeight+12?e.clientY-tip.offsetHeight-9:e.clientY+12)+'px';
+}
+function hide(){$('tip').hidden=true}
+function choose(i){
+  active=i;
+  const r=data.rows[i],peak=Math.max(...r.scores),ref=data.cols[r.scores.indexOf(peak)];
+  document.querySelectorAll('.data-row').forEach((el,j)=>{
+    el.classList.toggle('active',i===j);el.setAttribute('aria-pressed',String(i===j));
+  });
+  document.querySelectorAll('[data-ref]').forEach(label=>{
+    label.style.fill=+label.dataset.ref===ref?'var(--trace)':'';
+  });
+  histograms.forEach(draw=>draw(i));
+  $('readout').innerHTML='<b>Original #'+fmt(r.orig)+'</b><span class="arrow">→</span><span>Closest to #'+ref+' · '+cosine(peak)+'</span><span class="arrow">→</span><b>Round 2 #'+round2Rank(r)+'</b>';
+}
+function drawBridge(){
+  const svg=$('bridge'),w=svg.getBoundingClientRect().width,small=w<560,tiny=w<410;
+  const h=svg.getBoundingClientRect().height,row=(h-43)/8;
+  const y=i=>42+(i+.5)*row;
+  const start=small?40:65, cells=small?w*.515:w*.465, cw=cells/6;
+  const scoreX=start+cells+(small?17:31),rankX=w-(small?14:35);
+  const x0=scoreX+(small?17:26),x1=rankX-(small?17:31);
+  const f=tiny?9.5:small?10.5:12;
+  let markup=txt(start+cells/2,12,'Round 1 predicted positives','axis');
+  markup+=txt(start-5,33,small?'Orig.':'Original','axis','end');
+  data.cols.forEach((v,j)=>markup+=txt(start+cw*(j+.5),33,'#'+v,'bold','middle','data-ref="'+v+'"'));
+  markup+=txt(scoreX,33,'Max','bold')+txt((x0+x1)/2,small?12:33,small?'Sort ↓':'Sort by max ↓','axis')+
+      txt(rankX,33,small?'R2':'Round 2','bold');
+  data.rows.forEach((r,i)=>{
+    const p=Math.max(...r.scores),target=sorted.indexOf(r);
+    const sy=y(i),dy=y(target),mid=(x0+x1)/2;
+    markup+='<g class="data-row" role="button" tabindex="0" data-i="'+i+'" aria-label="Original rank '+r.orig+', closest predicted positive '+data.cols[r.scores.indexOf(p)]+', cosine '+cosine(p)+', Round 2 rank '+round2Rank(r)+'">';
+    markup+=rect(0,sy-row/2,scoreX+(small?17:25),row,'var(--trace)','class="wash" rx="4"');
+    markup+=txt(start-6,sy+4,fmt(r.orig),'mark bold','end','style="font-size:'+f+'px"');
+    r.scores.forEach((score,j)=>{
+      const best=score===p, x=start+j*cw+1;
+      const shade=Math.round(5+35*(score-.15)/.60);
+      const fill=best?'var(--peak)':'color-mix(in srgb,var(--hard) '+shade+'%,transparent)';
+      markup+=rect(x,sy-row/2+1.5,cw-2,row-3,fill,'rx="3"');
+      const value=cosine(score);
+      markup+=txt(x+(cw-2)/2,sy+4,value,best?'bold':'','middle','style="font-size:'+f+'px;fill:'+(best?'var(--onpeak)':'var(--ink)')+'"');
+    });
+    markup+=txt(scoreX,sy+4,cosine(p),'mark bold','middle','style="font-size:'+f+'px"');
+    const d='M'+x0+' '+sy+' C'+mid+' '+sy+' '+mid+' '+dy+' '+x1+' '+dy;
+    markup+=path(d,'transparent','stroke-width="9"')+path(d,'var(--hard)','class="wire"');
+    markup+='<path class="mark" style="color:var(--hard)" d="M'+(x1+2)+' '+dy+'l-6 -3.2v6.4z" fill="currentColor"/>';
+    markup+=txt(rankX,dy+4,round2Rank(r),'mark bold','middle','style="font-size:'+(f+1)+'px"');
+    markup+=rect(0,sy-row/2,scoreX+(small?17:25),row,'transparent');
+    markup+=rect(x1+2,dy-row/2,w-x1-2,row,'transparent');
+    markup+='</g>';
+  });
+  svg.innerHTML=markup;
+  const rows=[...svg.querySelectorAll('.data-row')];
+  rows.forEach((el,i)=>{
+    el.onpointerenter=el.onfocus=el.onclick=()=>choose(i);
+    el.onkeydown=e=>{
+      if(['Enter',' '].includes(e.key)){e.preventDefault();choose(i)}
+      if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();rows[(i+(e.key==='ArrowUp'?7:1))%8].focus()}
+    };
+  });
+}
+function draw(){
+  // Hidden slides have no SVG dimensions until the presenter opens them.
+  if (!$('before').clientWidth) return;
+  histograms.length=0;
+  drawHistogram('before');
+  drawBridge();
+  drawHistogram('after');
+  choose(active);
+}
+$('scale').onchange=draw;
+window.addEventListener('scroll',hide,{passive:true});
+new ResizeObserver(draw).observe($('before'));
+draw();
+</script>
+</body>
+</html>

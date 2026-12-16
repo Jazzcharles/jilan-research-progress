@@ -28,6 +28,33 @@
 .paper>section.cover{background:#162349;color:white;text-align:center;padding-top:280px}
 .paper .cover h2{font-size:66px;margin-bottom:59px}
 .paper .cover p{font-size:50px;line-height:95px;margin-right:46px}
+.paper>section.agenda, .paper>section.dec17-todo {
+  padding: 46px 68px;
+  color: #172941;
+  font: 35px/1.35 Arial, sans-serif;
+}
+.paper :is(.agenda, .dec17-todo) h2 {
+  padding: 0;
+  font: 700 48px/1.12 Arial, sans-serif;
+  letter-spacing: -1.3px;
+}
+.paper .agenda p {margin: 38px 0 15px; font-size: 41px}
+.paper .agenda ul {padding-left: 52px}
+.paper .agenda li+li {margin-top: 14px}
+.paper :is(.agenda, .dec17-todo) strong, .paper :is(.agenda, .dec17-todo) li::marker {color: #154fae}
+.paper .dec17-todo ol {margin-top: 64px; padding-left: 52px}
+.paper .dec17-todo li+li {margin-top: 40px}
+
+.paper>section.rerank-divider {
+  display: grid;
+  place-items: center;
+  color: #172941;
+  text-align: center;
+}
+.paper .rerank-divider h2 {
+  padding: 0;
+  font: 700 68px/1.15 Arial, sans-serif;
+}
 .paper>section.roxford {
   padding: 38px 68px 28px;
   color: #172941;
@@ -57,6 +84,84 @@
 .paper .prompt h2 {padding-bottom: 30px}
 .paper .prompt p+p {margin-top: 24px}
 .paper .prompt strong {color: #c42130}
+
+/* AgentEmbed-Omni */
+.paper>section.omni {
+  padding: 46px 68px 36px;
+  color: #172941;
+  font: 30px/1.3 Arial, sans-serif;
+}
+.paper .omni h2 {
+  font: 700 48px/1.12 Arial, sans-serif;
+  letter-spacing: -1.3px;
+  padding: 0;
+}
+.paper .omni strong {color: #154fae}
+.paper .omni code {font: 0.94em monospace; color: inherit; background: none; padding: 0}
+.paper .omni img {width: 100%; height: auto}
+.paper .omni .credit {
+  position: absolute;
+  left: 68px;
+  right: 68px;
+  bottom: 36px;
+  color: #46596f;
+  font-size: 23px;
+  text-align: center;
+}
+.paper .methods {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px;
+  margin-top: 58px;
+}
+.paper .method {
+  display: grid;
+  grid-template-rows: 54px 185px auto;
+  font-size: 28px;
+}
+.paper .method p:first-child {font-size: 32px}
+.paper .comparison-body {
+  display: grid;
+  grid-template-columns: 558px minmax(0, 1fr);
+  gap: 54px;
+  align-items: center;
+  height: 688px;
+}
+.paper .results p:first-child {font-size: 36px}
+.paper .results table {
+  width: 100%;
+  margin: 36px 0 30px;
+  border-block: 3px solid #203955;
+  font-size: 30px;
+  text-align: right;
+}
+.paper .results :is(th,td) {padding: 20px 14px; text-align: right}
+.paper .results th:first-child {text-align: left}
+.paper .results thead {border-bottom: 2px solid #8494a9}
+.paper .results tbody th {font-weight: normal}
+.paper .results tbody tr:last-child {background: #eff5ff}
+.paper .results p:last-child {font-size: 27px; color: #46596f}
+.paper .examples iframe {
+  display: block;
+  width: 100%;
+  height: 750px;
+  margin-top: 14px;
+  border: 0;
+  border-radius: 0;
+}
+
+.paper .strategy h2 {padding-bottom: 32px}
+.paper .strategy p strong {font-size: 34px}
+.paper .strategy iframe {height: 145px; margin: 30px 0 32px}
+.paper .similarity {
+  margin: 24px auto 28px;
+  font: 44px/1.1 "Times New Roman", serif;
+  text-align: center;
+}
+.paper .similarity .max {display: inline-block; vertical-align: top}
+.paper .similarity small {display: block; font-size: 26px}
+.paper>section.recovery {display: grid; place-items: center; padding: 0}
+.paper .recovery iframe {width: 1320px; height: 770px; margin: 0; transform: scale(1.1)}
 
 }
 
@@ -204,10 +309,10 @@
 <a href="../index.html">← Home</a>
 <h1>All slides</h1>
 <select aria-label="Jump to meeting">
-<option value="2026-12-17" title="How far should we rerank on R-Oxford +1M?">17 Dec 2026</option><option value="2026-12-10" title="An audio projector for WeMM and adaptive reranking">10 Dec 2026</option><option value="2026-12-04" title="When does retrieval need both sound and vision?">4 Dec 2026</option>
+<option value="2026-12-17" title="Reasoning for AgentEmbed-Omni and adaptive reranking on R-Oxford +1M">17 Dec 2026</option><option value="2026-12-10" title="An audio projector for WeMM and adaptive reranking">10 Dec 2026</option><option value="2026-12-04" title="When does retrieval need both sound and vision?">4 Dec 2026</option>
 </select>
 <button id="prev" aria-label="Previous slide" title="Previous slide (←)">←</button>
-<output aria-label="Slide position">1 / 28</output>
+<output aria-label="Slide position">1 / 38</output>
 <button id="next" aria-label="Next slide" title="Next slide (→)">→</button>
 </nav>
 </header>
@@ -216,8 +321,8 @@
 <section id="week-2026-12-17">
 
 <header>
-<div class="meta"><time datetime="2026-12-17">17 Dec 2026</time> <span>/</span> 4 slides</div>
-<h2><a href="2026-12-17/index.html">How far should we rerank on R-Oxford +1M? ↗</a></h2>
+<div class="meta"><time datetime="2026-12-17">17 Dec 2026</time> <span>/</span> 14 slides</div>
+<h2><a href="2026-12-17/index.html">Reasoning for AgentEmbed-Omni and adaptive reranking on R-Oxford +1M ↗</a></h2>
 </header>
 
 
@@ -226,18 +331,25 @@
 
 
 
-<div class="frame paper"><section class="level2 roxford prompt">
-<h2 class="roxford prompt">How do we ask GPT-6.2-Sol to choose K?</h2>
-<p>The first image is the cropped R-Oxford query landmark. A first-stage retriever ranked all candidates for this query, with rank 1 being its highest-ranked result. <strong>You are shown only the candidates at first-stage ranks 1, 11, 21, ..., 1591, 1600, in that order.</strong> Each image is labeled with its first-stage rank. Candidates at other ranks are not shown.</p>
-<p><strong>Choose the reranking depth K.</strong> The second-stage reranker will reorder all candidates at ranks 1 through K in the full list, including candidates not shown here. Candidates after K keep their original positions.</p>
-<p>A match shows the same specific landmark or distinctive part shown in the query crop. A wider photo can match if it shows that instance. A similar detail on a different building does not match. Allow for changes in viewpoint, scale, lighting, and partial occlusion. Choose a cutoff rank that is likely to include nearly all relevant images. Missing relevant images is considerably more costly than including additional irrelevant images. <strong>When uncertain, prefer a deeper cutoff.</strong></p>
-<p><strong>Return exactly one integer. It must be one of the first-stage ranks shown above, including 1 and 1600.</strong></p>
+<div class="frame paper"><section class="level2 agenda">
+<h2 class="agenda">Overview</h2>
+<p><strong>1. AgentEmbed-Omni</strong></p>
+<ul>
+<li>We reproduced the UME-R1 and Embed-RL evaluations. Adding reasoning slightly improved average performance for both models.</li>
+<li>In Embed-RL’s training data, the chain of thought (CoT) includes visual clues such as bounding boxes and key frames.</li>
+</ul>
+<p><strong>2. Ranked List Truncation</strong></p>
+<ul>
+<li>We found that GPT-Sol missed positives because they were absent from the candidate list sampled uniformly every 10 ranks.</li>
+<li>We propose a simple two-round approach, <strong>inspect → rerank → inspect</strong>. It covers <strong>99.53%</strong> of the positives in the top 1,600.</li>
+<li>On R-Oxford +1M, we reach <strong>83.65 mAP</strong> using only <strong>30.86% of the AMES pairs</strong>, even slightly outperforming full re-ranking of 1,600 candidates (<strong>83.50</strong>).</li>
+</ul>
 </section></div>
 
 
 
 <figcaption>
-<a href="#s-2026-12-17-1">1 / 4 &nbsp; High-recall prompt</a>
+<a href="#s-2026-12-17-1">1 / 14 &nbsp; Overview</a>
 <a class="expand" href="2026-12-17/present.html#slide-1">Present ↗</a>
 
 </figcaption>
@@ -249,8 +361,236 @@
 
 
 
+<div class="frame paper"><section class="level2 omni overview">
+<h2 class="omni overview">AgentEmbed-Omni · Three types of MLLM embedders</h2>
+<div class="methods">
+<div class="method">
+<p><strong>Direct MLLM embedder</strong></p>
+<p>The model embeds the input in one pass using the hidden state of the <code>&lt;embedding&gt;</code> token.</p>
+<p><img src="2026-12-17/assets/figures/embed-rl-direct.png" alt="Direct embedding from visual and text tokens" /></p>
+</div>
+<div class="method">
+<p><strong>Generative MLLM embedder</strong></p>
+<p>The model generates a chain of thought (CoT) autoregressively until it reaches the final <code>&lt;embedding&gt;</code> token.</p>
+<p><img src="2026-12-17/assets/figures/embed-rl-generative.png" alt="The embedder generates its own chain of thought before the final token" /></p>
+</div>
+<div class="method">
+<p><strong>External MLLM reasoner</strong></p>
+<p>A separate MLLM generates the CoT. The embedder uses it with the original inputs to produce the final <code>&lt;embedding&gt;</code> token.</p>
+<p><img src="2026-12-17/assets/figures/embed-rl-external.png" alt="An external reasoner supplies a textual chain of thought to the embedder" /></p>
+</div>
+</div>
+<div class="credit">
+<p>Jiang et al., <a href="https://arxiv.org/pdf/2602.13823#page=2">Embed-RL, Fig. 1(a)</a> · First three panels</p>
+</div>
+</section></div>
+
+
+
+<figcaption>
+<a href="#s-2026-12-17-2">2 / 14 &nbsp; Three types of embedders</a>
+<a class="expand" href="2026-12-17/present.html#slide-2">Present ↗</a>
+
+</figcaption>
+</figure>
+
+
+
+<figure id="s-2026-12-17-3" data-date="2026-12-17">
+
+
+
+<div class="frame paper"><section class="level2 omni comparison">
+<h2 class="omni comparison">UME-R1-7B generates its own chain of thought</h2>
+<div class="comparison-body">
+<p><img src="2026-12-17/assets/figures/embed-rl-generative.png" alt="Generative MLLM embedder" /></p>
+<div class="results">
+<p>Video shows the largest gain, from <strong>38.55 to 47.91</strong>.</p>
+<table>
+  <thead>
+    <tr><th scope="col">UME-R1-7B</th><th scope="col">Image</th><th scope="col">Video</th><th scope="col">VisDoc</th><th scope="col">Average</th></tr>
+  </thead>
+  <tbody>
+    
+    <tr>
+      <th scope="row">w/o reasoning</th>
+      
+      <td>70.96</td>
+      
+      <td>38.55</td>
+      
+      <td>69.87</td>
+      
+      <td>63.14</td>
+      
+    </tr>
+    
+    <tr>
+      <th scope="row">w/ reasoning</th>
+      
+      <td><strong>71.22</strong></td>
+      
+      <td><strong>47.91</strong></td>
+      
+      <td><strong>71.44</strong></td>
+      
+      <td><strong>65.91</strong></td>
+      
+    </tr>
+    
+  </tbody>
+</table>
+<p>With reasoning enabled, the model generates a separate CoT for the query and each candidate.</p>
+</div>
+</div>
+<div class="credit">
+<p>78 MMEB tasks · Image and Video use Hit@1 · VisDoc uses nDCG@5 · Each task has equal weight</p>
+</div>
+</section></div>
+
+
+
+<figcaption>
+<a href="#s-2026-12-17-3">3 / 14 &nbsp; UME-R1-7B</a>
+<a class="expand" href="2026-12-17/present.html#slide-3">Present ↗</a>
+
+</figcaption>
+</figure>
+
+
+
+<figure id="s-2026-12-17-4" data-date="2026-12-17">
+
+
+
+<div class="frame paper"><section class="level2 omni comparison">
+<h2 class="omni comparison">Embed-RL-2B uses an external reasoner</h2>
+<div class="comparison-body">
+<p><img src="2026-12-17/assets/figures/embed-rl-external.png" alt="External MLLM reasoner and separate embedder" /></p>
+<div class="results">
+<p>The average rises from <strong>60.29 to 66.79</strong>.</p>
+<table>
+  <thead>
+    <tr><th scope="col">Embed-RL-2B</th><th scope="col">Image</th><th scope="col">Video</th><th scope="col">VisDoc</th><th scope="col">Average</th></tr>
+  </thead>
+  <tbody>
+    
+    <tr>
+      <th scope="row">w/o reasoning</th>
+      
+      <td>60.40</td>
+      
+      <td>43.92</td>
+      
+      <td>72.39</td>
+      
+      <td>60.29</td>
+      
+    </tr>
+    
+    <tr>
+      <th scope="row">w/ reasoning</th>
+      
+      <td><strong>69.26</strong></td>
+      
+      <td><strong>52.35</strong></td>
+      
+      <td><strong>73.93</strong></td>
+      
+      <td><strong>66.79</strong></td>
+      
+    </tr>
+    
+  </tbody>
+</table>
+<p>The external reasoner supplies a CoT that can include image crops and key frames.</p>
+</div>
+</div>
+<div class="credit">
+<p>78 MMEB tasks · Image and Video use Hit@1 · VisDoc uses nDCG@5 · Each task has equal weight</p>
+</div>
+</section></div>
+
+
+
+<figcaption>
+<a href="#s-2026-12-17-4">4 / 14 &nbsp; Embed-RL-2B</a>
+<a class="expand" href="2026-12-17/present.html#slide-4">Present ↗</a>
+
+</figcaption>
+</figure>
+
+
+
+<figure id="s-2026-12-17-5" data-date="2026-12-17">
+
+
+
+<div class="frame paper"><section class="level2 omni examples">
+<h2 class="omni examples">UME-R1 vs Embed-RL training data</h2>
+<iframe src="2026-12-17/assets/query-examples.html" title="Ten matched training examples from Embed-RL and UME-R1-SFT">
+</iframe>
+</section></div>
+
+
+
+<figcaption>
+<a href="#s-2026-12-17-5">5 / 14 &nbsp; UME-R1 vs Embed-RL training data</a>
+<a class="expand" href="2026-12-17/present.html#slide-5">Present ↗</a>
+
+</figcaption>
+</figure>
+
+
+
+<figure id="s-2026-12-17-6" data-date="2026-12-17">
+
+
+
+<div class="frame paper"><section class="level2 rerank-divider">
+<h2 class="rerank-divider">Ranked List Truncation with GPT-Sol</h2>
+</section></div>
+
+
+
+<figcaption>
+<a href="#s-2026-12-17-6">6 / 14 &nbsp; Ranked List Truncation with GPT-Sol</a>
+<a class="expand" href="2026-12-17/present.html#slide-6">Present ↗</a>
+
+</figcaption>
+</figure>
+
+
+
+<figure id="s-2026-12-17-7" data-date="2026-12-17">
+
+
+
+<div class="frame paper"><section class="level2 roxford prompt">
+<h2 class="roxford prompt">Stop index prediction prompt for GPT-6.2-Sol</h2>
+<p>The first image is the cropped R-Oxford query landmark. A first-stage retriever ranked all candidates for this query, with rank 1 being its highest-ranked result. <strong>You are shown only the candidates at first-stage ranks 1, 11, 21, ..., 1591, 1600, in that order.</strong> Each image is labeled with its first-stage rank. Candidates at other ranks are not shown.</p>
+<p><strong>Choose the reranking depth K.</strong> The second-stage reranker will reorder all candidates at ranks 1 through K in the full list, including candidates not shown here. Candidates after K keep their original positions.</p>
+<p>A match shows the same specific landmark or distinctive part shown in the query crop. A wider photo can match if it shows that instance. A similar detail on a different building does not match. Allow for changes in viewpoint, scale, lighting, and partial occlusion. Choose a cutoff rank that is likely to include nearly all relevant images. Missing relevant images is considerably more costly than including additional irrelevant images. <strong>When uncertain, prefer a deeper cutoff.</strong></p>
+<p><strong>Return exactly one integer. It must be one of the first-stage ranks shown above, including 1 and 1600.</strong></p>
+</section></div>
+
+
+
+<figcaption>
+<a href="#s-2026-12-17-7">7 / 14 &nbsp; Stop index prediction prompt for GPT-6.2-Sol</a>
+<a class="expand" href="2026-12-17/present.html#slide-7">Present ↗</a>
+
+</figcaption>
+</figure>
+
+
+
+<figure id="s-2026-12-17-8" data-date="2026-12-17">
+
+
+
 <div class="frame paper"><section class="level2 roxford depth">
-<h2 class="roxford depth">How far should we rerank on R-Oxford +1M?</h2>
+<h2 class="roxford depth">Single-round prediction with uniform 10-interval</h2>
 <p>With a predicted stop index <strong>K*</strong> for each query, we reach <strong>83.15 mAP</strong> using just <strong>26.65% of the AMES pairs</strong>. Reranking all 1,600 candidates per query reaches 83.50 mAP.</p>
 <iframe src="2026-12-17/assets/roxford_map_topk.html" title="Full-gallery mAP at each fixed depth and at the predicted stop indices">
 </iframe>
@@ -262,15 +602,15 @@
 
 
 <figcaption>
-<a href="#s-2026-12-17-2">2 / 4 &nbsp; Reranking depth and mAP</a>
-<a class="expand" href="2026-12-17/present.html#slide-2">Present ↗</a>
+<a href="#s-2026-12-17-8">8 / 14 &nbsp; Single-round prediction with uniform 10-interval</a>
+<a class="expand" href="2026-12-17/present.html#slide-8">Present ↗</a>
 
 </figcaption>
 </figure>
 
 
 
-<figure id="s-2026-12-17-3" data-date="2026-12-17">
+<figure id="s-2026-12-17-9" data-date="2026-12-17">
 
 
 
@@ -285,15 +625,15 @@
 
 
 <figcaption>
-<a href="#s-2026-12-17-3">3 / 4 &nbsp; Which positives did we miss?</a>
-<a class="expand" href="2026-12-17/present.html#slide-3">Present ↗</a>
+<a href="#s-2026-12-17-9">9 / 14 &nbsp; Which positives did we miss?</a>
+<a class="expand" href="2026-12-17/present.html#slide-9">Present ↗</a>
 
 </figcaption>
 </figure>
 
 
 
-<figure id="s-2026-12-17-4" data-date="2026-12-17">
+<figure id="s-2026-12-17-10" data-date="2026-12-17">
 
 
 
@@ -308,8 +648,107 @@
 
 
 <figcaption>
-<a href="#s-2026-12-17-4">4 / 4 &nbsp; Oracle sampling</a>
-<a class="expand" href="2026-12-17/present.html#slide-4">Present ↗</a>
+<a href="#s-2026-12-17-10">10 / 14 &nbsp; Oracle sampling</a>
+<a class="expand" href="2026-12-17/present.html#slide-10">Present ↗</a>
+
+</figcaption>
+</figure>
+
+
+
+<figure id="s-2026-12-17-11" data-date="2026-12-17">
+
+
+
+<div class="frame paper"><section class="level2 roxford strategy">
+<h2 class="roxford strategy">How can we keep recall high?</h2>
+<p><strong>1. Dense-to-sparse sampling</strong></p>
+<p>We sample 161 of the top 1,600 candidates, with smaller gaps at the top and larger gaps farther down.</p>
+<iframe src="2026-12-17/assets/videorerank-sampling.html" title="Round 1 sampling at 161 positions, uniform versus dense-to-sparse">
+</iframe>
+<p><strong>2. Positive-guided multi-round check</strong></p>
+<p>GPT-Sol predicts a first cutoff K₁* and marks a set P of sampled positives in ranks 1 to K₁*.</p>
+<p>For each candidate xᵢ at ranks K₁* + 1 through N, we compute its cosine similarity to every predicted positive in P and use the highest score.</p>
+<div class="similarity" role="math" aria-label="s of x i equals the maximum over p in P of the cosine similarity between x i and p">
+<i>s</i>(<i>x</i><sub>i</sub>) = <span class="max">max<small><i>p</i> ∈ <i>P</i></small></span> cos(<i>x</i><sub>i</sub>, <i>p</i>)
+</div>
+<p>We sort the remaining candidates by this score, highest first. GPT-Sol sees a new sample from this list and predicts the second stop index K₂*.</p>
+</section></div>
+
+
+
+<figcaption>
+<a href="#s-2026-12-17-11">11 / 14 &nbsp; Dense-to-sparse sampling and a second check</a>
+<a class="expand" href="2026-12-17/present.html#slide-11">Present ↗</a>
+
+</figcaption>
+</figure>
+
+
+
+<figure id="s-2026-12-17-12" data-date="2026-12-17">
+
+
+
+<div class="frame paper"><section class="level2 roxford untitled recovery">
+<h2 class="roxford untitled recovery">Two-round VideoRerank</h2>
+<iframe src="2026-12-17/assets/videorerank-2round.html" title="Two-round VideoRerank · Q000 · R-Oxford +1M">
+</iframe>
+</section></div>
+
+
+
+<figcaption>
+<a href="#s-2026-12-17-12">12 / 14 &nbsp; Two rounds on Q000</a>
+<a class="expand" href="2026-12-17/present.html#slide-12">Present ↗</a>
+
+</figcaption>
+</figure>
+
+
+
+<figure id="s-2026-12-17-13" data-date="2026-12-17">
+
+
+
+<div class="frame paper"><section class="level2 roxford depth two-round">
+<h2 class="roxford depth two-round">Two-round reranking on R-Oxford +1M</h2>
+<p>Round 2 recovers <strong>105 of 129 missed positives</strong>. Together, the two rounds reach <strong>83.65 mAP</strong> using <strong>34,567 of 112,000 AMES pairs</strong> (30.86%).</p>
+<iframe src="2026-12-17/assets/roxford_map_topk.html?rounds=2" title="Fixed Top-K compared with round 1 alone and both rounds together">
+</iframe>
+<div class="scope">
+<p>70 queries · SuperGlobal → AMES · Mean of full-gallery Medium and Hard mAP · Pair counts exclude scouting</p>
+</div>
+</section></div>
+
+
+
+<figcaption>
+<a href="#s-2026-12-17-13">13 / 14 &nbsp; Two-round mAP</a>
+<a class="expand" href="2026-12-17/present.html#slide-13">Present ↗</a>
+
+</figcaption>
+</figure>
+
+
+
+<figure id="s-2026-12-17-14" data-date="2026-12-17">
+
+
+
+<div class="frame paper"><section class="level2 dec17-todo">
+<h2 class="dec17-todo">TODO</h2>
+<ol type="1">
+<li>Try fine-tuning <strong>WeMM-Embedding-Omni</strong> with CoT data from UME-R1 or Embed-RL.</li>
+<li>Clean up the <strong>CIP dataset</strong> with an upgraded version of Claude (TBD).</li>
+</ol>
+</section></div>
+
+
+
+<figcaption>
+<a href="#s-2026-12-17-14">14 / 14 &nbsp; TODO</a>
+<a class="expand" href="2026-12-17/present.html#slide-14">Present ↗</a>
 
 </figcaption>
 </figure>
